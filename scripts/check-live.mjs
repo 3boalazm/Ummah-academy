@@ -25,6 +25,17 @@ const fail = (m) => say('FAIL', m);
 const warn = (m) => say('WARN', m);
 const info = (m) => console.log(`INFO  ${m}`);
 
+/** true when the commits differ only in files that cannot change the built site (docs, QA, checkers) */
+const NOT_BUILT = [':(exclude)docs', ':(exclude)*.md', ':(exclude)qa', ':(exclude)scripts/check-*.mjs', ':(exclude)scripts/test-units.mjs'];
+const nothingNewToDeploy = (live, head) => {
+  try {
+    execFileSync('git', ['diff', '--quiet', live, head, '--', '.', ...NOT_BUILT], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false; // real differences, or the live commit is unknown here
+  }
+};
+
 const get = (path, opts = {}) => fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(25000), headers: { 'user-agent': 'ummah-check-live/1', ...opts.headers } });
 
 // ── 1. which commit is live?
@@ -46,6 +57,7 @@ try {
     if (v.dirty) warn('the live site was built with uncommitted changes: it contains something that is not in git');
     if (!wantCommit) warn('could not read the local commit to compare with');
     else if (v.commit === wantCommit || v.commit.startsWith(wantCommit) || wantCommit.startsWith(v.short)) pass(`live site is on the expected commit ${v.short}`);
+    else if (nothingNewToDeploy(v.commit, wantCommit)) pass(`live site is on ${v.short}; ${wantCommit.slice(0, 7)} differs only in docs or checks, nothing to deploy`);
     else fail(`live site is on ${v.short} but expected ${wantCommit.slice(0, 7)}: deploy missing, partial, or cached`);
   }
 } catch (e) {
