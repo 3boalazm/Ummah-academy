@@ -40,7 +40,7 @@ export default {
     diffTitle: 'What makes us different',
     diffCols: ['', 'Ummah Academy', 'Typical platforms'],
     diff: [
-      ['Teachers', 'Al-Azhar graduates with a verified Ijazah and Sanad', 'Volunteers or uncertified tutors'],
+      ['Teachers', 'Al-Azhar graduates; Qur’an teachers with a verified Ijazah and Sanad', 'Volunteers or uncertified tutors'],
       ['Format', '100% live 1-on-1 with instant correction', 'Pre-recorded videos or large groups'],
       ['Memorisation', 'Itqan: thematic grouping and Tadabbur', 'Quantity over quality'],
       ['Arabic', 'Qur’anic Arabic linked to classical texts', 'Generic Arabic, disconnected from scripture'],
@@ -57,7 +57,7 @@ export default {
     azharTitle: 'A thousand years of Al-Azhar',
     azhar:
       'Founded in 970 CE, Al-Azhar is one of the world’s oldest universities and a global reference in Qur’anic sciences. Every Ummah Academy teacher carries this living tradition into your home.',
-    azharList: ['Ijazah with Sanad back to the Prophet ﷺ', 'Al-Azhar degree verification on request', 'Teaching in Arabic and English', 'Female teachers for women and children'],
+    azharList: ['Ijazah with Sanad back to the Prophet ﷺ for every Qur’an teacher', 'Al-Azhar degree verification on request', 'Teaching in Arabic and English', 'Female teachers for women and children'],
     certTitle: 'A certificate for every level',
     cert: 'Every student receives a completion certificate at the end of each level; Ijazah students receive a documented Sanad.',
     ctaTitle: 'Join our <span class="accent">family.</span>',

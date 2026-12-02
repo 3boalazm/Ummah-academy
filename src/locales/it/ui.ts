@@ -22,7 +22,7 @@ export default {
   placementTest: 'Test di livello',
   notSure: 'Non sai da dove iniziare?',
   takeTest: 'Fai il test di livello gratuito di 3 minuti',
-  footerMission: 'Corano, arabo e studi islamici dal vivo con lezioni individuali, tenute da studiosi di al-Azhar con una catena di trasmissione verificata — per famiglie in oltre 50 paesi.',
+  footerMission: 'Corano, arabo e studi islamici dal vivo con lezioni individuali, tenute da studiosi di al-Azhar — ogni insegnante di Corano ha una catena di trasmissione verificata — per famiglie in oltre 50 paesi.',
   footerCols: { learn: 'Impara', academy: 'L’accademia', resources: 'Risorse' },
   rights: 'Tutti i diritti riservati.',
   footerNote: 'Oltre 50 paesi · Lezioni a ogni ora',
@@ -51,7 +51,7 @@ export default {
   approx: 'ca. ',
   min: 'min',
   metaDescription:
-    'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar con ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
+    'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
   ogImage: '/og/default-it.png',
   language: 'Lingua',
   langPartial: 'Se questa pagina non è ancora tradotta, il link apre la sezione più vicina.',

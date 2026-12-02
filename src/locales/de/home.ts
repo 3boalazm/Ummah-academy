@@ -7,7 +7,7 @@ export default {
   C: {
     meta: {
       title: 'Koran & Arabisch online lernen mit Al-Azhar-Lehrkräften | 2 Stunden gratis | Ummah Academy',
-      desc: 'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften mit verifizierter Ijaza. Für Kinder und Erwachsene, in jeder Zeitzone. Die ersten 2 Stunden sind kostenlos.',
+      desc: 'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, in jeder Zeitzone. Die ersten 2 Stunden sind kostenlos.',
     },
     eyebrow: 'Live im Einzelunterricht · Al-Azhar-Gelehrte',
     title: 'Der Koran, gelehrt <span class="accent">so, wie er überliefert wurde.</span>',
@@ -47,7 +47,7 @@ export default {
       title: 'Wissen, das Sie <span class="accent">zurückverfolgen können.</span> Unterricht, der in Ihr Leben passt.',
       sanadKicker: 'Verifizierter Sanad',
       sanadTitle: 'Eine Kette von Lehrern bis zum Propheten ﷺ',
-      sanadText: 'Jede Lehrkraft besitzt eine Ijaza – eine dokumentierte Überlieferungskette – und durchläuft eine vierstufige Prüfung: Qualifikationen, Sanad-Prüfung, Live-Lehrprobe und laufende Bewertung.',
+      sanadText: 'Jede Koranlehrkraft besitzt eine Ijaza – eine dokumentierte Überlieferungskette – und jede Lehrkraft durchläuft eine vierstufige Prüfung: Qualifikationen, Prüfung von Ijaza bzw. Zertifikat, Live-Lehrprobe und laufende Bewertung.',
       sanadLink: 'So prüfen wir unsere Lehrkräfte',
       itqan: ['Die Itqan-Methode', 'Verse nach Thema und Bedeutung gruppiert, live korrigiert – Auswendiglernen, das bleibt, statt Rezitation fürs Schaufenster.', 'So funktioniert es'],
       safe: ['Sicher für jede Familie', 'Privater Einzelunterricht, Lehrerinnen für Frauen und Mädchen und ein Bericht nach jeder Einheit.'],

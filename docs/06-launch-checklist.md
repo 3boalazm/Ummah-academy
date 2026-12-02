@@ -33,6 +33,7 @@
    - if old `/wp-content/uploads/*.pdf` URLs get traffic, add 301s to the matching new file or to `/resources/`.
 4. **Analytics.** ✅ Code ready in Phase 3. Pick one and set it in Vercel; no code change is needed:
    - `PUBLIC_PLAUSIBLE_DOMAIN=ummahacademy.net` (cookieless, no banner), and/or
+   - `PUBLIC_GA_ID=G-XXXXXXXXXX`. Google Analytics 4 directly, no Tag Manager. Same consent rules and banner as below; the events in `docs/03-audit/analytics.md` arrive as GA4 events.
    - `PUBLIC_GTM_ID=GTM-XXXX`. This uses Consent Mode v2: GTM loads only after "Allow", and the bilingual banner plus a footer "Privacy choices" link appear automatically. Configure GA4 inside GTM.
 
    Events: `docs/03-audit/analytics.md` (Phase 3 adds `resource_download` and `consent_update`).

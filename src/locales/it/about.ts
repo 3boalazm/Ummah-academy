@@ -40,7 +40,7 @@ export default {
     diffTitle: 'Cosa ci rende diversi',
     diffCols: ['', 'Ummah Academy', 'Piattaforme tipiche'],
     diff: [
-      ['Insegnanti', 'Laureati di al-Azhar con ijaza e sanad verificati', 'Volontari o tutor senza certificazioni'],
+      ['Insegnanti', 'Laureati di al-Azhar; insegnanti di Corano con ijaza e sanad verificati', 'Volontari o tutor senza certificazioni'],
       ['Formato', '100% dal vivo e individuale, con correzione immediata', 'Video preregistrati o grandi gruppi'],
       ['Memorizzazione', 'Itqan: raggruppamento tematico e tadabbur', 'La quantità prima della qualità'],
       ['Arabo', 'Arabo coranico collegato ai testi classici', 'Arabo generico, scollegato dal testo rivelato'],
@@ -57,7 +57,7 @@ export default {
     azharTitle: 'Mille anni di al-Azhar',
     azhar:
       'Fondata nel 970, al-Azhar è una delle università più antiche del mondo e un riferimento globale nelle scienze coraniche. Ogni insegnante di Ummah Academy porta questa tradizione viva fino a casa tua.',
-    azharList: ['Ijaza con sanad che risale al Profeta ﷺ', 'Verifica della laurea di al-Azhar su richiesta', 'Lezioni in arabo e in inglese', 'Insegnanti donne per donne e bambini'],
+    azharList: ['Ijaza con sanad che risale al Profeta ﷺ per ogni insegnante di Corano', 'Verifica della laurea di al-Azhar su richiesta', 'Lezioni in arabo e in inglese', 'Insegnanti donne per donne e bambini'],
     certTitle: 'Un certificato per ogni livello',
     cert: 'Ogni studente riceve un certificato alla fine di ogni livello; chi studia per l’ijaza riceve un sanad documentato.',
     ctaTitle: 'Entra nella nostra <span class="accent">famiglia.</span>',

@@ -7,18 +7,18 @@
  * - PUBLIC_GTM_ID → Google Tag Manager in Consent Mode v2 "basic" mode: every
  *   consent type defaults to denied and GTM is not requested at all until the
  *   visitor allows analytics in <ConsentBanner />. Ads storage is never granted.
+ * - PUBLIC_GA_ID → Google Analytics 4 directly (gtag.js), same Consent Mode v2 rules and the same
+ *   banner; ignored when PUBLIC_GTM_ID is set. Parsing lives in src/data/analytics-config.ts.
  * - Vercel Web Analytics → Automatically enabled when deployed to Vercel.
  *   Uses @vercel/analytics package for privacy-friendly page view tracking.
  * track() (src/scripts/analytics.ts) already feeds both.
  */
 import VercelAnalytics from '@vercel/analytics/astro';
+import { GA_ID as gaId, GTM_ID as gtmId } from '@/data/analytics-config';
 
 const env = import.meta.env;
 const plausibleDomain = String(env.PUBLIC_PLAUSIBLE_DOMAIN ?? '').trim();
 const plausibleSrc = String(env.PUBLIC_PLAUSIBLE_SRC ?? '').trim() || 'https://plausible.io/js/script.js';
-const rawGtm = String(env.PUBLIC_GTM_ID ?? '').trim();
-const gtmId = /^GTM-[A-Z0-9]+$/.test(rawGtm) ? rawGtm : '';
-if (rawGtm && !gtmId) console.warn(`[analytics] Ignoring invalid PUBLIC_GTM_ID "${rawGtm}"`);
 ---
 
 {
@@ -44,7 +44,7 @@ if (rawGtm && !gtmId) console.warn(`[analytics] Ignoring invalid PUBLIC_GTM_ID "
         functionality_storage: 'granted',
         security_storage: 'granted',
       });
-      window.__uaGtm = function (allow) {
+      window.__uaConsent = function (allow) {
         window.gtag('consent', 'update', { analytics_storage: allow ? 'granted' : 'denied' });
         if (!allow || window.__uaGtmLoaded) return;
         window.__uaGtmLoaded = true;
@@ -55,7 +55,44 @@ if (rawGtm && !gtmId) console.warn(`[analytics] Ignoring invalid PUBLIC_GTM_ID "
         document.head.appendChild(s);
       };
       try {
-        if (localStorage.getItem('ua:consent') === 'granted') window.__uaGtm(true);
+        if (localStorage.getItem('ua:consent') === 'granted') window.__uaConsent(true);
+      } catch (e) {}
+    </script>
+  )
+}
+{
+  gaId && (
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+      window.__uaConsent = function (allow) {
+        // Google's own opt-out switch: with it set, gtag.js sends nothing at all (not even cookieless pings)
+        window['ga-disable-' + gaId] = !allow;
+        window.gtag('consent', 'update', { analytics_storage: allow ? 'granted' : 'denied' });
+        window.__uaGa = allow ? gaId : '';
+        if (!allow || window.__uaGaLoaded) return;
+        window.__uaGaLoaded = true;
+        window.gtag('js', new Date());
+        // no Google signals and no ad personalisation: this is an analytics tag only
+        window.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+        document.head.appendChild(s);
+      };
+      window['ga-disable-' + gaId] = true;
+      try {
+        if (localStorage.getItem('ua:consent') === 'granted') window.__uaConsent(true);
       } catch (e) {}
     </script>
   )

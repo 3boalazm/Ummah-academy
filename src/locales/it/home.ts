@@ -7,7 +7,7 @@ export default {
   C: {
     meta: {
       title: 'Corano e arabo online con insegnanti di al-Azhar | 2 lezioni gratuite | Ummah Academy',
-      desc: 'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar con ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
+      desc: 'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
     },
     eyebrow: 'Dal vivo, individuale · Studiosi di al-Azhar',
     title: 'Il Corano, insegnato <span class="accent">così come è stato trasmesso.</span>',
@@ -47,7 +47,7 @@ export default {
       title: 'Un sapere di cui conosci <span class="accent">l’origine.</span> Lezioni che si adattano alla tua vita.',
       sanadKicker: 'Sanad verificato',
       sanadTitle: 'Una catena di maestri che risale al Profeta ﷺ',
-      sanadText: 'Ogni insegnante ha un’ijaza — una catena di trasmissione documentata — e supera una verifica in quattro fasi: titoli, verifica del sanad, lezione di prova dal vivo e valutazione continua.',
+      sanadText: 'Ogni insegnante di Corano ha un’ijaza — una catena di trasmissione documentata — e ogni insegnante supera una verifica in quattro fasi: titoli, verifica di ijaza o diploma, lezione di prova dal vivo e valutazione continua.',
       sanadLink: 'Come selezioniamo gli insegnanti',
       itqan: ['Il metodo Itqan', 'Versetti raggruppati per tema e significato, corretti dal vivo — una memorizzazione che dura, non una recitazione di facciata.', 'Come funziona'],
       safe: ['Sicuro per ogni famiglia', 'Lezioni private individuali, insegnanti donne per donne e ragazze, e un resoconto dopo ogni lezione.'],

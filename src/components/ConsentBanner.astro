@@ -1,6 +1,6 @@
 ---
 /**
- * Analytics consent (rendered only when PUBLIC_GTM_ID is set; Plausible needs none).
+ * Analytics consent (rendered only when PUBLIC_GA_ID or PUBLIC_GTM_ID is set; Plausible needs none).
  * Non-modal: never steals focus or blocks the page. The choice lives in
  * localStorage `ua:consent` (granted | denied) and can be changed from the
  * footer's "Privacy choices" button ([data-consent-open]).
@@ -53,7 +53,7 @@ const L = COPY.L;
         } catch {
           /* private mode: the choice lasts for this page only */
         }
-        (window as unknown as { __uaGtm?: (allow: boolean) => void }).__uaGtm?.(choice === 'granted');
+        (window as unknown as { __uaConsent?: (allow: boolean) => void }).__uaConsent?.(choice === 'granted');
         banner.hidden = true;
         if (choice === 'granted') track('consent_update', { analytics: 'granted' });
       })

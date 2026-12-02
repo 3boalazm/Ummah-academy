@@ -13,7 +13,7 @@ export const SITE = {
   nameAr: 'أكاديمية الأمة',
   url: 'https://ummahacademy.net',
   description:
-    'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers who hold a verified Ijazah. For kids and adults in every time zone — your first 2 sessions are free.',
+    'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers — every Qur’an teacher holds a verified Ijazah. For kids and adults in every time zone — your first 2 sessions are free.',
   email: 'info@ummahacademy.net',
   /**
    * Languages lessons and support are given in (ISO 639-1). This is NOT the list of

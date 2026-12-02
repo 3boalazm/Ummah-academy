@@ -25,6 +25,7 @@ import LangHint from '@/components/LangHint.astro';
 import Dock from '@/components/Dock.astro';
 import SearchDialog from '@/components/SearchDialog.astro';
 import { SITE } from '@/data/site';
+import { CONSENT_ANALYTICS } from '@/data/analytics-config';
 import { LANGS, LOCALE, basePath, dirOf, mirrorAlternates, langTargets, lp, type Lang, type Alternates } from '@/i18n';
 import { ogCardPath } from '@/data/og';
 import { ui } from '@/locales';
@@ -119,8 +120,8 @@ const webpage = {
 const graph = [org, website, webpage, ...extra.map((g) => ({ inLanguage: lang, ...g }))];
 // Search Console / Bing Webmaster verification (prefer DNS verification — see docs/15); root home only
 const verify = Astro.url.pathname === '/' ? { google: String(import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim(), bing: String(import.meta.env.PUBLIC_BING_SITE_VERIFICATION ?? '').trim() } : { google: '', bing: '' };
-// the consent banner exists only when cookie-based analytics (GTM) is configured
-const consent = /^GTM-[A-Z0-9]+$/.test(String(import.meta.env.PUBLIC_GTM_ID ?? '').trim());
+// the consent banner exists only when cookie-based analytics (GA4 or GTM) is configured
+const consent = CONSENT_ANALYTICS;
 ---
 
 <!doctype html>

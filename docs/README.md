@@ -54,3 +54,4 @@
 | 43 | [43-editorial-ui-refactor.md](43-editorial-ui-refactor.md) | أول تنفيذ شامل لنظام الشكل عبر صفحات الموقع العامة، والنطاق وحدود المراجعة |
 | 44 | [44-portal-editorial-ui.md](44-portal-editorial-ui.md) | امتداد لغة الواجهة إلى بوابة التشغيل التجريبية مع حدود الإنتاج والفحوص |
 | 45 | [45-home-elements-refactor.md](45-home-elements-refactor.md) | ريفاكتور عناصر الهوم: كروت متراكبة، سحب البرامج، ومخطط رحلة التعلم من مراجع `public/pics` |
+| 46 | [46-audit-remediation-plan.md](46-audit-remediation-plan.md) | خطة الإصلاح بعد الأوديت الشامل: نتيجة التحقق من كل بند على السورس، قرارات الإدارة المطلوبة، ومهام P0–P3 مرتبة في سبرنتات |

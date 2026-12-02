@@ -82,6 +82,7 @@ scripts/            check-links.mjs, check-i18n.mjs, build-pdfs.mjs + pdfs/ (wor
 | `PUBLIC_LEAD_ENDPOINT` | Optional HTTPS endpoint that receives trial requests as JSON, including `lang` and first-touch UTM attribution (Google Apps Script, Zapier, Make, CRM). Without it, requests are handed off to WhatsApp, and the thank-you page says so. |
 | `PUBLIC_PORTAL_URL` | Base URL of the student/family portal (currently WordPress). Set it before DNS cut-over, e.g. `https://portal.ummahacademy.net`. |
 | `PUBLIC_PLAUSIBLE_DOMAIN` / `PUBLIC_PLAUSIBLE_SRC` | Optional. Turns on Plausible (cookieless, so no banner). `_SRC` swaps the script, e.g. a proxy or the file-downloads variant. |
+| `PUBLIC_GA_ID` | Optional. Google Analytics 4 directly (`G-XXXXXXXXXX`), same Consent Mode v2 rules, banner and footer link as GTM. Ignored if `PUBLIC_GTM_ID` is also set. |
 | `PUBLIC_GTM_ID` | Optional. Google Tag Manager in Consent Mode v2: nothing loads until the visitor clicks "Allow" on the consent banner (in the page's language). Setting it also adds a footer "Privacy choices" link. |
 | `I18N_LENIENT` / `I18N_STRICT` | Build-time only. Production builds are strict about missing locale modules; `I18N_LENIENT=1` lets a work-in-progress locale render English for missing modules, and `I18N_STRICT=1` makes `astro dev` strict too. |
 

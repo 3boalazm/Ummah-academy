@@ -7,7 +7,7 @@ export default {
   C: {
     meta: {
       title: 'Cours de Coran et d’arabe en ligne avec des enseignants d’al-Azhar | 2 séances offertes | Ummah Academy',
-      desc: 'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar titulaires d’une ijaza vérifiée. Enfants et adultes, tous fuseaux horaires\u00a0: vos 2 premières séances sont offertes.',
+      desc: 'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar — chaque enseignant de Coran est titulaire d’une ijaza vérifiée. Enfants et adultes, tous fuseaux horaires\u00a0: vos 2 premières séances sont offertes.',
     },
     eyebrow: 'En direct, en tête-à-tête · Savants d’al-Azhar',
     title: 'Le Coran, enseigné <span class="accent">tel qu’il a été transmis.</span>',
@@ -47,7 +47,7 @@ export default {
       title: 'Un savoir dont vous connaissez <span class="accent">la source.</span> Des cours qui s’adaptent à votre vie.',
       sanadKicker: 'Sanad vérifié',
       sanadTitle: 'Une chaîne de maîtres qui remonte au Prophète ﷺ',
-      sanadText: 'Chaque enseignant est titulaire d’une ijaza — une chaîne de transmission documentée — et passe une vérification en quatre étapes\u00a0: diplômes, vérification du sanad, cours d’essai en direct et évaluation continue.',
+      sanadText: 'Chaque enseignant de Coran est titulaire d’une ijaza — une chaîne de transmission documentée — et chaque enseignant passe une vérification en quatre étapes\u00a0: diplômes, vérification de l’ijaza ou du diplôme, cours d’essai en direct et évaluation continue.',
       sanadLink: 'Comment nous sélectionnons nos enseignants',
       itqan: ['La méthode Itqan', 'Des versets regroupés par thème et par sens, corrigés en direct — une mémorisation qui dure, pas une récitation de façade.', 'Comment ça marche'],
       safe: ['Sûr pour chaque famille', 'Des cours privés en tête-à-tête, des enseignantes pour les femmes et les filles, et un compte rendu après chaque séance.'],

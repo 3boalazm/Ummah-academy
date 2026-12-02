@@ -7,7 +7,7 @@ export default {
   C: {
     meta: {
       title: 'Quran & Arabic Classes Online with Al-Azhar Teachers | 2 Free Sessions | Ummah Academy',
-      desc: 'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers who hold a verified Ijazah. Kids and adults, any time zone — your first 2 sessions are free.',
+      desc: 'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers — every Qur’an teacher holds a verified Ijazah. Kids and adults, any time zone — your first 2 sessions are free.',
     },
     eyebrow: 'Live 1-on-1 · Al-Azhar scholars',
     title: 'Learn the Qur’an with confidence. <span class="accent">One step at a time.</span>',
@@ -47,7 +47,7 @@ export default {
       title: 'Scholarship you can <span class="accent">trace.</span> Lessons that fit your life.',
       sanadKicker: 'Verified Sanad',
       sanadTitle: 'A chain of teachers back to the Prophet ﷺ',
-      sanadText: 'Every teacher holds an Ijazah — a documented chain of transmission — and passes a four-stage check: credentials, Sanad verification, a live teaching demo and ongoing review.',
+      sanadText: 'Every Qur’an teacher holds an Ijazah — a documented chain of transmission — and every teacher passes a four-stage check: credentials, Ijazah or certificate verification, a live teaching demo and ongoing review.',
       sanadLink: 'How we vet teachers',
       itqan: ['The Itqan method', 'Verses grouped by theme and meaning, corrected live — memorisation that lasts, not recitation for show.', 'How it works'],
       safe: ['Safe for every family', 'Private 1-on-1 lessons, female teachers for women and girls, and a report after every session.'],

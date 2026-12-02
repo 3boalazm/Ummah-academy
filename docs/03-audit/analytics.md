@@ -64,6 +64,6 @@
 
 ## 6. Tooling recommendation
 
-- **Plausible** (cookieless; no consent banner needed in most jurisdictions) **or** GA4 via GTM with Consent Mode v2 (requires a banner).
+- **Plausible** (cookieless; no consent banner needed in most jurisdictions) **or** GA4 with Consent Mode v2 (requires a banner). GA4 can be loaded directly with `PUBLIC_GA_ID=G-XXXXXXXXXX` (no Tag Manager) or through GTM with `PUBLIC_GTM_ID`; every `track()` event reaches GA4 either way, as an event with the same name and `page_lang`. Direct GA4 turns off Google signals and ad personalisation, and sends nothing before the visitor clicks Allow. Set only one of the two.
 - **Microsoft Clarity** for session replay and heatmaps, with masking on.
 - Tie the lead webhook into a CRM (HubSpot free, Pipedrive or a Google Sheet to start) so "confirmed trial" and "paid" can be joined back to attribution.

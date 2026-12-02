@@ -22,7 +22,7 @@ export default {
   placementTest: 'Test de niveau',
   notSure: 'Vous ne savez pas par où commencer\u00a0?',
   takeTest: 'Faites le test de niveau gratuit (3\u00a0minutes)',
-  footerMission: 'Cours de Coran, d’arabe et de sciences islamiques en direct et en tête-à-tête, avec des savants d’al-Azhar dont la chaîne de transmission est vérifiée — pour des familles dans plus de 50 pays.',
+  footerMission: 'Cours de Coran, d’arabe et de sciences islamiques en direct et en tête-à-tête, avec des savants d’al-Azhar — chaque enseignant de Coran a une chaîne de transmission vérifiée — pour des familles dans plus de 50 pays.',
   footerCols: { learn: 'Apprendre', academy: 'L’académie', resources: 'Ressources' },
   rights: 'Tous droits réservés.',
   footerNote: 'Plus de 50 pays · Des cours à toute heure',
@@ -51,7 +51,7 @@ export default {
   approx: 'env.\u00a0',
   min: 'min',
   metaDescription:
-    'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar titulaires d’une ijaza vérifiée. Enfants et adultes : 2 séances offertes.',
+    'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar — chaque enseignant de Coran est titulaire d’une ijaza vérifiée. Enfants et adultes : 2 séances offertes.',
   ogImage: '/og/default-fr.png',
   language: 'Langue',
   langPartial: 'Si cette page précise n’est pas encore traduite, le lien ouvre la section la plus proche.',

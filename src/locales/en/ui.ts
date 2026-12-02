@@ -22,7 +22,7 @@ export default {
   placementTest: 'Placement test',
   notSure: 'Not sure where to start?',
   takeTest: 'Take the free 3-minute placement test',
-  footerMission: 'Live 1-on-1 Qur’an, Arabic and Islamic studies with Al-Azhar scholars who hold a verified chain of transmission — for families in 50+ countries.',
+  footerMission: 'Live 1-on-1 Qur’an, Arabic and Islamic studies with Al-Azhar scholars — every Qur’an teacher holds a verified chain of transmission — for families in 50+ countries.',
   footerCols: { learn: 'Learn', academy: 'Academy', resources: 'Resources' },
   rights: 'All rights reserved.',
   footerNote: 'Serving 50+ countries · Lessons around the clock',
@@ -52,7 +52,7 @@ export default {
   approx: '~',
   min: 'min',
   metaDescription:
-    'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers who hold a verified Ijazah. For kids and adults in every time zone — your first 2 sessions are free.',
+    'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers — every Qur’an teacher holds a verified Ijazah. For kids and adults in every time zone — your first 2 sessions are free.',
   ogImage: '/og/default.png',
   language: 'Language',
   langPartial: 'Where this exact page isn’t translated yet, the link opens the closest section.',

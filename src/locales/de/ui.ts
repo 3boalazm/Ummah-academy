@@ -22,7 +22,7 @@ export default {
   placementTest: 'Einstufungstest',
   notSure: 'Unsicher, wo Sie anfangen sollen?',
   takeTest: 'Machen Sie den kostenlosen 3-Minuten-Einstufungstest',
-  footerMission: 'Koran, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Gelehrten, deren Überlieferungskette verifiziert ist. Für Familien in über 50 Ländern.',
+  footerMission: 'Koran, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Gelehrten – bei jeder Koranlehrkraft ist die Überlieferungskette verifiziert. Für Familien in über 50 Ländern.',
   footerCols: { learn: 'Lernen', academy: 'Akademie', resources: 'Ressourcen' },
   rights: 'Alle Rechte vorbehalten.',
   footerNote: 'Familien in über 50 Ländern · Unterricht rund um die Uhr',
@@ -51,7 +51,7 @@ export default {
   approx: 'ca. ',
   min: 'Min.',
   metaDescription:
-    'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften mit verifizierter Ijaza. Für Kinder und Erwachsene, die ersten 2 Stunden sind kostenlos.',
+    'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, die ersten 2 Stunden sind kostenlos.',
   ogImage: '/og/default-de.png',
   language: 'Sprache',
   langPartial: 'Wo genau diese Seite noch nicht übersetzt ist, öffnet der Link den passendsten Bereich.',

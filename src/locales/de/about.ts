@@ -40,7 +40,7 @@ export default {
     diffTitle: 'Was uns unterscheidet',
     diffCols: ['', 'Ummah Academy', 'Typische Plattformen'],
     diff: [
-      ['Lehrkräfte', 'Al-Azhar-Absolventen mit verifizierter Ijaza und Sanad', 'Ehrenamtliche oder nicht zertifizierte Tutoren'],
+      ['Lehrkräfte', 'Al-Azhar-Absolventen; Koranlehrkräfte mit verifizierter Ijaza und Sanad', 'Ehrenamtliche oder nicht zertifizierte Tutoren'],
       ['Format', '100 % live im Einzelunterricht mit sofortiger Korrektur', 'Vorab aufgezeichnete Videos oder große Gruppen'],
       ['Auswendiglernen', 'Itqan: thematische Gruppierung und Tadabbur', 'Menge statt Qualität'],
       ['Arabisch', 'Koranisches Arabisch, verknüpft mit klassischen Texten', 'Allgemeines Arabisch ohne Bezug zur Offenbarung'],
@@ -57,7 +57,7 @@ export default {
     azharTitle: 'Tausend Jahre Al-Azhar',
     azhar:
       'Die im Jahr 970 gegründete Al-Azhar ist eine der ältesten Universitäten der Welt und eine weltweite Referenz in den Koranwissenschaften. Jede Lehrkraft der Ummah Academy trägt diese lebendige Tradition zu Ihnen nach Hause.',
-    azharList: ['Ijaza mit Sanad bis zum Propheten ﷺ', 'Prüfung des Al-Azhar-Abschlusses auf Anfrage', 'Unterricht auf Arabisch und Englisch', 'Lehrerinnen für Frauen und Kinder'],
+    azharList: ['Ijaza mit Sanad bis zum Propheten ﷺ bei jeder Koranlehrkraft', 'Prüfung des Al-Azhar-Abschlusses auf Anfrage', 'Unterricht auf Arabisch und Englisch', 'Lehrerinnen für Frauen und Kinder'],
     certTitle: 'Ein Zertifikat für jede Stufe',
     cert: 'Alle Lernenden erhalten am Ende jeder Stufe ein Abschlusszertifikat; wer eine Ijaza erwirbt, erhält einen dokumentierten Sanad.',
     ctaTitle: 'Werden Sie Teil <span class="accent">unserer Familie.</span>',

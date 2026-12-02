@@ -8,6 +8,7 @@ import photoD from '@/assets/art/family-stories.webp';
 import Icon from './Icon.astro';
 import LangMenu from './LangMenu.astro';
 import { FOOTER_LINKS, SITE, waLink } from '@/data/site';
+import { CONSENT_ANALYTICS } from '@/data/analytics-config';
 import { lp, LOCALE, type Lang, type LangTarget } from '@/i18n';
 import { ui } from '@/locales';
 interface Props {
@@ -16,7 +17,7 @@ interface Props {
 }
 const { lang = 'en', targets } = Astro.props;
 const t = ui(lang);
-const consent = /^GTM-[A-Z0-9]+$/.test(String(import.meta.env.PUBLIC_GTM_ID ?? '').trim());
+const consent = CONSENT_ANALYTICS;
 const cols = FOOTER_LINKS(lang, t.footerLinks);
 const year = new Date().getFullYear();
 // Tilted snapshots across the top of the footer (decorative).
