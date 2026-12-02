@@ -17,6 +17,7 @@ export default {
       female: 'Lehrerin',
       male: 'Lehrer',
       notes: 'Notizen: {v}',
+      ref: 'Referenz: {v}',
       language: 'Sprache / Language: Deutsch (de)',
     },
     sending: 'Ihre Anfrage wird vorbereitet …',

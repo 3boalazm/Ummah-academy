@@ -15,6 +15,7 @@ export default {
     ],
     alt: 'Pas de WhatsApp\u00a0? Écrivez-nous à',
     wait: 'Faites le test de niveau en attendant',
+    ref: 'Votre référence',
     titleReceived: (n: string) => `Merci, ${n} — nous avons bien reçu votre demande`,
     ledeReceived: 'Notre équipe d’inscription vous écrira très vite sur WhatsApp pour confirmer le professeur et l’horaire. Encore plus rapide\u00a0: envoyez le récapitulatif ci-dessous sur WhatsApp.',
     titlePending: (n: string) => `Presque terminé, ${n} — envoyez votre demande sur WhatsApp`,

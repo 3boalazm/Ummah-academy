@@ -3,7 +3,8 @@
  * JS-rendered and not crawlable). Must be reviewed by the academic team.
  *
  * kind:
- *  - 'self'  → self-assessment, options scored 0 → 1 across the list
+ *  - 'self'  → self-assessment: NOT scored (it is opinion, not knowledge). It steers the recommendation and
+ *              adds a focus area when the learner rates themselves low — see src/data/placement-score.ts
  *  - 'quiz'  → knowledge check, one correct answer (index `answer`)
  *  - 'info'  → used for the recommendation only (not scored)
  */

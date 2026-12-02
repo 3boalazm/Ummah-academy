@@ -65,6 +65,12 @@ async function booking(browser, base, lang) {
       c.value = [...c.options].find((o) => o.value)?.value ?? '';
       c.dispatchEvent(new Event('change', { bubbles: true }));
     });
+    // a number that is far too short must be refused before anything is sent
+    await page.type('#bk-wa', '12345');
+    await page.click('button[type=submit]');
+    const refused = await page.evaluate(() => !location.pathname.includes('thank-you') && Boolean(document.querySelector('#bk-wa')?.closest('.field')?.hasAttribute('data-invalid')));
+    if (!refused) problems.push('a 5-digit WhatsApp number was accepted');
+    await page.$eval('#bk-wa', (el) => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.type('#bk-wa', '+44 7700 900123');
     await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.click('button[type=submit]')]);
     const ty = await page.evaluate(() => ({
@@ -75,6 +81,13 @@ async function booking(browser, base, lang) {
     const text = decodeURIComponent(ty.wa.split('text=')[1] || '');
     if (!ty.wa.startsWith('https://wa.me/971502760242')) problems.push(`WhatsApp link goes to ${ty.wa.slice(0, 40)}`);
     if (!text.includes('Test')) problems.push('WhatsApp message lacks the first name');
+    // the reference the family can quote: shown on the page and written into the WhatsApp message
+    const ref = await page.evaluate(() => {
+      const box = document.querySelector('[data-ty-ref]');
+      return { hidden: box?.hidden ?? true, code: document.querySelector('[data-ty-ref-code]')?.textContent?.trim() ?? '' };
+    });
+    if (ref.hidden || !/^UA-[A-Z2-9]{5}$/.test(ref.code)) problems.push(`thank-you page shows no valid reference (${ref.code || 'empty'})`);
+    else if (!text.includes(ref.code)) problems.push('WhatsApp message does not contain the reference shown on the page');
     const line = LANG_LINE[lang];
     if (line && !text.includes(line)) problems.push(`WhatsApp message lacks the language line "${line}"`);
   } catch (e) {

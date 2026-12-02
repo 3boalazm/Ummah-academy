@@ -15,6 +15,7 @@ export default {
     ],
     alt: 'No WhatsApp? Email us at',
     wait: 'Take the placement test while you wait',
+    ref: 'Your reference',
     titleReceived: (n: string) => `Thank you, ${n} — we’ve received your request`,
     ledeReceived: 'Our admissions team will WhatsApp you shortly to confirm your teacher and time. Want it even faster? Send the summary below on WhatsApp.',
     titlePending: (n: string) => `Almost there, ${n} — send your request on WhatsApp`,
