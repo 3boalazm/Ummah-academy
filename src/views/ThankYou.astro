@@ -27,6 +27,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
           <span class="ty__icon"><Icon name="paper-plane-tilt" weight="duotone" /></span>
           <h1 data-ty-title>{C.title}</h1>
           <p class="lead" data-ty-lede>{C.lede}</p>
+          <p class="ty__ref" data-ty-ref hidden><span>{C.ref}</span> <strong data-ty-ref-code dir="ltr"></strong></p>
           <a class="btn btn--lg btn--primary" href={waLink()} target="_blank" rel="noopener" data-ty-wa>
             <Icon name="whatsapp-logo" weight="fill" /> {C.send}
           </a>
@@ -91,7 +92,14 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
   const i18n = JSON.parse(document.getElementById('ty-i18n')?.textContent || '{}');
   if (raw && root) {
     try {
-      const { firstName, received, message } = JSON.parse(raw) as { firstName: string; received: boolean; message: string };
+      const { firstName, received, message, reference } = JSON.parse(raw) as { firstName: string; received: boolean; message: string; reference?: string };
+      // the family quotes this when they follow up, and the academy sees it on the request
+      const refBox = root.querySelector<HTMLElement>('[data-ty-ref]');
+      const refCode = root.querySelector<HTMLElement>('[data-ty-ref-code]');
+      if (refBox && refCode && reference && /^UA-[A-Z0-9]{5}$/.test(reference)) {
+        refCode.textContent = reference;
+        refBox.hidden = false;
+      }
       const wa = root.querySelector<HTMLAnchorElement>('[data-ty-wa]');
       const number = wa?.href.match(/wa\.me\/(\d+)/)?.[1];
       if (wa && number) wa.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -202,6 +210,32 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     font-family: inherit;
     font-size: 0.92rem;
     color: var(--ink-2);
+  }
+
+  .ty__ref {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .ty__ref[hidden] {
+    display: none;
+  }
+
+  .ty__ref strong {
+    color: var(--ink);
+    font-weight: 640;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
   }
 
   .ty__alt {

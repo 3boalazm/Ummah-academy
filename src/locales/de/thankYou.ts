@@ -15,6 +15,7 @@ export default {
     ],
     alt: 'Kein WhatsApp? Schreiben Sie uns an',
     wait: 'Machen Sie währenddessen den Einstufungstest',
+    ref: 'Ihre Referenz',
     titleReceived: (n: string) => `Vielen Dank, ${n} – wir haben Ihre Anfrage erhalten`,
     ledeReceived: 'Unser Aufnahme-Team meldet sich in Kürze per WhatsApp, um Lehrkraft und Termin zu bestätigen. Noch schneller geht es, wenn Sie die Zusammenfassung unten per WhatsApp senden.',
     titlePending: (n: string) => `Fast geschafft, ${n} – senden Sie Ihre Anfrage per WhatsApp`,

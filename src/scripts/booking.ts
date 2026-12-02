@@ -8,8 +8,18 @@
  */
 import { track } from './analytics';
 import { getAttribution } from './attribution';
+import { checkPhone } from '@/data/phone';
 
 export const LEAD_KEY = 'ua:lead';
+
+/** Short reference the family can quote ("UA-7K3QX"): no 0/O or 1/I/L, so it survives being read out loud. */
+const REF_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export function makeReference(): string {
+  const bytes = new Uint8Array(5);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return 'UA-' + Array.from(bytes, (b) => REF_ALPHABET[b % REF_ALPHABET.length]).join('');
+}
 
 interface I18n {
   lang: string;
@@ -24,7 +34,7 @@ interface I18n {
   courseLabels: Record<string, string>;
   countries: { v: string; d: string; tz: string[] }[];
   /** WhatsApp message templates ({v} = value); `language` is a closing line for the team */
-  msg: Record<'hello' | 'name' | 'learner' | 'childAge' | 'course' | 'level' | 'plan' | 'teacher' | 'country' | 'tz' | 'schedule' | 'pref' | 'female' | 'male' | 'notes' | 'language', string>;
+  msg: Record<'hello' | 'name' | 'learner' | 'childAge' | 'course' | 'level' | 'plan' | 'teacher' | 'country' | 'tz' | 'schedule' | 'pref' | 'female' | 'male' | 'notes' | 'ref' | 'language', string>;
 }
 
 type Lead = Record<string, string>;
@@ -47,6 +57,7 @@ function message(l: Lead, i: I18n): string {
     fill(m.schedule, `${l.daysLabel || l.days} · ${l.timeLabel || l.time}`),
     l.teacherGender && l.teacherGender !== 'No preference' ? fill(m.pref, l.teacherGender === 'Female teacher' ? m.female : m.male) : '',
     l.notes ? fill(m.notes, l.notes) : '',
+    l.reference ? fill(m.ref, l.reference) : '',
     m.language,
   ]
     .filter((x, idx) => x !== '' || idx === 1)
@@ -191,7 +202,8 @@ export function initBooking(): void {
       setInvalid(c, badC);
       if (badC) first = first ?? c;
       const w = form.querySelector<HTMLInputElement>('#bk-wa')!;
-      const badW = w.value.replace(/\D/g, '').length < 8;
+      // plausible number for the chosen country, in international form (see src/data/phone.ts)
+      const badW = !checkPhone(w.value, i18n.countries.find((x) => x.v === c.value)?.d ?? '').ok;
       setInvalid(w, badW);
       if (badW) first = first ?? w;
       return first;
@@ -259,6 +271,9 @@ export function initBooking(): void {
     }
     data.source = location.pathname;
     data.lang = i18n.lang;
+    // the number in clean +E.164 form for the team; the family's own typing stays in `whatsapp`
+    data.whatsappE164 = checkPhone(data.whatsapp, i18n.countries.find((x) => x.v === data.country)?.d ?? '').e164 ?? '';
+    data.reference = makeReference();
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
     if (btn) {
       btn.disabled = true;
@@ -280,7 +295,7 @@ export function initBooking(): void {
             kind: 'trial',
             submissionId,
             name: data.firstName,
-            phone: data.whatsapp,
+            phone: data.whatsappE164 || data.whatsapp,
             whatsapp: data.whatsapp,
             learner: data.learnerLabel || data.learner,
             message: data.notes,
@@ -293,6 +308,8 @@ export function initBooking(): void {
               childAge: data.childAge,
               country: data.country,
               timezone: data.timezone,
+              reference: data.reference,
+              whatsappE164: data.whatsappE164,
             },
             attribution: getAttribution(),
             submitted_at: new Date().toISOString(),
@@ -304,7 +321,7 @@ export function initBooking(): void {
       }
     }
     track('booking_submit', { course: data.course, learner: data.learner, received });
-    sessionStorage.setItem(LEAD_KEY, JSON.stringify({ firstName: data.firstName, received, message: message(data, i18n) }));
+    sessionStorage.setItem(LEAD_KEY, JSON.stringify({ firstName: data.firstName, received, reference: data.reference, message: message(data, i18n) }));
     location.href = i18n.thankYou;
   });
 

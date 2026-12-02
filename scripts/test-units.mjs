@@ -10,6 +10,9 @@ import { frenchSpacing } from './markdown-french-spacing.mjs';
 
 import { NEXT_STEPS } from '../src/data/next-steps.ts';
 import { LEARNING_PATH } from '../src/data/learning-path.ts';
+import { getTests } from '../src/data/placement.ts';
+import { scoreTest } from '../src/data/placement-score.ts';
+import { checkPhone } from '../src/data/phone.ts';
 
 const NB = '\u00a0';
 let n = 0;
@@ -99,6 +102,75 @@ t('Next-step navigation has complete copy and localized destinations', () => {
       assert.equal(lp(lang, route), `${lang === 'en' ? '' : `/${lang}`}${route}`);
     }
   }
+});
+
+t('placement: only quiz questions are scored; self-assessment never moves the percentage', () => {
+  for (const lang of LANGS) {
+    for (const test of getTests(lang)) {
+      const quiz = test.questions.filter((q) => q.kind === 'quiz');
+      assert.ok(quiz.length >= 5, `${lang}/${test.key} has ${quiz.length} quiz questions`);
+      const right = Object.fromEntries(quiz.map((q) => [q.id, q.answer]));
+      const wrong = Object.fromEntries(quiz.map((q) => [q.id, (q.answer + 1) % q.options.length]));
+      const selfAll = (v) => Object.fromEntries(test.questions.filter((q) => q.kind === 'self').map((q) => [q.id, v === 'max' ? q.options.length - 1 : 0]));
+      // every quiz answer right: 100%, whatever the learner says about themselves
+      assert.equal(scoreTest(test.questions, { ...right, ...selfAll(0) }).pct, 1, `${lang}/${test.key} right + low self`);
+      assert.equal(scoreTest(test.questions, { ...right, ...selfAll('max') }).pct, 1, `${lang}/${test.key} right + high self`);
+      // every quiz answer wrong: 0%, even for someone who rates themselves top
+      assert.equal(scoreTest(test.questions, { ...wrong, ...selfAll('max') }).pct, 0, `${lang}/${test.key} wrong + high self`);
+      // the denominator is the quiz count (self and info questions are not in it)
+      assert.equal(scoreTest(test.questions, right).asked, quiz.length);
+    }
+  }
+});
+
+t('placement: a high self-rating is never reported as a strength; a low one adds a focus area', () => {
+  const test = getTests('en').find((x) => x.key === 'quran');
+  const self = test.questions.find((q) => q.kind === 'self');
+  const top = scoreTest(test.questions, { [self.id]: self.options.length - 1 });
+  assert.ok(!top.strengths.includes(self.skill), 'self-rated skill must not be listed as a verified strength');
+  assert.ok(!top.focus.includes(self.skill), 'a confident self-rating adds no focus area');
+  const low = scoreTest(test.questions, { [self.id]: 0 });
+  assert.ok(low.focus.includes(self.skill), 'a low self-rating is a focus area');
+  assert.equal(low.pct, 0);
+});
+
+t('placement: all five languages share the same questions, kinds and answer keys', () => {
+  // Questions written for Arabic readers rather than translated from English (the English item asks for a
+  // translation of an Arabic sentence, which is pointless for an Arabic speaker), so their key may differ.
+  const AUTHORED_FOR_AR = new Set(['ar/arabic/a3']);
+  const en = getTests('en');
+  for (const lang of LANGS) {
+    const other = getTests(lang);
+    assert.deepEqual(other.map((x) => x.key), en.map((x) => x.key), lang);
+    for (const [i, test] of other.entries()) {
+      assert.deepEqual(test.questions.map((q) => [q.id, q.kind, q.options.length]), en[i].questions.map((q) => [q.id, q.kind, q.options.length]), `${lang}/${test.key} structure`);
+      for (const [j, q] of test.questions.entries()) {
+        const id = `${lang}/${test.key}/${q.id}`;
+        if (AUTHORED_FOR_AR.has(id)) continue;
+        assert.equal(q.answer, en[i].questions[j].answer, `answer key drifted from English: ${id}`);
+      }
+    }
+  }
+});
+
+t('WhatsApp number check: plausible numbers pass in clean +E.164 form, nonsense fails', () => {
+  const ok = (raw, dial, e164) => assert.deepEqual(checkPhone(raw, dial), { ok: true, e164 }, `${raw} / ${dial}`);
+  const no = (raw, dial) => assert.equal(checkPhone(raw, dial).ok, false, `${raw} / ${dial} should be rejected`);
+  // one UAE number, every way people type it
+  for (const raw of ['+971 50 276 0242', '00971502760242', '050 276 0242', '971502760242', '(50) 276-0242', '+971-50-2760242']) ok(raw, '+971', '+971502760242');
+  ok('01012345678', '+20', '+201012345678'); // Egypt, leading 0 dropped
+  ok('٠١٠١٢٣٤٥٦٧٨', '+20', '+2010123456' + '78'); // Arabic-Indic digits
+  ok('+44 7911 123456', '+971', '+447911123456'); // a UK number typed by someone whose country says UAE
+  ok('415 555 2671', '+1', '+14155552671');
+  ok('+49 151 23456789', '+', '+4915123456789'); // country "Other", code typed
+  no('', '+971');
+  no('12345', '+971'); // too short
+  no('+1234567', '+971'); // 7 digits with the code
+  no('00000000', '+971'); // junk
+  no('11111111', '+20');
+  no('+971 50 276 0242 99999', '+971'); // 17 digits: over the E.164 limit
+  no('call me', '+971'); // letters
+  no('0501234567', '+'); // country "Other" and no code: cannot guess
 });
 
 console.log(`✓ ${n} unit test groups passed`);

@@ -17,6 +17,7 @@ export default {
       female: 'Female teacher',
       male: 'Male teacher',
       notes: 'Notes: {v}',
+      ref: 'Reference: {v}',
       language: '',
     },
     sending: 'Preparing your request…',

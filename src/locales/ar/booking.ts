@@ -17,6 +17,7 @@ export default {
       female: 'معلمة',
       male: 'معلم',
       notes: 'ملاحظات: {v}',
+      ref: 'الرقم المرجعي: {v}',
       language: '',
     },
     sending: 'جارٍ تجهيز طلبك…',

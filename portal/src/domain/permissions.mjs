@@ -33,10 +33,33 @@ function studentResourceId(resource) {
   return resource.studentId ?? null;
 }
 
+/**
+ * Everything the operations role may do — an ALLOWLIST. It used to be "anything except demo.reset", which
+ * silently handed ops every action added later (and any mistyped one). Now a new action is denied to ops
+ * until it is added here on purpose. This matches the capability table in store.mjs (GOVERNANCE_ACTIONS):
+ * ops runs the back office (people, ledger, schedule, report approval, audit trail) but cannot reset the
+ * demo store (admin only) and nobody publishes the website through the portal (website.publish → CMS).
+ * Whether ops should keep people.admin / payment.write / audit.read is an owner decision, see docs/46.
+ */
+export const OPS_ACTIONS = new Set([
+  'dashboard.read', 'catalog.read', 'notification.read', 'performance.read',
+  'student.list', 'student.read', 'student.write',
+  'teacher.read', 'teacher.day', 'teacher.assign',
+  'family.read', 'people.admin',
+  'session.list', 'session.read', 'session.write', 'session.create', 'session.cancel', 'session.report',
+  'report.approve',
+  'homework.list', 'homework.read', 'homework.write',
+  'asset.read', 'asset.write',
+  'followup.list', 'followup.read', 'followup.request',
+  'subscription.read', 'subscription.write',
+  'payment.read', 'payment.write',
+  'audit.read', 'integrity.read',
+]);
+
 export function can(actor, action, resource, state) {
   if (!actor || actor.status === 'disabled') return false;
   if (actor.role === 'admin') return true;
-  if (actor.role === 'ops') return action !== 'demo.reset';
+  if (actor.role === 'ops') return OPS_ACTIONS.has(action);
 
   if (
     action === 'audit.read' ||

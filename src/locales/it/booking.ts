@@ -17,6 +17,7 @@ export default {
       female: 'Insegnante donna',
       male: 'Insegnante uomo',
       notes: 'Note: {v}',
+      ref: 'Riferimento: {v}',
       language: 'Lingua / Language: italiano (it)',
     },
     sending: 'Stiamo preparando la tua richiesta…',

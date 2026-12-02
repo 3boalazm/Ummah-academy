@@ -15,6 +15,7 @@ export default {
     ],
     alt: 'Non usi WhatsApp? Scrivici a',
     wait: 'Nel frattempo, fai il test di livello',
+    ref: 'Il tuo riferimento',
     titleReceived: (n: string) => `Grazie, ${n} — abbiamo ricevuto la tua richiesta`,
     ledeReceived: 'Il nostro team iscrizioni ti scriverà a breve su WhatsApp per confermare insegnante e orario. Vuoi fare ancora prima? Invia il riepilogo qui sotto su WhatsApp.',
     titlePending: (n: string) => `Ci sei quasi, ${n} — invia la tua richiesta su WhatsApp`,

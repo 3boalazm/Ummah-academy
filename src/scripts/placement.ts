@@ -1,9 +1,13 @@
 /**
- * Placement test engine (v2) — no self-rating step, no contact gate.
- * Instant, scored result → recommendation → prefilled booking or optional WhatsApp share.
+ * Placement test engine (v2) — no contact gate.
+ * Instant result → recommendation → prefilled booking or optional WhatsApp share.
+ * The percentage and level come from the knowledge questions only; the learner's own
+ * ratings ("self" questions) steer the recommendation but are never scored (placement-score.ts).
+ * It is a preliminary reading: the result screen says the teacher confirms the level in the free session.
  */
 import { track } from './analytics';
 import type { TrackTest, TrackKey, Question } from '@/data/placement';
+import { scoreTest } from '@/data/placement-score';
 
 interface Rec {
   course: string;
@@ -176,26 +180,8 @@ export function initPlacement(): void {
 
   const showResult = () => {
     const t = state.test!;
-    let score = 0;
-    let max = 0;
-    const strengths: string[] = [];
-    const focus: string[] = [];
-    t.questions.forEach((q) => {
-      const a = state.answers[q.id];
-      if (q.kind === 'quiz') {
-        max += 1;
-        if (a === q.answer) {
-          score += 1;
-          strengths.push(q.skill);
-        } else focus.push(q.skill);
-      } else if (q.kind === 'self') {
-        max += 1;
-        const v = (a ?? 0) / (q.options.length - 1);
-        score += v;
-        (v >= 0.66 ? strengths : focus).push(q.skill);
-      }
-    });
-    const pct = max ? score / max : 0;
+    // only the knowledge questions are scored; self-assessment steers the recommendation (see placement-score.ts)
+    const { pct, strengths, focus } = scoreTest(t.questions, state.answers);
     const level: Level = pct < 0.4 ? 'Beginner' : pct < 0.75 ? 'Intermediate' : 'Advanced';
     const rec = recommend(t.key, pct, state.answers, S);
     const percent = Math.round(pct * 100);
