@@ -4,27 +4,33 @@
  * The button is always on the page (the dock pill and the row in the mobile menu) and only
  * goes away inside the installed app. One tap should end in the browser's own install window:
  *   - the browser has already offered (`beforeinstallprompt`) → we open its window straight away;
- *   - it has not offered YET — Chrome only does so after the page has finished loading, which is
- *     ten seconds or more on a slow phone — the card says it is getting ready and, when the offer
- *     lands, opens the window itself if the tap is still fresh, or shows a single "Install" button;
+ *   - it has not offered YET — Chrome offers only after the page has loaded AND the visitor has
+ *     tapped once and spent about 30 seconds on the site (https://web.dev/articles/install-criteria;
+ *     desktop test browsers skip that rule, phones do not) — the card says it is getting ready, shows
+ *     progress and, when the offer lands, opens the window itself if the tap is still fresh, or shows
+ *     a single "Install" button;
+ *   - the app is already on this device (getInstalledRelatedApps): say so, there is nothing to offer;
  *   - iOS Safari has no such event and cannot be installed from a page: Share → Add to Home Screen;
  *   - anything else (Firefox, desktop Safari, a browser that stays silent): its own menu.
- * "Not now" only closes the card — the button stays.
+ * "Not now" only closes the card — the button stays. Add ?installcheck to any address to see, on the
+ * device itself, what the browser has done (src/scripts/install-check.ts).
  */
 import { track } from './analytics';
 
 const KEY = 'ua:install';
-/** Chrome offers the install about a second after `load`; silent this long after it, it will not. */
-const GRACE_AFTER_LOAD_MS = 8000;
+/** Chrome's engagement rule: at least this long viewing the site before it offers an install. */
+const ENGAGEMENT_MS = 30000;
+/** Silent this long after both the engagement time and `load` have passed: it will not offer. */
+const SLACK_MS = 8000;
 /** Never keep someone on "getting ready" longer than this, however slow the page. */
-const MAX_WAIT_MS = 45000;
+const MAX_WAIT_MS = 60000;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-type Pane = 'native' | 'waiting' | 'ios' | 'manual';
+type Pane = 'native' | 'waiting' | 'installed' | 'ios' | 'manual';
 
 const read = () => {
   try {
@@ -68,8 +74,11 @@ function init() {
   let used = false; // an offer can be shown once; the browser does not repeat it on the same page view
   let loadedAt: number | null = document.readyState === 'complete' ? 0 : null;
   addEventListener('load', () => (loadedAt = performance.now()), { once: true });
-  /** the browser has not offered yet, but still may */
-  const offerMayCome = () => canOffer && !used && (loadedAt === null || performance.now() - loadedAt < GRACE_AFTER_LOAD_MS);
+  let offeredAt: number | null = null;
+  /** the browser has not offered yet, but still may (performance.now() counts from the start of this page) */
+  const offerMayCome = () => canOffer && !used && (loadedAt === null || performance.now() < Math.max(ENGAGEMENT_MS, loadedAt) + SLACK_MS);
+  /** null = the browser cannot tell; true = the app is installed on this device, so it will never offer */
+  let alreadyInstalled: boolean | null = null;
 
   const wired = roots
     .map((root) => {
@@ -77,10 +86,11 @@ function init() {
       const card = root.querySelector<HTMLElement>('[data-install-card]');
       const native = root.querySelector<HTMLElement>('[data-install-native]');
       const waiting = root.querySelector<HTMLElement>('[data-install-waiting]');
+      const installed = root.querySelector<HTMLElement>('[data-install-already]');
       const ios = root.querySelector<HTMLElement>('[data-install-ios]');
       const manual = root.querySelector<HTMLElement>('[data-install-manual]');
-      if (!pill || !card || !native || !waiting || !ios || !manual) return null;
-      return { root, pill, card, native, waiting, ios, manual };
+      if (!pill || !card || !native || !waiting || !installed || !ios || !manual) return null;
+      return { root, pill, card, native, waiting, installed, ios, manual };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
   if (!wired.length) return;
@@ -89,6 +99,7 @@ function init() {
   const setPane = (self: Offer, pane: Pane) => {
     self.native.hidden = pane !== 'native';
     self.waiting.hidden = pane !== 'waiting';
+    self.installed.hidden = pane !== 'installed';
     self.ios.hidden = pane !== 'ios';
     self.manual.hidden = pane !== 'manual';
   };
@@ -117,6 +128,9 @@ function init() {
   const wait = (self: Offer) => {
     stopWaiting();
     const started = performance.now();
+    // the bar fills until about when the browser should be ready: the engagement time, or soon after load
+    const left = Math.max(ENGAGEMENT_MS + 1500 - started, 5000);
+    self.waiting.style.setProperty('--install-wait', `${Math.round(left / 100) / 10}s`);
     timer = window.setInterval(() => {
       if (self.card.hidden || self.waiting.hidden) return stopWaiting();
       if (offerMayCome() && performance.now() - started < MAX_WAIT_MS) return;
@@ -174,7 +188,7 @@ function init() {
         if (!(await ask())) openCard(self, 'native');
         return;
       }
-      const pane: Pane = isIOS ? 'ios' : offerMayCome() ? 'waiting' : 'manual';
+      const pane: Pane = isIOS ? 'ios' : alreadyInstalled ? 'installed' : offerMayCome() ? 'waiting' : 'manual';
       openCard(self, pane);
       if (pane === 'waiting') wait(self);
       track('install_open', { variant, mode: pane });
@@ -212,7 +226,9 @@ function init() {
   addEventListener('beforeinstallprompt', async (e) => {
     e.preventDefault(); // we ask from our own button, not the browser's infobar
     deferred = e as BeforeInstallPromptEvent;
+    offeredAt = performance.now();
     used = false;
+    alreadyInstalled = false;
     // the browser only offers an install when the app is NOT installed: forget an old "installed"
     if (read() === 'installed') remember(null);
     if (!standalone) show();
@@ -236,6 +252,26 @@ function init() {
 
   // inside the installed app, or on a browser we last saw install it: nothing to offer
   if (standalone || read() === 'installed') hide();
+
+  // installed but being browsed in a tab: Chrome will never offer, so say why instead of "use the menu"
+  // (needs "related_applications" in the manifest; Chrome on Android answers it)
+  const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> };
+  nav
+    .getInstalledRelatedApps?.()
+    .then((apps) => {
+      if (offeredAt !== null) return;
+      alreadyInstalled = apps.length > 0;
+      if (!alreadyInstalled) return;
+      const pending = wired.find((s) => !s.card.hidden && (!s.waiting.hidden || !s.manual.hidden));
+      if (!pending) return;
+      stopWaiting();
+      setPane(pending, 'installed');
+    })
+    .catch(() => {});
+
+  if (new URLSearchParams(location.search).has('installcheck')) {
+    void import('./install-check').then((m) => m.showInstallCheck(() => ({ offeredAt, alreadyInstalled, standalone, canOffer })));
+  }
 }
 
 init();

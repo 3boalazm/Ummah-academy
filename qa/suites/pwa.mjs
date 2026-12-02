@@ -230,15 +230,15 @@ export default async function pwa({ browser, base, pages }) {
       if (!stacked.ok) failures.push({ page: '/', detail: `the dock is not stacked language → currency → install: ${JSON.stringify(stacked)}` });
 
       // tapped before the browser has offered anything (just after load): the card says it is getting
-      // ready and still names the browser-menu route
+      // ready — it must NOT send the visitor to the browser menu while an offer can still come
       await page.click('.install--pill [data-install-open]');
       s = await page.evaluate(pillState);
       if (s.expanded !== 'true' || s.cardHidden !== false) failures.push({ page: '/', detail: `tapping the pill did not open the card: ${JSON.stringify(s)}` });
       const waiting = await page.evaluate(() => {
         const w = document.querySelector('.install--pill [data-install-waiting]');
-        return !!w && !w.hidden && Boolean(w.querySelector('.install__hint')?.textContent?.trim());
+        return !!w && !w.hidden && document.querySelector('.install--pill [data-install-manual]').hidden && Boolean(w.querySelector('[role=status]')?.textContent?.trim());
       });
-      if (!waiting) failures.push({ page: '/', detail: 'tapped before any offer: the card must say it is getting ready and name the browser-menu route' });
+      if (!waiting) failures.push({ page: '/', detail: 'tapped before any offer: the card must say it is getting ready, without the browser-menu route' });
       const geometry = await page.evaluate(() => {
         const c = document.querySelector('.install--pill [data-install-card]').getBoundingClientRect();
         const l = document.querySelector('[data-dock] .langmenu__btn').getBoundingClientRect();
@@ -330,25 +330,40 @@ export default async function pwa({ browser, base, pages }) {
     }
   }
 
-  /* 4c · the slow-phone case: tapped before the browser offered. If the offer lands while the tap is
-         still fresh the install window opens by itself; later, the card offers one "Install" button;
-         if no offer ever comes the card falls back to the browser menu. */
-  for (const [name, delay] of [['fresh tap', 600], ['stale tap', 6000], ['no offer', 0]]) {
+  /* 4c · the phone case: tapped before the browser offered. If the offer lands while the tap is still
+         fresh the install window opens by itself; at Chrome's 30 s engagement mark the card offers one
+         "Install" button; only well after that does it fall back to the browser menu; and an app that is
+         already installed says so. */
+  for (const [name, delay] of [['fresh tap', 600], ['offer at 31s', 31000], ['no offer', 0], ['already installed', 0]]) {
     const page = await newPage(browser, { width: 390, height: 844, mobile: true, touch: true, isolated: true });
     try {
+      if (name === 'already installed') {
+        await page.evaluateOnNewDocument(() => {
+          navigator.getInstalledRelatedApps = async () => [{ platform: 'webapp' }];
+        });
+      }
       await open(page, base + '/');
       await page.click('.install--pill [data-install-open]');
       const state = () =>
         page.evaluate(() => {
           const q = (s) => document.querySelector('.install--pill ' + s);
-          const pane = ['native', 'waiting', 'ios', 'manual'].find((p) => !q('[data-install-' + p + ']').hidden);
+          const pane = ['native', 'waiting', 'already', 'ios', 'manual'].find((p) => !q('[data-install-' + p + ']').hidden);
           return { asked: window.__prompted ?? 0, open: !q('[data-install-card]').hidden, pane };
         });
       checked += 1;
-      if (name === 'no offer') {
-        await new Promise((r) => setTimeout(r, 9500));
+      if (name === 'already installed') {
+        await new Promise((r) => setTimeout(r, 300));
         const s = await state();
-        if (!s.open || s.pane !== 'manual') failures.push({ page: '/ (install)', detail: `with no offer the card must fall back to the browser menu: ${JSON.stringify(s)}` });
+        if (!s.open || s.pane !== 'already') failures.push({ page: '/ (install)', detail: `an installed app must say it is already installed: ${JSON.stringify(s)}` });
+        continue;
+      }
+      if (name === 'no offer') {
+        await new Promise((r) => setTimeout(r, 20000));
+        const early = await state();
+        if (!early.open || early.pane !== 'waiting') failures.push({ page: '/ (install)', detail: `20 s in, an offer can still come: the card must still be waiting: ${JSON.stringify(early)}` });
+        await new Promise((r) => setTimeout(r, 20000));
+        const s = await state();
+        if (!s.open || s.pane !== 'manual') failures.push({ page: '/ (install)', detail: `with no offer after the engagement time the card must fall back to the browser menu: ${JSON.stringify(s)}` });
         continue;
       }
       // sent from a page timer, as the browser would: puppeteer's evaluate() itself counts as a user
