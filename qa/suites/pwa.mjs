@@ -151,7 +151,9 @@ const pillState = () => {
 /** Pretend Chrome offered an install. */
 const offerInstall = () => {
   const ev = new Event('beforeinstallprompt');
-  ev.prompt = async () => undefined;
+  ev.prompt = async () => {
+    window.__prompted = (window.__prompted ?? 0) + 1;
+  };
   ev.userChoice = Promise.resolve({ outcome: 'accepted' });
   window.dispatchEvent(ev);
 };
@@ -227,15 +229,16 @@ export default async function pwa({ browser, base, pages }) {
       const stacked = await page.evaluate(dockStack, ['.langmenu__btn', '.fxmenu__btn', '.install__pill']);
       if (!stacked.ok) failures.push({ page: '/', detail: `the dock is not stacked language → currency → install: ${JSON.stringify(stacked)}` });
 
-      // no install offer yet: the card points at the browser's own menu
+      // tapped before the browser has offered anything (just after load): the card says it is getting
+      // ready and still names the browser-menu route
       await page.click('.install--pill [data-install-open]');
       s = await page.evaluate(pillState);
       if (s.expanded !== 'true' || s.cardHidden !== false) failures.push({ page: '/', detail: `tapping the pill did not open the card: ${JSON.stringify(s)}` });
-      const manual = await page.evaluate(() => {
-        const m = document.querySelector('.install--pill [data-install-manual]');
-        return !!m && !m.hidden;
+      const waiting = await page.evaluate(() => {
+        const w = document.querySelector('.install--pill [data-install-waiting]');
+        return !!w && !w.hidden && Boolean(w.querySelector('.install__hint')?.textContent?.trim());
       });
-      if (!manual) failures.push({ page: '/', detail: 'without an install offer the card must explain the browser-menu route' });
+      if (!waiting) failures.push({ page: '/', detail: 'tapped before any offer: the card must say it is getting ready and name the browser-menu route' });
       const geometry = await page.evaluate(() => {
         const c = document.querySelector('.install--pill [data-install-card]').getBoundingClientRect();
         const l = document.querySelector('[data-dock] .langmenu__btn').getBoundingClientRect();
@@ -248,21 +251,18 @@ export default async function pwa({ browser, base, pages }) {
       if (geometry.coversLanguage) failures.push({ page: '/', detail: 'the open install card covers the language button' });
 
       // "Not now" closes the card; the button stays and nothing is remembered
-      await page.click('.install--pill [data-install-manual]:not([hidden]) [data-install-dismiss]');
+      await page.click('.install--pill [data-install-card] .install__pane:not([hidden]) [data-install-dismiss]');
       s = await page.evaluate(pillState);
       if (!s.visible || s.cardHidden !== true || s.dismissed === 'dismissed') failures.push({ page: '/', detail: `"Not now" must only close the card (button stays, nothing remembered): ${JSON.stringify(s)}` });
 
-      // the browser offers an install: the card now carries the real "Install" button
+      // the browser has offered: one tap opens its install window, with no card in between
       await page.evaluate(offerInstall);
       await new Promise((r) => setTimeout(r, 150));
       await page.click('.install--pill [data-install-open]');
-      const native = await page.evaluate(() => {
-        const n = document.querySelector('.install--pill [data-install-native]');
-        return !!n && !n.hidden;
-      });
+      await new Promise((r) => setTimeout(r, 150));
+      const direct = await page.evaluate(() => ({ asked: window.__prompted ?? 0, cardHidden: document.querySelector('.install--pill [data-install-card]').hidden }));
       checked += 1;
-      if (!native) failures.push({ page: '/', detail: 'beforeinstallprompt fired but the card does not offer the Install button' });
-      await page.keyboard.press('Escape');
+      if (direct.asked !== 1 || !direct.cardHidden) failures.push({ page: '/', detail: `one tap must open the browser's install window directly: ${JSON.stringify(direct)}` });
 
       // installed: the install button goes away and the rest of the stack drops to the corner
       await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
@@ -319,12 +319,63 @@ export default async function pwa({ browser, base, pages }) {
       if (!inside.withinSheetWidth || !inside.inView) failures.push({ page: '/ (phone)', detail: `the install card overflows the sheet or the viewport: ${JSON.stringify(inside)}` });
       if (!inside.sheetScrolls) failures.push({ page: '/ (phone)', detail: 'the sheet cannot scroll with the install card open' });
 
-      await page.click('[data-menu] [data-install-manual]:not([hidden]) [data-install-dismiss]');
+      await page.click('[data-menu] [data-install-card] .install__pane:not([hidden]) [data-install-dismiss]');
       s = await page.evaluate(pillState);
       checked += 1;
       if (!s.row.shown || s.row.cardHidden !== true) failures.push({ page: '/ (phone)', detail: `"Not now" in the sheet must only close the card (row stays): ${JSON.stringify({ shown: s.row.shown, cardHidden: s.row.cardHidden })}` });
     } catch (e) {
       failures.push({ page: '/', detail: `error: ${e.message}` });
+    } finally {
+      await page.close();
+    }
+  }
+
+  /* 4c · the slow-phone case: tapped before the browser offered. If the offer lands while the tap is
+         still fresh the install window opens by itself; later, the card offers one "Install" button;
+         if no offer ever comes the card falls back to the browser menu. */
+  for (const [name, delay] of [['fresh tap', 600], ['stale tap', 6000], ['no offer', 0]]) {
+    const page = await newPage(browser, { width: 390, height: 844, mobile: true, touch: true, isolated: true });
+    try {
+      await open(page, base + '/');
+      await page.click('.install--pill [data-install-open]');
+      const state = () =>
+        page.evaluate(() => {
+          const q = (s) => document.querySelector('.install--pill ' + s);
+          const pane = ['native', 'waiting', 'ios', 'manual'].find((p) => !q('[data-install-' + p + ']').hidden);
+          return { asked: window.__prompted ?? 0, open: !q('[data-install-card]').hidden, pane };
+        });
+      checked += 1;
+      if (name === 'no offer') {
+        await new Promise((r) => setTimeout(r, 9500));
+        const s = await state();
+        if (!s.open || s.pane !== 'manual') failures.push({ page: '/ (install)', detail: `with no offer the card must fall back to the browser menu: ${JSON.stringify(s)}` });
+        continue;
+      }
+      // sent from a page timer, as the browser would: puppeteer's evaluate() itself counts as a user
+      // gesture, which would keep the tap "fresh" for ever
+      await page.evaluate((ms) => {
+        setTimeout(() => {
+          const ev = new Event('beforeinstallprompt');
+          ev.prompt = async () => {
+            window.__prompted = (window.__prompted ?? 0) + 1;
+          };
+          ev.userChoice = Promise.resolve({ outcome: 'accepted' });
+          window.dispatchEvent(ev);
+        }, ms);
+      }, delay);
+      await new Promise((r) => setTimeout(r, delay + 300));
+      let s = await state();
+      if (name === 'fresh tap') {
+        if (s.asked !== 1 || s.open) failures.push({ page: '/ (install)', detail: `offer within a fresh tap must open the install window by itself: ${JSON.stringify(s)}` });
+      } else {
+        if (s.asked !== 0 || !s.open || s.pane !== 'native') failures.push({ page: '/ (install)', detail: `late offer must turn the card into an Install button: ${JSON.stringify(s)}` });
+        await page.click('.install--pill [data-install-confirm]');
+        await new Promise((r) => setTimeout(r, 150));
+        s = await state();
+        if (s.asked !== 1 || s.open) failures.push({ page: '/ (install)', detail: `the card's Install button must open the install window: ${JSON.stringify(s)}` });
+      }
+    } catch (e) {
+      failures.push({ page: '/ (install)', detail: `${name}: ${e.message}` });
     } finally {
       await page.close();
     }

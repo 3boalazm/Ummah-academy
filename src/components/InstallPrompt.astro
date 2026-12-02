@@ -10,9 +10,9 @@
  *                    in place.
  *
  * Both are always there (a control nobody sees is a control that does not exist) and go away
- * only inside the installed app. What the card says depends on the browser: Chrome/Edge/Android
- * replay their install prompt from "Install"; iOS Safari gets the Share → Add to Home Screen
- * steps; every other browser gets a one-line pointer to its own menu.
+ * only inside the installed app. On Chrome/Edge/Android one tap opens the browser's own install
+ * window (the card appears only while the browser is still getting ready); iOS Safari gets the
+ * Share → Add to Home Screen steps; every other browser gets a one-line pointer to its own menu.
  */
 import Icon from './Icon.astro';
 import { ui } from '@/locales';
@@ -54,6 +54,16 @@ const cardId = `ua-install-card-${variant}`;
       <p class="install__body">{t.body}</p>
       <div class="install__actions">
         <button class="btn btn--sm btn--primary" type="button" data-install-confirm>{t.confirm}</button>
+        <button class="install__later" type="button" data-install-dismiss>{t.dismiss}</button>
+      </div>
+    </div>
+
+    {/* tapped before the browser offered the install (it does so only after the page has loaded) */}
+    <div class="install__pane" data-install-waiting hidden>
+      <p class="install__title">{t.title}</p>
+      <p class="install__body install__wait" role="status"><span class="install__spinner" aria-hidden="true"></span>{t.preparing}</p>
+      <p class="install__hint">{t.manualBody}</p>
+      <div class="install__actions">
         <button class="install__later" type="button" data-install-dismiss>{t.dismiss}</button>
       </div>
     </div>
@@ -230,6 +240,42 @@ const cardId = `ua-install-card-${variant}`;
     font-size: 0.9rem;
     line-height: 1.5;
     color: var(--ink-2);
+  }
+
+  .install__wait {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .install__spinner {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-block-start: 3px;
+    border: 2px solid var(--line);
+    border-block-start-color: var(--accent-ink);
+    border-radius: 50%;
+    animation: install-spin 0.8s linear infinite;
+  }
+
+  .install__hint {
+    margin-block-start: 10px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+
+  @keyframes install-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .install__spinner {
+      animation: none;
+    }
   }
 
   .install__share {
