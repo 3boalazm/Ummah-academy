@@ -614,7 +614,9 @@ const isActive = (href: string) => path.startsWith(href);
   .mobile-menu__links :is(a, button) {
     display: block;
     width: 100%;
-    padding: 13px 8px;
+    /* 48px rows (still above the 44px touch target): at 13px the seven rows pushed "Get the app" below
+       the fold of a 390×844 phone, so it was reachable only by scrolling the menu */
+    padding: 9px 8px;
     font: inherit;
     font-size: 1.12rem;
     font-weight: 540;
