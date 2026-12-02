@@ -9,7 +9,7 @@
  *   visitor allows analytics in <ConsentBanner />. Ads storage is never granted.
  * - PUBLIC_GA_ID → Google Analytics 4 directly (gtag.js), same Consent Mode v2 rules and the same
  *   banner; ignored when PUBLIC_GTM_ID is set. Parsing lives in src/data/analytics-config.ts.
- * - Vercel Web Analytics → Automatically enabled when deployed to Vercel.
+ * - Vercel Web Analytics → rendered only in builds made on Vercel (VERCEL=1); other hosts get nothing.
  *   Uses @vercel/analytics package for privacy-friendly page view tracking.
  * track() (src/scripts/analytics.ts) already feeds both.
  */
@@ -17,6 +17,10 @@ import VercelAnalytics from '@vercel/analytics/astro';
 import { GA_ID as gaId, GTM_ID as gtmId } from '@/data/analytics-config';
 
 const env = import.meta.env;
+// Vercel Web Analytics loads /_vercel/insights/script.js, which only exists on Vercel. On any other host
+// (Hostinger) every page view requested it, got the 404 page (12.6 KB on the wire) and logged a console
+// error. Vercel sets VERCEL=1 while it builds, so the component is rendered there and nowhere else.
+const onVercel = Boolean(process.env.VERCEL);
 const plausibleDomain = String(env.PUBLIC_PLAUSIBLE_DOMAIN ?? '').trim();
 const plausibleSrc = String(env.PUBLIC_PLAUSIBLE_SRC ?? '').trim() || 'https://plausible.io/js/script.js';
 ---
@@ -98,5 +102,5 @@ const plausibleSrc = String(env.PUBLIC_PLAUSIBLE_SRC ?? '').trim() || 'https://p
   )
 }
 
-<!-- Vercel Web Analytics: privacy-friendly page view tracking -->
-<VercelAnalytics />
+{/* Vercel Web Analytics: privacy-friendly page view tracking — Vercel builds only (see onVercel above) */}
+{onVercel && <VercelAnalytics />}
