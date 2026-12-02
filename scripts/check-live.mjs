@@ -138,6 +138,12 @@ else if (!endpoint) warn('booking form has no server endpoint: requests exist on
 else if (/localhost|127\.0\.0\.1/.test(endpoint)) fail(`booking form posts to ${endpoint}: a local address (rebuild with a real PUBLIC_INTAKE_URL)`);
 else pass(`booking form posts to ${endpoint}`);
 const home = htmlOf.get('/') ?? '';
+// Vercel Web Analytics exists only on Vercel; anywhere else its script is a 404 on every page view.
+// Pass --vercel when checking a Vercel deployment, where it is expected.
+if (!args.includes('--vercel')) {
+  if (/_vercel\/insights/.test(home)) fail('the home page still loads /_vercel/insights/script.js, which 404s on this host (build on Vercel only: VERCEL=1)');
+  else pass('no Vercel-only script on this host');
+}
 const ga = home.match(/G-[A-Z0-9]{8,}/)?.[0];
 const gtm = home.match(/GTM-[A-Z0-9]{4,}/)?.[0];
 info(`analytics in the home page: ${ga ? `GA4 ${ga}` : gtm ? `GTM ${gtm}` : 'none (consent banner and Google tags are off)'}`);
