@@ -4,6 +4,8 @@
  * The button is always on the page (the dock pill and the row in the mobile menu) and only
  * goes away inside the installed app. One tap should end in the browser's own install window:
  *   - the browser has already offered (`beforeinstallprompt`) → we open its window straight away;
+ *   - no offer, but the browser has the Web Install API (`navigator.install`, Chrome/Edge 158+ on
+ *     desktop, Android to follow) → we open its window straight away, on a first visit too;
  *   - it has not offered YET — Chrome offers only after the page has loaded AND the visitor has
  *     tapped once and spent about 30 seconds on the site (https://web.dev/articles/install-criteria;
  *     desktop test browsers skip that rule, phones do not) — the card says it is getting ready, shows
@@ -60,6 +62,19 @@ const isIOS =
 
 /** Chromium browsers (Chrome, Edge, Samsung Internet…) are the ones that can offer an install to a page. */
 const canOffer = 'onbeforeinstallprompt' in window;
+
+/**
+ * The Web Install API (Chrome and Edge 158+ on desktop; Android is planned, and this picks it up by
+ * itself the day it ships): `navigator.install()` opens the browser's install window for THIS page
+ * straight from a tap — no offer to wait for, so no 30-second engagement rule.
+ */
+const nav = navigator as Navigator & {
+  install?: (options?: { manifest: string; manifestId?: string }) => Promise<unknown>;
+  getInstalledRelatedApps?: () => Promise<unknown[]>;
+};
+const canInstallDirectly = typeof nav.install === 'function';
+/** A rejection faster than a person can read and close a dialog means the window never opened. */
+const QUICK_REJECT_MS = 700;
 
 /**
  * Wires every `[data-install]` on the page — there are two: the pill in the bottom-left dock and
@@ -160,6 +175,32 @@ function init() {
     return true;
   };
 
+  let installing = false; // the browser's window is open: a second tap must not start another request
+  /**
+   * Open the browser's install window with the Web Install API. Must be the first thing a tap does:
+   * anything awaited before `navigator.install()` loses the tap and the browser refuses.
+   *   done      → installed (or already installed and opened)
+   *   dismissed → the visitor closed the window
+   *   failed    → the window never opened (old manifest, policy, an error): fall back to the card
+   */
+  const direct = (): Promise<'done' | 'dismissed' | 'failed'> => {
+    const started = performance.now();
+    let request: Promise<unknown>;
+    try {
+      request = nav.install!();
+    } catch {
+      return Promise.resolve('failed');
+    }
+    installing = true;
+    closeAll();
+    return request
+      .then(
+        () => 'done' as const,
+        (e: { name?: string }) => (e?.name === 'AbortError' && performance.now() - started > QUICK_REJECT_MS ? ('dismissed' as const) : ('failed' as const)),
+      )
+      .finally(() => (installing = false));
+  };
+
   /** Installed (or running as the app): no offer anywhere. */
   const hide = () => {
     for (const self of wired) {
@@ -180,13 +221,31 @@ function init() {
         closeCard(self);
         return;
       }
+      if (installing) return;
       closeAll(self);
       const variant = root.dataset.installVariant ?? 'pill';
+      // One tap, the browser's own install window, by whichever road this browser has. Our card
+      // appears only when the browser can open nothing yet.
       if (deferred) {
         track('install_open', { variant, mode: 'prompt' });
-        // one tap, the browser's own window — our card only if it refuses to open
         if (!(await ask())) openCard(self, 'native');
         return;
+      }
+      if (canInstallDirectly) {
+        track('install_open', { variant, mode: 'direct' });
+        const outcome = await direct();
+        if (outcome !== 'failed') {
+          track('install_choice', { outcome: outcome === 'done' ? 'accepted' : 'dismissed', via: 'direct' });
+          if (outcome === 'done') {
+            remember('installed');
+            hide();
+          }
+          return;
+        }
+        if (deferred) {
+          openCard(self, 'native'); // the offer arrived meanwhile: one more tap on Install
+          return;
+        }
       }
       const pane: Pane = isIOS ? 'ios' : alreadyInstalled ? 'installed' : offerMayCome() ? 'waiting' : 'manual';
       openCard(self, pane);
@@ -255,7 +314,6 @@ function init() {
 
   // installed but being browsed in a tab: Chrome will never offer, so say why instead of "use the menu"
   // (needs "related_applications" in the manifest; Chrome on Android answers it)
-  const nav = navigator as Navigator & { getInstalledRelatedApps?: () => Promise<unknown[]> };
   nav
     .getInstalledRelatedApps?.()
     .then((apps) => {
@@ -270,7 +328,7 @@ function init() {
     .catch(() => {});
 
   if (new URLSearchParams(location.search).has('installcheck')) {
-    void import('./install-check').then((m) => m.showInstallCheck(() => ({ offeredAt, alreadyInstalled, standalone, canOffer })));
+    void import('./install-check').then((m) => m.showInstallCheck(() => ({ offeredAt, alreadyInstalled, standalone, canOffer, canInstallDirectly })));
   }
 }
 

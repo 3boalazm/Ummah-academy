@@ -8,6 +8,8 @@ export interface InstallFacts {
   alreadyInstalled: boolean | null;
   standalone: boolean;
   canOffer: boolean;
+  /** navigator.install exists: the install window opens from a tap with no waiting */
+  canInstallDirectly: boolean;
 }
 
 const secs = (ms: number) => `${Math.round(ms / 1000)}s`;
@@ -43,6 +45,7 @@ export function showInstallCheck(facts: () => InstallFacts): void {
       'INSTALL CHECK (screenshot this)',
       `on this page: ${secs(performance.now())}`,
       `browser: ${ua}${webview ? '  [in-app browser]' : ''}`,
+      `instant install (navigator.install): ${f.canInstallDirectly ? 'YES' : 'no, this browser lacks it'}`,
       `can offer installs: ${f.canOffer ? 'yes' : 'no'}`,
       `offer received: ${f.offeredAt === null ? 'not yet' : `yes, at ${secs(f.offeredAt)}`}`,
       `already installed: ${f.alreadyInstalled === null ? 'unknown' : f.alreadyInstalled ? 'YES' : 'no'}`,

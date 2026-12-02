@@ -48,6 +48,16 @@ export async function newPage(browser, { width = 1280, height = 900, dpr = 1, mo
   if (context) page.once('close', () => context.close().catch(() => {}));
   await page.setViewport({ width, height, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: touch });
   if (userAgent) await page.setUserAgent(userAgent);
+  // Chrome 158+ has navigator.install(): a tap on "Get the app" would open the browser's REAL install
+  // window, which nobody answers in a headless run, and the page hangs. Tests run as a browser without
+  // it (phones today); the pwa suite puts its own stand-in back where it tests that road.
+  await page.evaluateOnNewDocument(() => {
+    try {
+      delete Navigator.prototype.install;
+    } catch {
+      /* not there: nothing to remove */
+    }
+  });
   if (!hint) {
     await page.evaluateOnNewDocument(() => {
       try {

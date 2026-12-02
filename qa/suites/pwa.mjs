@@ -396,6 +396,62 @@ export default async function pwa({ browser, base, pages }) {
     }
   }
 
+  /* 4d · the Web Install API (navigator.install, Chrome/Edge 158+): one tap opens the browser's install
+         window with no offer and no waiting. newPage() removes the real API (its window would hang a
+         headless run); each case puts back a stand-in that behaves the way the case needs. */
+  for (const name of ['accepted', 'dismissed', 'window never opened', 'offer wins']) {
+    const page = await newPage(browser, { width: 390, height: 844, mobile: true, touch: true, isolated: true });
+    try {
+      await page.evaluateOnNewDocument((kind) => {
+        navigator.install = () => {
+          window.__direct = (window.__direct ?? 0) + 1;
+          if (kind === 'accepted' || kind === 'offer wins') return Promise.resolve({});
+          const err = (n) => Object.assign(new Error(n), { name: n });
+          // a person needs about a second to read and close a dialog; an instant rejection means it never opened
+          if (kind === 'dismissed') return new Promise((_, reject) => setTimeout(() => reject(err('AbortError')), 1300));
+          return Promise.reject(err('DataError'));
+        };
+      }, name);
+      await open(page, base + '/');
+      const state = () =>
+        page.evaluate(() => {
+          const q = (s) => document.querySelector('.install--pill ' + s);
+          const pane = ['native', 'waiting', 'already', 'ios', 'manual'].find((p) => !q('[data-install-' + p + ']').hidden);
+          const root = document.querySelector('.install--pill');
+          return { direct: window.__direct ?? 0, asked: window.__prompted ?? 0, open: !q('[data-install-card]').hidden, pane, buttonGone: root.hasAttribute('data-installed') };
+        });
+      checked += 1;
+      if (name === 'offer wins') {
+        await page.evaluate(offerInstall);
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      await page.click('.install--pill [data-install-open]');
+      await new Promise((r) => setTimeout(r, 250));
+      let s = await state();
+      if (name === 'accepted') {
+        if (s.direct !== 1 || s.open || !s.buttonGone) failures.push({ page: '/ (install)', detail: `navigator.install: one tap must open the install window, and the button goes once installed: ${JSON.stringify(s)}` });
+      } else if (name === 'dismissed') {
+        if (s.direct !== 1 || s.open) failures.push({ page: '/ (install)', detail: `navigator.install: the tap must open the install window with no card: ${JSON.stringify(s)}` });
+        // a second tap while the browser's window is open must not start another request or open the card
+        await page.click('.install--pill [data-install-open]');
+        await new Promise((r) => setTimeout(r, 200));
+        s = await state();
+        if (s.direct !== 1 || s.open) failures.push({ page: '/ (install)', detail: `a tap while the install window is open must do nothing: ${JSON.stringify(s)}` });
+        await new Promise((r) => setTimeout(r, 1200));
+        s = await state();
+        if (s.open || s.buttonGone) failures.push({ page: '/ (install)', detail: `closing the install window must leave the button and no card: ${JSON.stringify(s)}` });
+      } else if (name === 'window never opened') {
+        if (s.direct !== 1 || !s.open || s.pane !== 'waiting') failures.push({ page: '/ (install)', detail: `when navigator.install fails at once the card must take over: ${JSON.stringify(s)}` });
+      } else if (s.asked !== 1 || s.direct !== 0 || s.open) {
+        failures.push({ page: '/ (install)', detail: `with an offer in hand the tap must use it (and only it): ${JSON.stringify(s)}` });
+      }
+    } catch (e) {
+      failures.push({ page: '/ (install)', detail: `navigator.install ${name}: ${e.message}` });
+    } finally {
+      await page.close();
+    }
+  }
+
   /* 5 · an installed app is never asked again (iOS reports navigator.standalone,
         Chrome/Android the display-mode media feature — neither placement may show) */
   {
