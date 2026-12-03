@@ -11,7 +11,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const C = copy(lang).tilawa;
 const B = C.bench;
-const strings = { ...C.S, lang, loadingDownload: B.loadingDownload, loadingCached: B.loadingCached, loadingAlmost: B.loadingAlmost };
+const strings = { ...C.S, lang, loadingDownload: B.loadingDownload, loadingCached: B.loadingCached, loadingAlmost: B.loadingAlmost, again: B.again, againPassage: B.againPassage };
 const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
 ---
 
@@ -76,6 +76,7 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
             <h3>{B.micTitle}</h3>
             <p>{B.micText}</p>
           </div>
+          <button class="btn btn--glass" type="button" data-tw="btn-cancel-mic">{B.cancel}</button>
         </div>
 
         <div class="tw__view" data-tw="view-mic-error" role="alert" hidden>
@@ -86,27 +87,34 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
           <button class="btn btn--primary" type="button" data-tw="btn-retry-mic"><Icon name="arrow-clockwise" weight="bold" /> {B.retry}</button>
         </div>
 
+        <!-- first in the card once a take ends: the verdict and the way on, then the ayah and the notes -->
+        <div class="tw__view" data-tw="view-stopped" hidden>
+          <p class="tw__summary" data-tw="summary" role="status"></p>
+          <div class="tw__actions">
+            <button class="btn btn--primary" type="button" data-tw="btn-again"><Icon name="arrow-clockwise" weight="bold" /> <span data-tw="again-label">{B.again}</span></button>
+            <button class="btn btn--glass" type="button" data-tw="btn-free" hidden>{B.free}</button>
+          </div>
+        </div>
+
         <div class="tw__recitation" data-tw="recitation" hidden>
           <div class="tw__place-row">
             <p class="tw__place" data-tw="place"></p>
             <span class="tw__level" data-tw="level" aria-hidden="true"><span></span></span>
           </div>
           <p class="tw__ayah quranic" data-tw="ayah" dir="rtl" lang="ar" aria-live="off"></p>
-          <p class="tw__hint" data-tw="hint"></p>
-          <div class="tw__notes" data-tw="notes-wrap" hidden>
-            <h3>{B.notesTitle}</h3>
-            <ol role="list" data-tw="notes" aria-live="polite"></ol>
-          </div>
+          <p class="tw__hint" data-tw="hint" role="status"></p>
         </div>
 
+        <!-- Stop sits right under the ayah: notes grow below it, never between them -->
         <div class="tw__view" data-tw="view-listening" hidden>
           <button class="btn btn--glass tw__stop" type="button" data-tw="btn-stop"><span class="tw__stop-icon" aria-hidden="true"></span> {B.stop}</button>
           <p class="tw__note"><span class="tw__dot tw__dot--live" aria-hidden="true"></span> {B.listeningNote}</p>
+          <p class="tw__quiet" data-tw="quiet" role="status" hidden>{C.S.quiet}</p>
         </div>
 
-        <div class="tw__view" data-tw="view-stopped" hidden>
-          <p class="tw__summary" data-tw="summary"></p>
-          <button class="btn btn--primary" type="button" data-tw="btn-again"><Icon name="arrow-clockwise" weight="bold" /> {B.again}</button>
+        <div class="tw__notes tw__off" data-tw="notes-wrap" hidden>
+          <h3>{B.notesTitle}</h3>
+          <ol role="list" data-tw="notes" aria-live="polite"></ol>
         </div>
 
         <details class="tw__passage" data-tw="passage">
@@ -227,6 +235,7 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
     gap: 22px;
     padding: clamp(20px, 3.4vw, 40px);
     min-height: 520px;
+    scroll-margin-top: calc(var(--header-h) + 12px);
   }
 
   .tw__head {
@@ -261,8 +270,9 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--success);
-    background: rgb(31 122 77 / 0.08);
-    box-shadow: inset 0 0 0 1px rgb(31 122 77 / 0.16);
+    /* on the card's own white: on a green tint the 12.8px label read at 4.28:1, below AA */
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px rgb(31 122 77 / 0.3);
     white-space: nowrap;
   }
 
@@ -494,12 +504,25 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
   }
 
   .tw__ayah {
-    /* two lines reserved, so the card doesn't jump as ayahs change */
+    /* two lines reserved, so the card doesn't jump as ayahs change; a long ayah scrolls inside this box
+       (the current word is kept in view) so Stop stays on screen */
+    position: relative;
+    max-height: min(44svh, 440px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-block-end: 0.2em;
     min-height: 4em;
     font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.15rem);
     line-height: 2;
     text-align: start;
     overflow-wrap: anywhere;
+  }
+
+  /* set by the script only when the ayah overflows: its edges fade, so a half line reads as "more" */
+  .tw__ayah[role='region'] {
+    padding-block: 0.7em;
+    mask-image: linear-gradient(to bottom, transparent, #000 0.9em, #000 calc(100% - 0.9em), transparent);
   }
 
   .tw__ayah:empty::before {
@@ -584,6 +607,26 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
       opacity: 0;
       translate: 0 -4px;
     }
+  }
+
+  .tw__notes.tw__off,
+  .tw__actions [hidden],
+  .tw__quiet[hidden] {
+    display: none;
+  }
+
+  .tw__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tw__quiet {
+    max-width: 44ch;
+    font-size: 0.92rem;
+    font-weight: 560;
+    color: var(--tw-mark);
   }
 
   .tw__stop-icon {

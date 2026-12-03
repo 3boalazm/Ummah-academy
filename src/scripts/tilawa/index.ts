@@ -4,9 +4,13 @@
  * Adapted from the Tilawa demo (github.com/yazinsai/tilawa, MIT). The engine and onnxruntime-web load only when the
  * visitor presses Start; the model, reference and runtime come from https://tilawa.dev/v1/ (the SDK default) and are
  * kept in the Cache API, so the next start works offline. Audio never leaves the device.
+ *
+ * Beyond the demo, this page is built for reciting on a phone from memory: the current word stays in view inside long
+ * ayahs, the screen stays awake, a silent or lost microphone and an engine failure are said out loud, and every way
+ * back (again, retry, cancel) returns to what the visitor was doing.
  */
 import { ayahsRecited, type CheckerEvent, type EngineEvent, type MemorizationPassage, type PositionEvent, type TilawaSession, type WordRef } from '@tilawa/core';
-import type { LoadProgress, Microphone, Tilawa } from '@tilawa/core/web';
+import type { LoadProgress, Microphone, MicrophoneOptions, Tilawa } from '@tilawa/core/web';
 import { ayahKey, displayIndex, indexQuran, surahList, type QuranText, type QuranVerse } from './quran-words';
 import { prepareMic } from './mic';
 
@@ -24,8 +28,14 @@ interface Strings {
   noPlace: string;
   recited: string;
   zero: string;
-  one: string;
-  many: string;
+  /** "{n} words are worth a second look", by Intl.PluralRules category (Arabic needs all of them) */
+  count: Record<'one' | 'two' | 'few' | 'many' | 'other', string>;
+  failed: string;
+  micLost: string;
+  quiet: string;
+  again: string;
+  againPassage: string;
+  passageDone: string;
   listError: string;
   surahFallback: string;
   loadingDownload: string;
@@ -48,6 +58,16 @@ interface NoteGroup {
 type View = 'idle' | 'loading' | 'load-error' | 'mic-pending' | 'mic-error' | 'listening' | 'stopped';
 const VIEWS: View[] = ['idle', 'loading', 'load-error', 'mic-pending', 'mic-error', 'listening', 'stopped'];
 const STAGE_WEIGHT = { model: 0.75, reference: 0.2, warmup: 0.05 } as const;
+/**
+ * "I can't hear you": until the first sound above SILENCE_DB, this long without it means a muted or
+ * wrong microphone. After that a quiet stretch is just the reciter pausing to remember, so only a dead
+ * input (below DEAD_DB, quieter than any real room) is worth a warning.
+ */
+const SILENCE_DB = -60;
+const DEAD_DB = -90;
+const QUIET_AFTER_MS = 8000;
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initTilawa() {
   const root = document.querySelector<HTMLElement>('[data-tilawa]');
@@ -65,9 +85,17 @@ export function initTilawa() {
 
   function show(view: View) {
     for (const v of VIEWS) $(`view-${v}`).hidden = v !== view;
-    $('recitation').hidden = view !== 'listening' && view !== 'stopped';
+    const reciting = view === 'listening' || view === 'stopped';
+    $('recitation').hidden = !reciting;
+    $('notes-wrap').classList.toggle('tw__off', !reciting);
     root!.dataset.view = view;
     $<HTMLButtonElement>('btn-passage').disabled = view === 'loading' || view === 'mic-pending' || view === 'listening';
+  }
+
+  /** The card changed shape under the visitor (a take began or ended): make sure its top is on screen. */
+  function bringIntoView() {
+    const { top } = root!.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight * 0.4) root!.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }
 
   // ── Loading: the Qur'an display text and the engine ──────────────────────────────────────────────
@@ -117,52 +145,92 @@ export function initTilawa() {
   interface Take {
     session: TilawaSession;
     mic: Microphone | null;
+    context: AudioContext | undefined;
     events: EngineEvent[];
     view: RecitationView;
   }
   let take: Take | null = null;
   let starting = false;
+  let stopping = false;
+  /** bumps on cancel, so a start that is still waiting on something gives up quietly */
+  let generation = 0;
+  let pendingMic: ReturnType<typeof prepareMic> = null;
+  /** what the last take was, for "again" and "retry" */
+  let lastPassage: MemorizationPassage | undefined;
 
   async function start(passage?: MemorizationPassage) {
     if (starting || take) return;
     starting = true;
+    lastPassage = passage;
+    const run = ++generation;
+    const abandoned = () => run !== generation;
     // Before any await: keeps the tap's user gesture for iOS audio (listen() takes ownership).
     let prepared = prepareMic();
+    pendingMic = prepared;
+    const context = prepared?.context;
+    const stream = prepared?.stream;
     try {
       show('loading');
       const [tilawa, quran] = await Promise.all([loadTilawa(), loadQuran()]);
+      if (abandoned()) return;
       show('mic-pending');
       const session = passage ? tilawa.startMemorization(passage, { confirm: { after: 'next-word' } }) : tilawa.startFreeRecitation();
-      const current: Take = { session, mic: null, events: [], view: new RecitationView(quran, passage ?? null) };
+      const current: Take = { session, mic: null, context, events: [], view: new RecitationView(quran, passage ?? null) };
       session.subscribe((e) => {
         current.events.push(e);
         current.view.handle(e);
       });
       try {
-        const opts = prepared ? { onLevel: meter, prepared } : { onLevel: meter };
+        const options: MicrophoneOptions = { onLevel: meter, onError: (e) => failed(current, e) };
+        if (prepared) options.prepared = prepared;
         prepared = null;
-        current.mic = await tilawa.listen(session, opts);
+        current.mic = await tilawa.listen(session, options);
       } catch (e) {
         session.dispose();
-        showMicError(e);
+        if (!abandoned()) showMicError(e);
+        return;
+      }
+      if (abandoned()) {
+        // cancelled while the permission prompt was open, and allowed afterwards
+        void current.mic.stop().catch(() => {});
+        session.dispose();
         return;
       }
       take = current;
       show('listening');
+      watch(current, stream);
+      bringIntoView();
     } catch (e) {
-      prepared?.release();
+      if (abandoned()) return;
       if (e instanceof Error && e.name === 'AbortError') return show('idle');
       console.error(e);
       $('load-error-detail').textContent = e instanceof Error ? e.message : String(e);
       show('load-error');
     } finally {
-      starting = false;
+      prepared?.release(); // still ours only when listen() never took it
+      if (!abandoned()) {
+        starting = false;
+        pendingMic = null;
+      }
     }
   }
 
-  async function stop() {
+  /** Leave "getting ready" or "allow the microphone" at any point. */
+  function cancel() {
+    if (!starting) return;
+    generation++;
+    starting = false;
+    loadAbort?.abort();
+    pendingMic?.release();
+    pendingMic = null;
+    show('idle');
+  }
+
+  async function stop(reason?: string) {
     const t = take;
-    if (!t) return;
+    if (!t || stopping) return;
+    stopping = true;
+    unwatch();
     const btn = $<HTMLButtonElement>('btn-stop');
     btn.disabled = true;
     try {
@@ -171,14 +239,72 @@ export function initTilawa() {
       console.error(e);
     }
     take = null;
+    stopping = false;
     btn.disabled = false;
-    const mistakes = t.session.mistakes().filter(isShown);
-    $('summary').textContent = summary(t.view.quran, ayahsRecited(t.events), mistakes.length);
+    const recited = ayahsRecited(t.events);
+    // count what is on screen, so the sentence and the notes below it can never disagree
+    const words = t.view.wordsNoted();
+    $('summary').textContent = [reason, summary(t.view.quran, recited, words)].filter(Boolean).join(' ');
     t.session.dispose();
     meter(-100);
+    $('again-label').textContent = lastPassage ? S.againPassage : S.again;
+    $('btn-free').hidden = !lastPassage;
     show('stopped');
-    t.view.review();
+    if (recited.length || words) t.view.settle();
+    else $('recitation').hidden = true; // nothing was found: an empty "Listening" panel would only mislead
+    bringIntoView();
   }
+
+  /** The engine could not process audio any further: end the take and say so, keeping what was noted. */
+  function failed(t: Take, e: unknown) {
+    if ((e as { name?: string })?.name === 'SessionEndedError') return;
+    console.error(e);
+    if (take === t) void stop(S.failed);
+  }
+
+  // ── While listening: keep the screen on, notice silence and a lost microphone ────────────────────
+  let quietTimer = 0;
+  let heard = false; // has this take heard anything yet
+  let aliveAt = 0; // listening start, then the last moment the input was alive
+  let wakeLock: WakeLockSentinel | null = null;
+
+  async function keepAwake() {
+    try {
+      const lock = await navigator.wakeLock?.request('screen');
+      if (!lock) return;
+      if (!take) return void lock.release();
+      wakeLock = lock;
+    } catch {
+      /* battery saver, or not allowed: the screen behaves as usual */
+    }
+  }
+
+  function watch(t: Take, stream?: Promise<MediaStream>) {
+    heard = false;
+    aliveAt = performance.now();
+    $('quiet').hidden = true;
+    quietTimer = window.setInterval(() => ($('quiet').hidden = performance.now() - aliveAt < QUIET_AFTER_MS), 1000);
+    // a call, an unplugged headset or revoked permission ends the track without telling the engine
+    void stream?.then(
+      (s) => s.getAudioTracks().forEach((track) => track.addEventListener('ended', () => take === t && void stop(S.micLost))),
+      () => {},
+    );
+    void keepAwake();
+  }
+
+  function unwatch() {
+    clearInterval(quietTimer);
+    $('quiet').hidden = true;
+    void wakeLock?.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !take) return;
+    void take.context?.resume().catch(() => {}); // iOS suspends audio while the page is in the background
+    aliveAt = performance.now();
+    void keepAwake(); // a wake lock is dropped whenever the page is hidden
+  });
 
   const surahName = (quran: QuranText, surah: number) => {
     const a = quran.get(ayahKey(surah, 1));
@@ -186,20 +312,25 @@ export function initTilawa() {
   };
   const ref = (surah: number, from: number, to?: number) => digits(`${surah}:${from}${to && to !== from ? `–${to}` : ''}`);
 
-  function summary(quran: QuranText, recited: { surah: number; ayah: number }[], mistakes: number): string {
+  const plural = new Intl.PluralRules(S.lang);
+  const counted = (n: number) => (n === 0 ? S.zero : fill(S.count[plural.select(n) as keyof Strings['count']] ?? S.count.other, { n: digits(n) }));
+
+  function summary(quran: QuranText, recited: { surah: number; ayah: number }[], words: number): string {
     if (!recited.length) return S.noPlace;
+    // what was recited, not the path taken: going back to repeat an ayah must not read as "2–4 and 3–5"
+    const bySurah = new Map<number, Set<number>>(); // surahs in the order first heard
+    for (const r of recited) bySurah.set(r.surah, (bySurah.get(r.surah) ?? new Set()).add(r.ayah));
     const runs: string[] = [];
-    let i = 0;
-    while (i < recited.length) {
-      const first = recited[i];
-      let last = first;
-      while (i + 1 < recited.length && recited[i + 1].surah === first.surah && recited[i + 1].ayah === last.ayah + 1) last = recited[++i];
-      i++;
-      runs.push(`${surahName(quran, first.surah)} ${ref(first.surah, first.ayah, last.ayah)}`);
+    for (const [surah, set] of bySurah) {
+      const ayahs = [...set].sort((a, b) => a - b);
+      for (let i = 0; i < ayahs.length; i++) {
+        const first = ayahs[i];
+        while (ayahs[i + 1] === ayahs[i] + 1) i++;
+        runs.push(`${surahName(quran, surah)} ${ref(surah, first, ayahs[i])}`);
+      }
     }
     const list = new Intl.ListFormat(S.lang, { type: 'conjunction' }).format(runs);
-    const notes = mistakes === 0 ? S.zero : mistakes === 1 ? S.one : fill(S.many, { n: digits(mistakes) });
-    return `${fill(S.recited, { runs: list })} ${notes}`;
+    return `${fill(S.recited, { runs: list })} ${counted(words)}`;
   }
 
   function showMicError(e: unknown) {
@@ -214,6 +345,11 @@ export function initTilawa() {
   const levelBar = $('level').firstElementChild as HTMLElement;
   function meter(db: number) {
     levelBar.style.setProperty('--level', String(Math.max(0, Math.min(1, (db + 60) / 50))));
+    if (db > SILENCE_DB) heard = true;
+    if (db > (heard ? DEAD_DB : SILENCE_DB)) {
+      aliveAt = performance.now();
+      $('quiet').hidden = true;
+    }
   }
 
   // ── The recitation display: the current ayah, the current word, and confirmed notes ──────────────
@@ -221,6 +357,7 @@ export function initTilawa() {
     private shown: string | null = null;
     private spans: HTMLSpanElement[] = [];
     private readonly marks = new Map<string, CheckerEvent>();
+    private readonly passage: MemorizationPassage | null;
     /** One card per run of neighbouring words with the same kind of mistake (a skipped part is one card). */
     private groups: NoteGroup[] = [];
     private readonly byId = new Map<string, NoteGroup>();
@@ -229,13 +366,14 @@ export function initTilawa() {
 
     constructor(quran: QuranText, passage: MemorizationPassage | null) {
       this.quran = quran;
+      this.passage = passage;
       this.ayah.replaceChildren();
       delete this.ayah.dataset.ref;
+      this.fit();
       $('notes').replaceChildren();
       $('notes-wrap').hidden = true;
       $('place').textContent = passage ? `${surahName(quran, passage.surah)} ${ref(passage.surah, passage.fromAyah, passage.toAyah)}` : S.listening;
-      $('hint').textContent = passage ? S.hintPassage : S.hintFree;
-      $('hint').hidden = false;
+      this.say(passage ? S.hintPassage : S.hintFree);
     }
 
     handle(e: EngineEvent) {
@@ -243,19 +381,29 @@ export function initTilawa() {
       else if (e.type === 'checker') this.checker(e);
     }
 
-    private position(e: PositionEvent) {
-      const top = e.observed[0];
+    /** Shows the hint line (it hides while the place is locked). */
+    private say(text: string) {
       const hint = $('hint');
-      if (e.state === 'lost') hint.textContent = S.hintLost;
-      else if (e.state === 'acquiring' && !this.shown) hint.textContent = S.hintFinding;
-      if (e.state === 'ambiguous') {
-        hint.hidden = false;
-        hint.textContent = S.hintAmbiguous;
-      }
+      if (hint.textContent !== text) hint.textContent = text; // unchanged text is not announced again
+      hint.hidden = false;
+    }
+
+    private position(e: PositionEvent) {
+      if (e.state === 'lost') this.say(S.hintLost);
+      else if (e.state === 'ambiguous') this.say(S.hintAmbiguous);
+      else if (e.state === 'acquiring' && !this.shown) this.say(S.hintFinding);
       // Only a locked position moves the display: ambiguous candidates would flicker between ayahs.
+      const top = e.observed[0];
       if (!top || e.state !== 'locked') return;
-      hint.hidden = true;
+      $('hint').hidden = true;
       this.showWord(top.word);
+      if (this.atPassageEnd(top.word)) this.say(S.passageDone);
+    }
+
+    /** The last word of the declared passage: nothing more will light up, so say what to do next. */
+    private atPassageEnd(w: WordRef) {
+      const p = this.passage;
+      return !!p && w.surah === p.surah && w.ayah === p.toAyah && displayIndex(w.surah, w.ayah, w.word) === this.spans.length - 1;
     }
 
     /** Draws an ayah (once) and re-applies the marks that fall in it. */
@@ -279,8 +427,25 @@ export function initTilawa() {
       this.ayah.append(marker);
       this.ayah.dataset.ref = key;
       $('place').textContent = `${surahName(this.quran, surah)} ${ref(surah, ayahNo)}`;
-      for (const m of this.marks.values()) this.applyMark(m);
+      this.ayah.scrollTop = 0;
+      this.paint();
       return true;
+    }
+
+    /** A long ayah scrolls inside its own box: make that box reachable by keyboard only when it does. */
+    private fit() {
+      if (this.ayah.scrollHeight > this.ayah.clientHeight + 1) {
+        this.ayah.tabIndex = 0;
+        this.ayah.setAttribute('role', 'region');
+        this.ayah.setAttribute('aria-label', $('place').textContent ?? '');
+      } else for (const a of ['tabindex', 'role', 'aria-label']) this.ayah.removeAttribute(a);
+    }
+
+    /** Keeps a word on screen inside a long ayah, a little above the middle so what comes next shows too. */
+    private follow(span: HTMLSpanElement | undefined) {
+      this.fit();
+      if (!span || this.ayah.scrollHeight <= this.ayah.clientHeight + 1) return;
+      this.ayah.scrollTo({ top: span.offsetTop - this.ayah.clientHeight * 0.35, behavior: reducedMotion() ? 'auto' : 'smooth' });
     }
 
     private showWord(w: WordRef) {
@@ -291,13 +456,29 @@ export function initTilawa() {
         s.classList.toggle('is-said', i < at);
         s.classList.toggle('is-current', i === at);
       });
+      this.follow(this.spans[at]);
     }
 
-    /** Shows a note's ayah with its mistakes marked (the first note when none is given). */
-    review(group: NoteGroup | undefined = this.groups[0]) {
-      if (!group || !this.render(group.surah, group.ayah)) return;
+    /** The take is over: show the first note, or the last ayah at rest (no "current word" left behind). */
+    settle() {
+      if (this.groups.length) return this.review(this.groups[0]);
+      this.spans.forEach((s) => s.classList.remove('is-current'));
+      this.fit();
+      $('hint').hidden = true;
+    }
+
+    /** Shows a note's ayah with its mistakes marked. */
+    review(group: NoteGroup) {
+      if (!this.render(group.surah, group.ayah)) return;
       this.spans.forEach((s) => s.classList.remove('is-said', 'is-current'));
+      $('hint').hidden = true;
       this.setActive(group);
+      this.follow(this.spans[displayIndex(group.surah, group.ayah, group.items[0].word)]);
+    }
+
+    /** How many distinct words the notes point at. */
+    wordsNoted() {
+      return new Set(this.groups.flatMap((g) => g.items.map((i) => `${g.surah}:${g.ayah}:${i.word}`))).size;
     }
 
     private setActive(group: NoteGroup | null) {
@@ -311,16 +492,12 @@ export function initTilawa() {
       if (!isShown(e)) return;
       if (e.state === 'confirmed') {
         this.marks.set(e.id, e);
-        this.applyMark(e);
+        this.paint();
         this.addNote(e);
       } else if (e.state === 'resolved' && this.marks.delete(e.id)) {
         // A self-correction: take the note back.
         this.removeNote(e.id);
-        const span = this.spanFor(e.location);
-        if (span) {
-          span.classList.remove('is-marked');
-          span.removeAttribute('title');
-        }
+        this.paint();
       }
     }
 
@@ -329,12 +506,20 @@ export function initTilawa() {
       return this.spans[displayIndex(w.surah, w.ayah, w.word)];
     }
 
-    private applyMark(e: CheckerEvent) {
-      const span = this.spanFor(e.location);
-      if (!span || !isShown(e)) return;
-      span.classList.add('is-marked');
-      span.dataset.mark = e.errorClass;
-      span.title = S.classes[e.errorClass][1];
+    /** Re-draws every mark on the ayah on screen (a word can carry two; taking one back must keep the other). */
+    private paint() {
+      for (const s of this.spans) {
+        s.classList.remove('is-marked');
+        s.removeAttribute('title');
+        delete s.dataset.mark;
+      }
+      for (const e of this.marks.values()) {
+        const span = this.spanFor(e.location);
+        if (!span || !isShown(e)) continue;
+        span.classList.add('is-marked');
+        span.dataset.mark = e.errorClass;
+        span.title = S.classes[e.errorClass][1];
+      }
     }
 
     private addNote(e: CheckerEvent & { errorClass: MistakeClass }) {
@@ -352,7 +537,10 @@ export function initTilawa() {
         btn.dataset.class = e.errorClass;
         li.append(btn);
         const created: NoteGroup = { cls: e.errorClass, surah, ayah, items: [], li, btn };
-        btn.addEventListener('click', () => this.review(created));
+        btn.addEventListener('click', () => {
+          this.review(created);
+          bringIntoView(); // the ayah being shown is above the list on a phone
+        });
         this.groups.push(created);
         $('notes').append(li);
         group = created;
@@ -376,7 +564,8 @@ export function initTilawa() {
         arWords.className = 'tw-note__word quranic';
         arWords.lang = 'ar';
         arWords.dir = 'rtl';
-        arWords.textContent = shown.join(' ');
+        // a skipped part is reported at its first word only: the ellipsis says it carries on from there
+        arWords.textContent = shown.join(' ') + (g.cls === 'skipped_passage' ? ' …' : '');
         head.append(arWords);
       }
       const body = document.createElement('span');
@@ -416,26 +605,36 @@ export function initTilawa() {
         }),
       );
       select.dataset.ready = '1';
-      syncRange();
+      resetRange();
     } catch {
       select.firstElementChild!.textContent = S.listError;
     }
   }
 
+  const ayahCount = () => Number($<HTMLSelectElement>('passage-surah').selectedOptions[0]?.dataset.ayahs ?? 286);
+
+  /** A newly picked surah starts at its beginning. */
+  function resetRange() {
+    $<HTMLInputElement>('passage-from').value = '1';
+    $<HTMLInputElement>('passage-to').value = String(Math.min(ayahCount(), 7));
+    syncRange();
+  }
+
+  /** Keeps "to" within the surah and never before "from" (the browser explains a typed one that is). */
   function syncRange() {
-    const select = $<HTMLSelectElement>('passage-surah');
-    const max = Number(select.selectedOptions[0]?.dataset.ayahs ?? 286);
+    const max = ayahCount();
     const from = $<HTMLInputElement>('passage-from');
     const to = $<HTMLInputElement>('passage-to');
     from.max = to.max = String(max);
-    if (Number(from.value) > max) from.value = '1';
+    if (Number(from.value) > max) from.value = String(max);
     if (Number(to.value) > max || Number(to.value) < Number(from.value)) to.value = String(Math.min(max, Number(from.value) + 6));
+    to.min = from.value || '1';
   }
 
   $('passage').addEventListener('toggle', () => {
     if (($('passage') as HTMLDetailsElement).open) void fillPassagePicker();
   });
-  $('passage-surah').addEventListener('change', syncRange);
+  $('passage-surah').addEventListener('change', resetRange);
   $('passage-from').addEventListener('change', syncRange);
   $<HTMLFormElement>('passage-form').addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -444,14 +643,17 @@ export function initTilawa() {
     const toAyah = Number($<HTMLInputElement>('passage-to').value);
     if (!surah || !fromAyah || toAyah < fromAyah) return;
     ($('passage') as HTMLDetailsElement).open = false;
+    bringIntoView();
     void start({ surah, fromAyah, toAyah });
   });
 
   // ── Buttons ──────────────────────────────────────────────────────────────────────────────────────
-  for (const name of ['btn-start', 'btn-again', 'btn-retry-load', 'btn-retry-mic']) $(name).addEventListener('click', () => void start());
+  for (const name of ['btn-start', 'btn-free']) $(name).addEventListener('click', () => void start());
+  for (const name of ['btn-again', 'btn-retry-load', 'btn-retry-mic']) $(name).addEventListener('click', () => void start(lastPassage));
+  for (const name of ['btn-cancel', 'btn-cancel-mic']) $(name).addEventListener('click', cancel);
   $('btn-stop').addEventListener('click', () => void stop());
-  $('btn-cancel').addEventListener('click', () => loadAbort?.abort());
-  window.addEventListener('pagehide', () => void take?.mic?.stop());
+  // leaving the page (also into the back/forward cache) ends the take, so it never comes back "listening" with no mic
+  window.addEventListener('pagehide', () => (take ? void stop() : cancel()));
 
   show('idle');
 }
