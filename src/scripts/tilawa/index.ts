@@ -36,6 +36,11 @@ interface Strings {
   again: string;
   againPassage: string;
   passageDone: string;
+  /** the recitation went on into another surah: {from} {ref} was left for {to} */
+  left: string;
+  followNew: string;
+  leftCount: string;
+  leftNote: Pair;
   listError: string;
   surahFallback: string;
   loadingDownload: string;
@@ -47,12 +52,14 @@ interface Strings {
 
 type MistakeClass = keyof Strings['classes'];
 interface NoteGroup {
-  cls: MistakeClass;
+  cls: MistakeClass | 'left_surah';
   surah: number;
   ayah: number;
   items: { id: string; word: number }[];
   li: HTMLLIElement;
   btn: HTMLButtonElement;
+  /** left_surah: the surah the recitation went into */
+  to?: number;
 }
 
 type View = 'idle' | 'loading' | 'load-error' | 'mic-pending' | 'mic-error' | 'listening' | 'stopped';
@@ -66,6 +73,18 @@ const STAGE_WEIGHT = { model: 0.75, reference: 0.2, warmup: 0.05 } as const;
 const SILENCE_DB = -60;
 const DEAD_DB = -90;
 const QUIET_AFTER_MS = 8000;
+/**
+ * Leaving a surah. Words heard in a surah before it is the one being recited (in free recitation: a first
+ * match on a look-alike verse must stay correctable), words heard in another before saying so, and how close
+ * to the end of the last ayah counts as finished (its last word is not always reported on its own).
+ */
+const HOME_WORDS = 3;
+const AWAY_WORDS = 3;
+const END_SLACK = 3;
+
+const wordKey = (w: WordRef) => `${w.ayah}:${w.word}`;
+/** within one surah */
+const earlier = (a: WordRef, b: WordRef) => a.ayah < b.ayah || (a.ayah === b.ayah && a.word < b.word);
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -249,7 +268,7 @@ export function initTilawa() {
     const recited = ayahsRecited(t.events);
     // count what is on screen, so the sentence and the notes below it can never disagree
     const words = t.view.wordsNoted();
-    $('summary').textContent = [reason, summary(t.view.quran, recited, words)].filter(Boolean).join(' ');
+    $('summary').textContent = [reason, summary(t.view.quran, recited, words, t.view.departures())].filter(Boolean).join(' ');
     t.session.dispose();
     meter(-100);
     $('again-label').textContent = lastPassage ? S.againPassage : S.again;
@@ -320,7 +339,7 @@ export function initTilawa() {
   const plural = new Intl.PluralRules(S.lang);
   const counted = (n: number) => (n === 0 ? S.zero : fill(S.count[plural.select(n) as keyof Strings['count']] ?? S.count.other, { n: digits(n) }));
 
-  function summary(quran: QuranText, recited: { surah: number; ayah: number }[], words: number): string {
+  function summary(quran: QuranText, recited: { surah: number; ayah: number }[], words: number, left: number): string {
     if (!recited.length) return S.noPlace;
     // what was recited, not the path taken: going back to repeat an ayah must not read as "2–4 and 3–5"
     const bySurah = new Map<number, Set<number>>(); // surahs in the order first heard
@@ -335,7 +354,9 @@ export function initTilawa() {
       }
     }
     const list = new Intl.ListFormat(S.lang, { type: 'conjunction' }).format(runs);
-    return `${fill(S.recited, { runs: list })} ${counted(words)}`;
+    // "nothing to look at again" must not be said over a note about leaving the surah
+    const verdict = [words || !left ? counted(words) : '', left ? fill(S.leftCount, { n: digits(left) }) : ''];
+    return [fill(S.recited, { runs: list }), ...verdict].filter(Boolean).join(' ');
   }
 
   function showMicError(e: unknown) {
@@ -379,6 +400,12 @@ export function initTilawa() {
     private readonly byId = new Map<string, NoteGroup>();
     private readonly ayah = $('ayah');
     readonly quran: QuranText;
+    /** The surah being recited: the earliest and latest word heard in it. */
+    private home: { first: WordRef; at: WordRef; heard: Set<string> } | null = null;
+    /** What has been heard of another surah since going on from `home`. */
+    private away: { at: WordRef; heard: Set<string> } | null = null;
+    /** Set while the display holds a place that was left: the note about it. */
+    private left: NoteGroup | null = null;
 
     constructor(quran: QuranText, passage: MemorizationPassage | null) {
       this.quran = quran;
@@ -388,6 +415,7 @@ export function initTilawa() {
       this.fit();
       $('notes').replaceChildren();
       $('notes-wrap').hidden = true;
+      $('left').hidden = true;
       $('place').textContent = passage ? `${surahName(quran, passage.surah)} ${ref(passage.surah, passage.fromAyah, passage.toAyah)}` : S.listening;
       this.say(passage ? S.hintPassage : S.hintFree);
     }
@@ -405,15 +433,108 @@ export function initTilawa() {
     }
 
     private position(e: PositionEvent) {
+      if (this.left && e.state !== 'locked') return; // the warning on screen is the thing to read
       if (e.state === 'lost') this.say(S.hintLost);
       else if (e.state === 'ambiguous') this.say(S.hintAmbiguous);
       else if (e.state === 'acquiring' && !this.shown) this.say(S.hintFinding);
       // Only a locked position moves the display: ambiguous candidates would flicker between ayahs.
       const top = e.observed[0];
-      if (!top || e.state !== 'locked') return;
+      if (!top || e.state !== 'locked' || !this.track(e, top)) return;
       $('hint').hidden = true;
       this.showWord(top.word);
       if (this.atPassageEnd(top.word)) this.say(S.passageDone);
+    }
+
+    /**
+     * Going on into another surah before this one is finished is a slip a reciter needs to hear about
+     * (look-alike verses lead there), and the engine simply follows. So the page says it, and the display
+     * stays at the place that was left. True when the display should move to this position.
+     */
+    private track(e: PositionEvent, found: PositionEvent['observed'][number]): boolean {
+      const w = found.word;
+      const home = this.home;
+      // the engine was following one copy of a shared wording and has now settled on the other surah's
+      const copy = e.relocated && e.relocated.from.surah !== e.relocated.to.surah ? e.relocated : undefined;
+      if (!home || w.surah === home.at.surah) {
+        if (this.left) {
+          if (copy) this.removeGroup(this.left); // it was never away
+          this.rejoin();
+        }
+        this.away = null;
+        this.arrive(e, found);
+        return true;
+      }
+      if (!this.left && !this.unfinished(copy)) {
+        this.home = this.away = null;
+        this.arrive(e, found);
+        return true;
+      }
+      if (this.away?.at.surah !== w.surah) this.away = { at: w, heard: new Set() };
+      this.away.at = w;
+      this.away.heard.add(wordKey(w));
+      if (this.left || this.away.heard.size >= AWAY_WORDS) this.warn(home.at, w.surah);
+      return false;
+    }
+
+    private arrive(e: PositionEvent, found: PositionEvent['observed'][number]) {
+      const w = found.word;
+      const start = found.span?.start.surah === w.surah ? found.span.start : w;
+      this.home ??= { first: start, at: w, heard: new Set() };
+      if (earlier(start, this.home.first)) this.home.first = start;
+      this.home.at = w;
+      if (!e.spanHold) this.home.heard.add(wordKey(w)); // words that could be either copy prove nothing
+    }
+
+    /** Would going on to another surah now leave this one unfinished? */
+    private unfinished(copy: PositionEvent['relocated']): boolean {
+      const { first, at, heard } = this.home!;
+      const { surah, ayah, word } = at;
+      const p = this.passage;
+      if (p) {
+        // only the declared surah can be left; reading on past the passage has finished it
+        if (surah !== p.surah || ayah > p.toAyah) return false;
+      } else {
+        if (heard.size < HOME_WORDS) return false;
+        // all that was heard here lies inside the shared wording: the engine had the wrong copy
+        if (copy && copy.from.surah === surah && !earlier(first, copy.from)) return false;
+      }
+      const lastAyah = p ? ayah === p.toAyah : !this.quran.has(ayahKey(surah, ayah + 1));
+      const words = this.quran.get(ayahKey(surah, ayah))?.words.length ?? 0;
+      return !(lastAyah && displayIndex(surah, ayah, word) >= words - END_SLACK);
+    }
+
+    /** Says that the surah was left, and notes it once. */
+    private warn(from: WordRef, to: number) {
+      const vars = { from: surahName(this.quran, from.surah), ref: ref(from.surah, from.ayah), to: surahName(this.quran, to) };
+      if (!this.left) {
+        this.showWord(from);
+        this.left = this.noteDeparture(from, to);
+        navigator.vibrate?.([200, 100, 200]); // someone reciting from memory is often not looking
+      }
+      this.left.to = to;
+      this.drawNote(this.left);
+      const text = fill(S.left, vars);
+      if ($('left-text').textContent !== text) $('left-text').textContent = text; // unchanged text is not announced again
+      $('follow-label').textContent = fill(S.followNew, vars);
+      $('left').hidden = false;
+      $('hint').hidden = true;
+    }
+
+    private rejoin() {
+      this.left = null;
+      $('left').hidden = true;
+    }
+
+    /** "Carry on in the new surah": it was on purpose, so it is neither a note nor a place to go back to. */
+    acceptMove() {
+      const away = this.away;
+      if (!this.left || !away) return;
+      this.removeGroup(this.left);
+      this.rejoin();
+      this.home = { first: away.at, at: away.at, heard: away.heard };
+      this.away = null;
+      $('hint').hidden = true;
+      this.showWord(away.at);
     }
 
     /** The last word of the declared passage: nothing more will light up, so say what to do next. */
@@ -477,6 +598,7 @@ export function initTilawa() {
 
     /** The take is over: show the first note, or the last ayah at rest (no "current word" left behind). */
     settle() {
+      this.rejoin();
       if (this.groups.length) return this.review(this.groups[0]);
       this.spans.forEach((s) => s.classList.remove('is-current'));
       this.fit();
@@ -489,12 +611,19 @@ export function initTilawa() {
       this.spans.forEach((s) => s.classList.remove('is-said', 'is-current'));
       $('hint').hidden = true;
       this.setActive(group);
-      this.follow(this.spans[displayIndex(group.surah, group.ayah, group.items[0].word)]);
+      const at = displayIndex(group.surah, group.ayah, group.items[0].word);
+      // for a departure there is no wrong word to mark: show how far the recitation had come
+      if (group.cls === 'left_surah') this.spans.forEach((s, i) => s.classList.toggle('is-said', i <= at));
+      this.follow(this.spans[at]);
     }
 
     /** How many distinct words the notes point at. */
     wordsNoted() {
-      return new Set(this.groups.flatMap((g) => g.items.map((i) => `${g.surah}:${g.ayah}:${i.word}`))).size;
+      return new Set(this.groups.filter((g) => g.cls !== 'left_surah').flatMap((g) => g.items.map((i) => `${g.surah}:${g.ayah}:${i.word}`))).size;
+    }
+
+    departures() {
+      return this.groups.filter((g) => g.cls === 'left_surah').length;
     }
 
     private setActive(group: NoteGroup | null) {
@@ -545,35 +674,46 @@ export function initTilawa() {
       let group: NoteGroup;
       if (last && prev && last.cls === e.errorClass && last.surah === surah && last.ayah === ayah && word >= prev.word && word - prev.word <= 1) {
         group = last;
-      } else {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tw-note';
-        btn.dataset.class = e.errorClass;
-        li.append(btn);
-        const created: NoteGroup = { cls: e.errorClass, surah, ayah, items: [], li, btn };
-        btn.addEventListener('click', () => {
-          this.review(created);
-          bringIntoView(); // the ayah being shown is above the list on a phone
-        });
-        this.groups.push(created);
-        $('notes').append(li);
-        group = created;
-      }
+      } else group = this.addGroup(e.errorClass, surah, ayah);
       group.items.push({ id: e.id, word });
       group.items.sort((a, b) => a.word - b.word);
       this.byId.set(e.id, group);
       this.drawNote(group);
+    }
+
+    /** An empty note card at the end of the list. */
+    private addGroup(cls: NoteGroup['cls'], surah: number, ayah: number): NoteGroup {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tw-note';
+      btn.dataset.class = cls;
+      li.append(btn);
+      const group: NoteGroup = { cls, surah, ayah, items: [], li, btn };
+      btn.addEventListener('click', () => {
+        this.review(group);
+        bringIntoView(); // the ayah being shown is above the list on a phone
+      });
+      this.groups.push(group);
+      $('notes').append(li);
       $('notes-wrap').hidden = false;
+      return group;
+    }
+
+    private noteDeparture(from: WordRef, to: number): NoteGroup {
+      const same = this.groups.find((g) => g.cls === 'left_surah' && g.surah === from.surah && g.ayah === from.ayah && g.to === to);
+      if (same) return same; // slipping the same way again is one thing to look at
+      const group = this.addGroup('left_surah', from.surah, from.ayah);
+      group.items.push({ id: '', word: from.word });
+      return group;
     }
 
     private drawNote(g: NoteGroup) {
-      const [label, text] = S.classes[g.cls];
+      const [label, text] = g.cls === 'left_surah' ? S.leftNote : S.classes[g.cls];
       const head = document.createElement('span');
       head.className = 'tw-note__head';
       head.textContent = `${label} · ${ref(g.surah, g.ayah)}`;
-      const words = this.quran.get(ayahKey(g.surah, g.ayah))?.words ?? [];
+      const words = g.cls === 'left_surah' ? [] : (this.quran.get(ayahKey(g.surah, g.ayah))?.words ?? []);
       const shown = [...new Set(g.items.map((i) => displayIndex(g.surah, g.ayah, i.word)))].map((i) => words[i]).filter(Boolean);
       if (shown.length) {
         const arWords = document.createElement('span');
@@ -586,7 +726,7 @@ export function initTilawa() {
       }
       const body = document.createElement('span');
       body.className = 'tw-note__text';
-      body.textContent = text;
+      body.textContent = g.to ? fill(text, { to: surahName(this.quran, g.to) }) : text;
       g.btn.replaceChildren(head, body);
       g.btn.dataset.note = g.items.map((i) => i.id).join(' ');
     }
@@ -597,10 +737,12 @@ export function initTilawa() {
       this.byId.delete(id);
       g.items = g.items.filter((i) => i.id !== id);
       if (g.items.length) this.drawNote(g);
-      else {
-        g.li.remove();
-        this.groups = this.groups.filter((x) => x !== g);
-      }
+      else this.removeGroup(g);
+    }
+
+    private removeGroup(g: NoteGroup) {
+      g.li.remove();
+      this.groups = this.groups.filter((x) => x !== g);
       $('notes-wrap').hidden = !this.groups.length;
     }
   }
@@ -668,6 +810,7 @@ export function initTilawa() {
   for (const name of ['btn-again', 'btn-retry-load', 'btn-retry-mic']) $(name).addEventListener('click', () => void start(lastPassage));
   for (const name of ['btn-cancel', 'btn-cancel-mic']) $(name).addEventListener('click', cancel);
   $('btn-stop').addEventListener('click', () => void stop());
+  $('btn-follow').addEventListener('click', () => take?.view.acceptMove());
   // leaving the page (also into the back/forward cache) ends the take, so it never comes back "listening" with no mic
   window.addEventListener('pagehide', () => (take ? void stop() : cancel()));
 

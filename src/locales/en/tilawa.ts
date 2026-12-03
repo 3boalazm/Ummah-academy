@@ -90,6 +90,10 @@ export default {
     micLost: 'The microphone stopped (disconnected, or taken by another app).',
     quiet: 'I can’t hear you. Check that the right microphone is on, and come a little closer.',
     passageDone: 'You’ve reached the end of the passage. Stop when you’re ready to see your notes.',
+    left: 'You left {from} at {ref}, before its end, and went into {to}. Your place is held here.',
+    followNew: 'Carry on in {to}',
+    leftCount: 'Surahs left before the end: {n}.',
+    leftNote: ['Left the surah', 'The recitation went from here into {to}. Check what comes next.'],
     recited: 'You recited {runs}.',
     zero: 'Nothing to look at again.',
     count: {

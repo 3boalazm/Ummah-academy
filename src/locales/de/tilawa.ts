@@ -89,6 +89,10 @@ export default {
     micLost: 'Das Mikrofon hat aufgehört (getrennt oder von einer anderen App belegt).',
     quiet: 'Ich höre Sie nicht. Prüfen Sie, ob das richtige Mikrofon aktiv ist, und kommen Sie etwas näher.',
     passageDone: 'Sie haben das Ende des Abschnitts erreicht. Stoppen Sie, wenn Sie Ihre Hinweise sehen möchten.',
+    left: 'Sie haben {from} bei {ref} vor dem Ende verlassen und sind zu {to} übergegangen. Ihre Stelle bleibt hier stehen.',
+    followNew: 'In {to} weitermachen',
+    leftCount: 'Suren vor dem Ende verlassen: {n}.',
+    leftNote: ['Sure verlassen', 'Von hier ging die Rezitation zu {to} über. Prüfen Sie, wie es hier weitergeht.'],
     recited: 'Sie haben {runs} rezitiert.',
     zero: 'Nichts, was Sie noch einmal ansehen müssen.',
     count: {

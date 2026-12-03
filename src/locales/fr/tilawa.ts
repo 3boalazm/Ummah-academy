@@ -89,6 +89,10 @@ export default {
     micLost: 'Le microphone s’est arrêté (débranché ou utilisé par une autre application).',
     quiet: 'Je ne vous entends pas. Vérifiez que le bon microphone est actif et rapprochez-vous un peu.',
     passageDone: 'Vous êtes à la fin du passage. Arrêtez quand vous voulez voir vos notes.',
+    left: 'Vous avez quitté {from} à {ref}, avant la fin, pour {to}. Votre place reste affichée ici.',
+    followNew: 'Continuer dans {to}',
+    leftCount: 'Sourates quittées avant la fin : {n}.',
+    leftNote: ['Sourate quittée', 'La récitation est passée d’ici à {to}. Revoyez ce qui vient ensuite.'],
     recited: 'Vous avez récité {runs}.',
     zero: 'Rien à revoir.',
     count: {

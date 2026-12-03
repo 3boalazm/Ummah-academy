@@ -102,6 +102,11 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
             <p class="tw__place" data-tw="place"></p>
             <span class="tw__level" data-tw="level" aria-hidden="true"><span></span></span>
           </div>
+          <!-- the recitation went on into another surah: the ayah below holds the place that was left -->
+          <div class="tw__left" data-tw="left" hidden>
+            <p data-tw="left-text" role="alert"></p>
+            <button class="btn btn--glass btn--sm" type="button" data-tw="btn-follow"><span data-tw="follow-label"></span> <Icon name="arrow-right" weight="bold" class="icon-arrow" /></button>
+          </div>
           <p class="tw__ayah quranic" data-tw="ayah" dir="rtl" lang="ar" aria-live="off"></p>
           <p class="tw__hint" data-tw="hint" role="status"></p>
         </div>
@@ -552,6 +557,28 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
   .tw__ayah:empty::before {
     content: '…';
     color: var(--ink-3);
+  }
+
+  .tw__left {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-inline-start: 3px solid var(--tw-mark);
+    background: var(--tw-mark-bg);
+    font-size: 0.95rem;
+    font-weight: 560;
+    color: var(--ink);
+  }
+
+  .tw__left[hidden] {
+    display: none;
+  }
+
+  /* the warning takes its room from the ayah box, not from Stop */
+  .tw__left:not([hidden]) ~ .tw__ayah {
+    max-height: min(26svh, 280px);
   }
 
   .tw__hint {

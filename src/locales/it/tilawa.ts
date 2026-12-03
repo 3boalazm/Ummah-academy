@@ -89,6 +89,10 @@ export default {
     micLost: 'Il microfono si è fermato (scollegato o usato da un’altra app).',
     quiet: 'Non ti sento. Controlla che il microfono giusto sia attivo e avvicinati un po’.',
     passageDone: 'Sei arrivato alla fine del passo. Ferma quando vuoi vedere le note.',
+    left: 'Hai lasciato {from} al {ref}, prima della fine, e sei passato a {to}. Il tuo punto resta qui.',
+    followNew: 'Continua in {to}',
+    leftCount: 'Sure lasciate prima della fine: {n}.',
+    leftNote: ['Sura lasciata', 'Da qui la recitazione è passata a {to}. Ripassa cosa viene dopo.'],
     recited: 'Hai recitato {runs}.',
     zero: 'Niente da rivedere.',
     count: {

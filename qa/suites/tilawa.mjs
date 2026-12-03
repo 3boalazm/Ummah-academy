@@ -28,6 +28,8 @@ async function openTilawa(browser, base, path = '/tilawa/') {
     window.__tapSource = tap;
     window.__tw = { calls: [] };
     window.__locks = { asked: 0, released: 0 };
+    window.__buzz = 0;
+    navigator.vibrate = () => ((window.__buzz += 1), true);
     Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ((window.__locks.asked += 1), { release: async () => (window.__locks.released += 1) }) } });
     // a real (silent) audio track, so "the microphone was lost" can be played out
     navigator.mediaDevices.getUserMedia = async () => {
@@ -43,7 +45,19 @@ async function openTilawa(browser, base, path = '/tilawa/') {
 const click = (page, name) => page.evaluate((n) => document.querySelector(`[data-tw="${n}"]`).click(), name);
 const until = (page, view) => page.waitForFunction((v) => document.querySelector('[data-tilawa]').dataset.view === v, { timeout: 8000 }, view);
 const emit = (page, e) => page.evaluate((ev) => window.__tw.session.emit(ev), e);
-const pos = (page, surah, ayah, word, state = 'locked') => emit(page, { type: 'position', state, observed: state === 'lost' ? [] : [{ word: { surah, ayah, word } }] });
+const pos = (page, surah, ayah, word, state = 'locked', extra = {}) => emit(page, { type: 'position', state, observed: state === 'lost' ? [] : [{ word: { surah, ayah, word } }], ...extra });
+/** the engine switching from one copy of a shared wording to the other */
+const settled = (from, to) => ({ relocated: { from: { surah: from[0], ayah: from[1], word: from[2] }, to: { surah: to[0], ayah: to[1], word: to[2] } } });
+/** several words in a row, each as "surah:ayah:word" */
+const words = async (page, ...list) => {
+  for (const w of list) await pos(page, ...w.split(':').map(Number));
+};
+const place = (page) => page.evaluate(() => ({
+  ayah: document.querySelector('[data-tw="ayah"]').dataset.ref,
+  warning: document.querySelector('[data-tw="left"]').hidden ? '' : document.querySelector('[data-tw="left-text"]').textContent,
+  notes: [...document.querySelectorAll('[data-tw="notes"] .tw-note')].map((n) => n.dataset.class),
+  buzz: window.__buzz,
+}));
 const note = (page, id, errorClass, surah, ayah, word, state = 'confirmed') => emit(page, { type: 'checker', id, state, errorClass, location: { surah, ayah, word }, confidence: 0.9 });
 const text = (page, name) => page.$eval(`[data-tw="${name}"]`, (e) => (e.hidden ? '' : e.textContent.trim()));
 const listen = async (page) => {
@@ -164,6 +178,89 @@ export default async function tilawa({ browser, base }) {
     await until(page, 'stopped');
     const s = await text(page, 'summary');
     expect(/112:1–4/.test(s) && !/ and /.test(s), `repeating an ayah splits the summary: "${s}"`);
+  });
+
+  await scenario('leaving a surah', async (page, expect) => {
+    await listen(page);
+    await words(page, '36:1:1', '36:2:1', '36:2:2');
+    await words(page, '37:1:1', '37:1:2');
+    let at = await place(page);
+    expect(at.ayah === '36:2' && !at.warning, `two words of another surah must neither move the screen nor accuse: ${JSON.stringify(at)}`);
+    await words(page, '37:2:1');
+    at = await place(page);
+    expect(at.ayah === '36:2' && /Yaseen.*36:2.*Saaffaat/.test(at.warning) && at.notes.join() === 'left_surah' && at.buzz === 1, `going on into another surah mid-way must be said, noted and held: ${JSON.stringify(at)}`);
+    await words(page, '37:2:2');
+    await pos(page, 37, 3, 1, 'lost');
+    expect((await place(page)).ayah === '36:2' && (await text(page, 'hint')) === '', 'the held place moves, or a second message crowds the warning');
+    await words(page, '36:3:1');
+    at = await place(page);
+    expect(at.ayah === '36:3' && !at.warning && at.notes.length === 1, `coming back must release the screen and keep the note: ${JSON.stringify(at)}`);
+    await words(page, '37:1:1', '37:1:2', '37:2:1');
+    await click(page, 'btn-follow');
+    at = await place(page);
+    expect(at.ayah === '37:2' && !at.warning && at.notes.length === 1, `"carry on in the new surah" must follow and take that note back: ${JSON.stringify(at)}`);
+    await words(page, '37:2:2');
+    expect((await place(page)).ayah === '37:2', 'the chosen surah is not followed afterwards');
+    await click(page, 'btn-stop');
+    await until(page, 'stopped');
+    const s = await text(page, 'summary');
+    expect(/before the end: 1\./.test(s) && !/Nothing to look at/.test(s), `the verdict ignores that the surah was left: "${s}"`);
+    await page.evaluate(() => document.querySelector('[data-tw="notes"] .tw-note').click());
+    const shown = await page.evaluate(() => ({ ayah: document.querySelector('[data-tw="ayah"]').dataset.ref, said: document.querySelectorAll('[data-tw="ayah"] .tw-word.is-said').length }));
+    expect(shown.ayah === '36:2' && shown.said === 2, `the note does not show the place that was left: ${JSON.stringify(shown)}`);
+  });
+
+  await scenario('warning on a long ayah', async (page, expect) => {
+    await listen(page);
+    await words(page, '2:282:40', '2:282:41', '2:282:42', '3:2:1', '3:2:2', '3:2:3');
+    await wait(250);
+    const box = await page.evaluate(() => {
+      const at = (n) => document.querySelector(`[data-tw="${n}"]`).getBoundingClientRect().toJSON();
+      return { vh: innerHeight, warning: at('left'), follow: at('btn-follow'), stop: at('btn-stop') };
+    });
+    expect(box.warning.top >= 0 && box.follow.bottom <= box.vh && box.stop.bottom <= box.vh && box.follow.height >= 40, `the warning, its button and Stop must fit on a phone screen: ${JSON.stringify(box)}`);
+  });
+
+  await scenario('finishing a surah', async (page, expect) => {
+    await listen(page);
+    await words(page, '112:1:1', '112:1:2', '112:1:3', '112:4:2', '112:4:4', '113:1:1');
+    const at = await place(page);
+    expect(at.ayah === '113:1' && !at.warning && !at.notes.length, `going on after the end of a surah is not leaving it: ${JSON.stringify(at)}`);
+  });
+
+  await scenario('look-alike verses', async (page, expect) => {
+    await listen(page);
+    // the first match was the wrong copy: nothing had been recited "in" it yet
+    await words(page, '7:1:1', '2:1:1');
+    expect((await place(page)).ayah === '2:1', 'a corrected first match is held as if it were a surah that was left');
+    // three words, all inside a wording two places share, then the engine settles on the other one
+    await words(page, '37:1:1');
+    await words(page, '2:10:3', '2:10:4', '2:10:5');
+    await pos(page, 3, 10, 6, 'locked', settled([2, 10, 3], [3, 10, 3]));
+    let at = await place(page);
+    expect(at.ayah === '3:10' && !at.warning, `the engine settling which copy it hears is not the reciter leaving: ${JSON.stringify(at)}`);
+    // words of its own before the shared wording, then the other surah's continuation: that is the slip
+    await words(page, '3:11:1', '3:11:2', '3:12:1');
+    await pos(page, 8, 52, 4, 'locked', settled([3, 12, 1], [8, 52, 1]));
+    await words(page, '8:52:5', '8:52:6');
+    at = await place(page);
+    expect(at.ayah === '3:12' && at.warning && at.notes.length === 1, `slipping into a look-alike verse of another surah is not reported: ${JSON.stringify(at)}`);
+    await pos(page, 3, 12, 3, 'locked', settled([8, 52, 1], [3, 12, 1]));
+    at = await place(page);
+    expect(at.ayah === '3:12' && !at.warning && !at.notes.length, `a note the engine itself takes back stays: ${JSON.stringify(at)}`);
+  });
+
+  await scenario('leaving a declared passage', async (page, expect) => {
+    await passage(page, '36');
+    await until(page, 'listening');
+    await words(page, '36:1:1', '37:1:1', '37:1:2', '37:2:1');
+    let at = await place(page);
+    expect(at.ayah === '36:1' && at.warning, `leaving the declared surah is not reported: ${JSON.stringify(at)}`);
+    await words(page, '36:7:1', '36:7:2');
+    await pos(page, 36, 7, 7);
+    await words(page, '37:1:1');
+    at = await place(page);
+    expect(at.ayah === '37:1' && !at.warning, `going on after the declared passage is finished is held: ${JSON.stringify(at)}`);
   });
 
   await scenario('self-correction', async (page, expect) => {
