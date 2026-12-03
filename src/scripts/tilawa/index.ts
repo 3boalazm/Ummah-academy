@@ -41,7 +41,7 @@ interface Strings {
   loadingDownload: string;
   loadingCached: string;
   loadingAlmost: string;
-  mic: { denied: Pair; unavailable: Pair; insecure: Pair };
+  mic: { denied: Pair; unavailable: Pair; busy: Pair; failed: Pair; insecure: Pair };
   classes: Record<'wrong_word' | 'omitted_word' | 'added_word' | 'skipped_passage', Pair>;
 }
 
@@ -89,6 +89,8 @@ export function initTilawa() {
     $('recitation').hidden = !reciting;
     $('notes-wrap').classList.toggle('tw__off', !reciting);
     root!.dataset.view = view;
+    // a take owns the phone screen: the floating dock and the booking bar would sit on top of it
+    document.body.classList.toggle('tw-reciting', view === 'loading' || view === 'mic-pending' || view === 'listening');
     $<HTMLButtonElement>('btn-passage').disabled = view === 'loading' || view === 'mic-pending' || view === 'listening';
   }
 
@@ -130,7 +132,10 @@ export function initTilawa() {
           $('progress').style.setProperty('--progress', String(overall));
           $('progress-track').setAttribute('aria-valuenow', String(pct));
           $('progress-label').textContent = ar ? `${digits(pct)}٪` : `${pct}%`;
-          $('loading-detail').textContent = cached ? S.loadingCached : p.stage === 'warmup' ? S.loadingAlmost : S.loadingDownload;
+          // warming up is one long step with nothing to count: say so, and keep the bar visibly alive
+          const warming = done.model >= 1 && done.reference >= 1 && done.warmup < 1;
+          $('progress-track').classList.toggle('is-busy', warming);
+          $('loading-detail').textContent = warming ? S.loadingAlmost : cached ? S.loadingCached : S.loadingDownload;
         },
       }),
     );
@@ -334,11 +339,22 @@ export function initTilawa() {
   }
 
   function showMicError(e: unknown) {
-    const reason = (e as { reason?: string }).reason;
-    const key = reason === 'denied' ? 'denied' : reason === 'insecure-context' ? 'insecure' : 'unavailable';
+    const { reason, cause, message } = e as { reason?: string; message?: string; cause?: { name?: string; message?: string } };
+    const why = cause?.name ?? '';
+    // "no microphone" only when that is what the browser said: anything else is shown as it is
+    const key =
+      reason === 'denied' ? 'denied'
+      : reason === 'insecure-context' ? 'insecure'
+      : /NotFound|DevicesNotFound|Overconstrained/.test(why) || (reason === 'unavailable' && !cause) ? 'unavailable'
+      : /NotReadable|TrackStart/.test(why) ? 'busy'
+      : 'failed';
     const [title, detail] = S.mic[key];
     $('mic-error-title').textContent = title;
     $('mic-error-detail').textContent = detail;
+    const code = $('mic-error-code');
+    code.textContent = key === 'failed' ? [why, cause?.message ?? message].filter(Boolean).join(': ').slice(0, 200) : '';
+    code.hidden = !code.textContent;
+    console.error(e);
     show('mic-error');
   }
 

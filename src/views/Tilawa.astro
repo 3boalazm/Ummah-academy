@@ -83,6 +83,7 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
           <div class="tw__copy">
             <h3 data-tw="mic-error-title"></h3>
             <p data-tw="mic-error-detail"></p>
+            <p class="tw__error" data-tw="mic-error-code" dir="ltr" hidden></p>
           </div>
           <button class="btn btn--primary" type="button" data-tw="btn-retry-mic"><Icon name="arrow-clockwise" weight="bold" /> {B.retry}</button>
         </div>
@@ -437,6 +438,29 @@ const example = ['قُلْ', 'هُوَ', 'ٱللَّهُ', 'أَحَدٌ'];
     border-radius: inherit;
     background: var(--grad-accent-on);
     transition: width 0.3s var(--ease-out);
+  }
+
+  /* the warm-up step has nothing to count: the bar breathes so it does not look stuck */
+  .tw__progress:global(.is-busy) span {
+    animation: tw-busy 0.9s ease-in-out infinite alternate;
+  }
+
+  @keyframes tw-busy {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw__progress:global(.is-busy) span {
+      animation: none;
+    }
+  }
+
+  /* during a take the screen belongs to the recitation */
+  :global(body.tw-reciting .dock),
+  :global(body.tw-reciting .sticky-cta) {
+    display: none !important;
   }
 
   .tw__error {

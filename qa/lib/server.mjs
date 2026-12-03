@@ -42,6 +42,13 @@ export function serve(root) {
     }
     return null;
   };
+  // Pages go out under the same Content-Security-Policy as production (minus the https upgrade, which a
+  // plain-http test server cannot honour): a feature the policy refuses must fail here, not on the live site.
+  const vercel = JSON.parse(fs.readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+  const csp = vercel.headers
+    .find((h) => h.source === '/(.*)' && !h.has)
+    .headers.find((h) => h.key === 'Content-Security-Policy')
+    .value.replace(/;\s*upgrade-insecure-requests/, '');
   const server = http.createServer((req, res) => {
     const file = resolveFile(req.url || '/');
     if (!file) {
@@ -50,7 +57,8 @@ export function serve(root) {
       res.end(fs.existsSync(notFound) ? fs.readFileSync(notFound) : 'Not found');
       return;
     }
-    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', ...(type.startsWith('text/html') && { 'content-security-policy': csp }) });
     fs.createReadStream(file).pipe(res);
   });
   return new Promise((resolve) => {

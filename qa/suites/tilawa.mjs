@@ -9,6 +9,10 @@ import { readFileSync } from 'node:fs';
 import { newPage, open } from '../lib/browser.mjs';
 
 const MOCK = readFileSync(new URL('../lib/tilawa-mock.js', import.meta.url), 'utf8');
+/** The tap exactly as the installed engine ships it, and our file copy of it. */
+const ENGINE_TAP = readFileSync(new URL('../../node_modules/@tilawa/core/dist/web.js', import.meta.url), 'utf8').match(/const WORKLET = `([\s\S]*?)`;/)?.[1] ?? '';
+const OUR_TAP = readFileSync(new URL('../../src/scripts/tilawa/tap.worklet.js', import.meta.url), 'utf8');
+const code = (s) => s.replace(/^\s*\/\/.*$/gm, '').replace(/\s+/g, ' ').trim();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function openTilawa(browser, base, path = '/tilawa/') {
@@ -20,7 +24,8 @@ async function openTilawa(browser, base, path = '/tilawa/') {
     if (/tilawa\.dev/.test(r.url())) return r.abort();
     r.continue();
   });
-  await page.evaluateOnNewDocument(() => {
+  await page.evaluateOnNewDocument((tap) => {
+    window.__tapSource = tap;
     window.__tw = { calls: [] };
     window.__locks = { asked: 0, released: 0 };
     Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ((window.__locks.asked += 1), { release: async () => (window.__locks.released += 1) }) } });
@@ -30,7 +35,7 @@ async function openTilawa(browser, base, path = '/tilawa/') {
       window.__track = stream.getAudioTracks()[0];
       return stream;
     };
-  });
+  }, ENGINE_TAP);
   await open(page, base + path);
   return page;
 }
@@ -69,6 +74,30 @@ export default async function tilawa({ browser, base }) {
     } finally {
       await page?.close();
     }
+  }
+
+  checked += 1;
+  if (!ENGINE_TAP || code(ENGINE_TAP) !== code(OUR_TAP)) failures.push({ page: 'src/scripts/tilawa/tap.worklet.js', detail: 'the engine\'s microphone tap changed: copy the new WORKLET from @tilawa/core/dist/web.js' });
+
+  await scenario('microphone under the site policy', async (page, expect) => {
+    const refused = [];
+    page.on('console', (m) => /Content Security Policy|worklet/i.test(m.text()) && refused.push(m.text().slice(0, 160)));
+    await click(page, 'btn-start');
+    await page.waitForFunction(() => ['listening', 'mic-error'].includes(document.querySelector('[data-tilawa]').dataset.view), { timeout: 8000 });
+    const state = await page.evaluate(() => ({ view: document.querySelector('[data-tilawa]').dataset.view, why: document.querySelector('[data-tw="mic-error-code"]').textContent }));
+    expect(state.view === 'listening', `the microphone does not start under the production Content-Security-Policy: ${state.why} ${refused[0] ?? ''}`);
+    const bars = await page.evaluate(() => ['.dock', '.sticky-cta'].filter((s) => [...document.querySelectorAll(s)].some((e) => getComputedStyle(e).display !== 'none')));
+    expect(bars.length === 0, `floating bars cover the take: ${bars}`);
+  });
+
+  for (const [mode, title] of [['busy', /microphone is busy/i], ['broken', /couldn.t start the microphone/i]]) {
+    await scenario(`mic error: ${mode}`, async (page, expect) => {
+      await page.evaluate((m) => (window.__tw.listenMode = m), mode);
+      await click(page, 'btn-start');
+      await until(page, 'mic-error');
+      const got = `${await text(page, 'mic-error-title')} | ${await text(page, 'mic-error-code')}`;
+      expect(title.test(got) && (mode !== 'broken' || /InvalidStateError/.test(got)), `a failure that is not "no microphone" is described wrongly: ${got}`);
+    });
   }
 
   await scenario('following', async (page, expect) => {

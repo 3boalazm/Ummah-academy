@@ -20,7 +20,7 @@ export default {
     loadingTitle: 'Préparation…',
     loadingDownload: 'Téléchargement unique. La prochaine fois, Tilawa démarre aussitôt, même hors ligne.',
     loadingCached: 'Chargement depuis cet appareil.',
-    loadingAlmost: 'Presque prêt.',
+    loadingAlmost: 'Démarrage de l’écoute — quelques secondes sur un téléphone.',
     cancel: 'Annuler',
     loadErrorTitle: 'Tilawa n’a pas pu se préparer.',
     loadErrorText: 'Vérifiez votre connexion et réessayez. Ce qui est déjà téléchargé est conservé.',
@@ -103,6 +103,8 @@ export default {
     mic: {
       denied: ['L’accès au micro est bloqué.', 'Tilawa a besoin du micro pour vous entendre. Autorisez-le via l’icône à côté de la barre d’adresse (ou dans les paramètres du site), puis réessayez. Sur iPhone : Réglages › Safari › Micro.'],
       unavailable: ['Aucun micro trouvé.', 'Branchez un micro ou fermez les applications qui pourraient l’utiliser, puis réessayez.'],
+      busy: ['Le microphone est occupé.', 'Une autre application l’utilise (appel, enregistreur ou vidéo). Fermez-la, puis réessayez.'],
+      failed: ['Tilawa n’a pas pu démarrer le microphone.', 'Rechargez la page et réessayez. Si cela persiste, envoyez-nous la ligne ci-dessous.'],
       insecure: ['Cette page ne peut pas utiliser le micro.', 'Les navigateurs n’autorisent le micro que sur les pages sécurisées (https). Ouvrez la page en https et réessayez.'],
     },
     classes: {

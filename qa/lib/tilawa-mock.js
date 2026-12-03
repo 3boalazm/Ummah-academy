@@ -38,6 +38,20 @@ export async function createTilawa(o) {
         opts.prepared?.release();
         throw Object.assign(new Error('denied'), { reason: 'denied' });
       }
+      if (M.listenMode === 'busy' || M.listenMode === 'broken') {
+        opts.prepared?.release();
+        const cause = Object.assign(new Error('mock cause'), { name: M.listenMode === 'busy' ? 'NotReadableError' : 'InvalidStateError' });
+        throw Object.assign(new Error('mic'), { reason: 'unavailable', cause });
+      }
+      // the real startMicrophone's own first steps: its tap, from a blob: URL, on the prepared context
+      try {
+        const url = URL.createObjectURL(new Blob([window.__tapSource], { type: 'application/javascript' }));
+        await opts.prepared.context.audioWorklet.addModule(url);
+        new AudioWorkletNode(opts.prepared.context, 'tilawa-tap');
+      } catch (cause) {
+        opts.prepared?.release();
+        throw Object.assign(new Error(cause.message), { reason: 'unavailable', cause });
+      }
       M.opts = opts;
       return {
         stop: async () => {

@@ -20,7 +20,7 @@ export default {
     loadingTitle: 'Wird vorbereitet…',
     loadingDownload: 'Einmaliger Download. Beim nächsten Mal startet Tilawa sofort, auch offline.',
     loadingCached: 'Wird von diesem Gerät geladen.',
-    loadingAlmost: 'Gleich geschafft.',
+    loadingAlmost: 'Das Zuhören startet – auf dem Handy dauert das ein paar Sekunden.',
     cancel: 'Abbrechen',
     loadErrorTitle: 'Tilawa konnte nicht vorbereitet werden.',
     loadErrorText: 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Bereits Geladenes bleibt erhalten.',
@@ -103,6 +103,8 @@ export default {
     mic: {
       denied: ['Der Mikrofonzugriff ist blockiert.', 'Tilawa braucht das Mikrofon, um Sie zu hören. Erlauben Sie es über das Symbol neben der Adressleiste (oder in den Website-Einstellungen Ihres Browsers) und versuchen Sie es erneut. Auf dem iPhone: Einstellungen › Safari › Mikrofon.'],
       unavailable: ['Kein Mikrofon gefunden.', 'Schließen Sie ein Mikrofon an oder beenden Sie Apps, die es nutzen könnten, und versuchen Sie es erneut.'],
+      busy: ['Das Mikrofon ist belegt.', 'Eine andere App nutzt es (Anruf, Rekorder oder Video-App). Schließen Sie sie und versuchen Sie es erneut.'],
+      failed: ['Tilawa konnte das Mikrofon nicht starten.', 'Laden Sie die Seite neu und versuchen Sie es erneut. Wenn es weiter passiert, senden Sie uns die Zeile unten.'],
       insecure: ['Diese Seite kann das Mikrofon nicht verwenden.', 'Browser erlauben das Mikrofon nur auf sicheren (https-)Seiten. Öffnen Sie die Seite über https und versuchen Sie es erneut.'],
     },
     classes: {
