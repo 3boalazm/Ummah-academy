@@ -1,0 +1,602 @@
+/**
+ * Tajweed Mushaf Reader — by Moataz Mohammady (https://moatazmohammady.com/)
+ * All rules are scoped to .tmr. Colours: set --tmr-accent (and optionally
+ * --tmr-paper, --tmr-ink) on the reader or any parent.
+ */
+.tmr {
+	--tmr-accent: #0f6b4f;
+	--tmr-accent-ink: #fff;
+	--tmr-paper: #fffdf6;
+	--tmr-ink: #1c1712;
+	--tmr-gold: #c99a3b;
+	--tmr-glow: rgba(243, 166, 35, 0.32);
+	box-sizing: border-box;
+	max-width: 1100px;
+	margin: 0 auto;
+	font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--tmr-ink);
+}
+.tmr *,
+.tmr *::before,
+.tmr *::after {
+	box-sizing: inherit;
+}
+.tmr [hidden] {
+	display: none !important;
+}
+.tmr__noscript {
+	padding: 24px;
+	text-align: center;
+	border: 1px dashed rgba(0, 0, 0, 0.2);
+	border-radius: 12px;
+}
+.tmr.is-ready .tmr__noscript {
+	display: none;
+}
+/* Keep the reader's space while the script loads, so the page does not jump. */
+.tmr:not(.is-ready) .tmr__app {
+	min-height: min(70vh, 640px);
+}
+
+/* Top: surah + reciter. */
+.tmr__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+.tmr__field {
+	display: flex;
+	flex: 1 1 240px;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--tmr-accent);
+}
+.tmr[dir="rtl"] .tmr__field {
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 13px;
+}
+.tmr__select {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 10px;
+	background: #fff;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--tmr-ink);
+}
+.tmr__select:focus-visible {
+	outline: 2px solid var(--tmr-accent);
+	outline-offset: 2px;
+}
+
+/* The open book. */
+.tmr__desk {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 18px 10px;
+	border-radius: 18px;
+	background:
+		radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+		var(--tmr-accent);
+}
+.tmr__turn {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--tmr-accent-ink);
+	cursor: pointer;
+}
+.tmr__turn:hover,
+.tmr__turn:focus-visible {
+	background: rgba(255, 255, 255, 0.15);
+	outline: none;
+}
+.tmr__turn svg,
+.tmr__play svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+}
+.tmr__book {
+	display: flex;
+	flex: 1 1 auto;
+	justify-content: center;
+	min-width: 0;
+	filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
+}
+.tmr.is-loading .tmr__book {
+	opacity: 0.7;
+}
+.tmr__page {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	max-width: 480px;
+	margin: 0;
+	padding: 14px 14px 6px;
+	background: var(--tmr-paper);
+	box-shadow:
+		inset 0 0 0 6px var(--tmr-paper),
+		inset 0 0 0 7px var(--tmr-gold),
+		inset 0 0 0 10px var(--tmr-paper),
+		inset 0 0 0 11px rgba(0, 0, 0, 0.18);
+}
+.tmr__page:first-child {
+	border-radius: 4px 16px 16px 4px;
+	background-image: linear-gradient(to right, rgba(0, 0, 0, 0.1), transparent 9%);
+}
+.tmr__page:nth-child(2) {
+	border-radius: 16px 4px 4px 16px;
+	background-image: linear-gradient(to left, rgba(0, 0, 0, 0.1), transparent 9%);
+}
+.tmr__page:only-child {
+	border-radius: 14px;
+	background-image: none;
+}
+.tmr__book.is-turn-next .tmr__page {
+	animation: tmr-turn-next 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tmr__book.is-turn-prev .tmr__page {
+	animation: tmr-turn-prev 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes tmr-turn-next {
+	from { opacity: 0; transform: translateX(-24px); }
+}
+@keyframes tmr-turn-prev {
+	from { opacity: 0; transform: translateX(24px); }
+}
+
+/* A page drawn as text: sizes follow the page width (15 lines). */
+.tmr__sheet {
+	container-type: inline-size;
+	margin: auto 0;
+	padding: 1.5% 0;
+	direction: rtl;
+	color: var(--tmr-ink);
+	user-select: none;
+}
+.tmr__page--opening .tmr__sheet {
+	width: 90%;
+	margin: auto;
+}
+.tmr__sheet.is-wait,
+.tmr__sheet.is-error {
+	aspect-ratio: 345 / 550;
+	background: repeating-linear-gradient(180deg, transparent 0 5.5%, rgba(0, 0, 0, 0.05) 5.5% 6.67%);
+}
+.tmr__page--opening .tmr__sheet.is-wait,
+.tmr__page--opening .tmr__sheet.is-error {
+	aspect-ratio: 1;
+}
+.tmr__sheet.is-wait,
+.tmr__sheet.is-error {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+/* Loader shown on a page until its layout and font are ready. */
+.tmr__loader {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 22px;
+	border-radius: 14px;
+	background: var(--tmr-paper);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+	font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+	font-size: 14px;
+	color: var(--tmr-accent);
+	text-align: center;
+}
+.tmr__spinner {
+	width: 38px;
+	height: 38px;
+	border: 4px solid rgba(0, 0, 0, 0.08);
+	border-top-color: var(--tmr-accent);
+	border-radius: 50%;
+	animation: tmr-spin 0.9s linear infinite;
+}
+@keyframes tmr-spin {
+	to { transform: rotate(360deg); }
+}
+.tmr .tmr__retry {
+	min-height: 40px;
+	padding: 8px 18px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--tmr-accent);
+	color: var(--tmr-accent-ink);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.tmr__line,
+.tmr__head {
+	display: flex;
+	align-items: center;
+	height: 10.6cqi;
+	white-space: nowrap;
+}
+.tmr__line {
+	justify-content: space-between;
+	font-size: 5.5cqi;
+	line-height: 1;
+}
+.tmr__line.is-short,
+.tmr__line.is-measure,
+.tmr__page--opening .tmr__line,
+.tmr__basmala {
+	justify-content: center;
+	gap: 0.2em;
+}
+.tmr__basmala {
+	font-family: "tmr-p1", serif;
+}
+.tmr__head {
+	justify-content: center;
+	height: 9.8cqi;
+	margin: 0.4cqi 1cqi;
+	border: 0.5cqi double var(--tmr-gold);
+	border-radius: 2cqi;
+	background:
+		radial-gradient(circle at 6% 50%, var(--tmr-glow) 0 1.4cqi, transparent 1.5cqi),
+		radial-gradient(circle at 94% 50%, var(--tmr-glow) 0 1.4cqi, transparent 1.5cqi),
+		linear-gradient(180deg, #fbf5e6, #f2e6cc);
+}
+.tmr__name {
+	font-family: "tmr-surah-names", serif;
+	font-size: 7.4cqi;
+	line-height: 1;
+	color: var(--tmr-accent);
+	display: inline-flex;
+	direction: rtl;
+	gap: 0.25em;
+}
+.tmr__page--opening .tmr__head {
+	margin-bottom: 2cqi;
+}
+.tmr__page--opening .tmr__line {
+	height: 11.5cqi;
+	font-size: 6.2cqi;
+}
+.tmr__folio {
+	margin-top: 4px;
+	font-size: 12px;
+	text-align: center;
+	color: var(--tmr-gold);
+}
+
+/* Ayahs of the surah being played. */
+.tmr__ayah {
+	border-radius: 0.14em;
+	transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.tmr.is-timed .tmr__ayah {
+	cursor: pointer;
+}
+.tmr.is-timed .tmr__ayah:hover {
+	background-color: rgba(0, 0, 0, 0.06);
+}
+.tmr__ayah.is-passage {
+	background-color: rgba(15, 107, 79, 0.08);
+}
+.tmr__ayah.is-current,
+.tmr.is-timed .tmr__ayah.is-current:hover {
+	background-color: var(--tmr-glow);
+	box-shadow: 0 0 0 0.1em var(--tmr-glow);
+}
+/* Memorization: the text hidden (or all but each ayah's first word); tap to peek. */
+.tmr.is-text-hide .tmr__ayah.is-passage:not(.is-revealed),
+.tmr.is-text-first .tmr__ayah.is-passage:not(.is-revealed):not(.is-first) {
+	position: relative;
+	cursor: pointer;
+}
+.tmr.is-text-hide .tmr__ayah.is-passage:not(.is-revealed)::after,
+.tmr.is-text-first .tmr__ayah.is-passage:not(.is-revealed):not(.is-first)::after {
+	content: "";
+	position: absolute;
+	inset: -0.22em -1px;
+	border-radius: 0.2em;
+	background: #e9dfc8;
+}
+.tmr.is-text-hide .tmr__ayah.is-current:not(.is-revealed)::after,
+.tmr.is-text-first .tmr__ayah.is-current:not(.is-revealed):not(.is-first)::after {
+	background: #f1cf8a;
+}
+.tmr__peek {
+	margin: 0 0 10px;
+	font-size: 13px;
+	color: var(--tmr-accent);
+	text-align: center;
+}
+.tmr__memo {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 14px;
+	padding: 12px;
+	border-radius: 12px;
+	background: rgba(15, 107, 79, 0.06);
+}
+.tmr__memo .tmr__field {
+	flex-basis: 180px;
+}
+.tmr.is-turn .tmr__now-line {
+	font-weight: 700;
+	color: var(--tmr-gold);
+}
+.tmr__ayah:focus-visible {
+	outline: 2px solid var(--tmr-accent);
+	outline-offset: 1px;
+}
+
+.tmr__note {
+	margin: 10px 0 0;
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: #fff6e0;
+	color: #6b4a00;
+	font-size: 14px;
+}
+
+/* Player bar (sticks to the bottom while the book is on screen). */
+.tmr__bar {
+	position: sticky;
+	bottom: 10px;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 12px;
+	padding: 14px 16px 12px;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #14201b;
+	color: #fff;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+.tmr__rail {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	background: rgba(255, 255, 255, 0.12);
+}
+.tmr__rail span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: var(--tmr-gold);
+}
+.tmr__play {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--tmr-accent);
+	cursor: pointer;
+}
+.tmr__play:focus-visible {
+	outline: 2px solid var(--tmr-gold);
+	outline-offset: 2px;
+}
+.tmr__ico-pause,
+.tmr.is-playing .tmr__ico-play {
+	display: none;
+}
+.tmr.is-playing .tmr__ico-pause {
+	display: inline;
+}
+.tmr__now {
+	display: flex;
+	flex: 1 1 180px;
+	flex-direction: column;
+	min-width: 0;
+}
+.tmr__now-title {
+	font-size: 16px;
+}
+.tmr__now-line {
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.75);
+}
+.tmr__audio {
+	flex: 2 1 260px;
+	height: 40px;
+	min-width: 0;
+}
+.tmr__tools {
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 18px;
+	font-size: 13px;
+}
+.tmr__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+.tmr__check input {
+	accent-color: var(--tmr-gold);
+}
+.tmr__back {
+	padding: 6px 12px;
+	border: 1px solid var(--tmr-gold);
+	border-radius: 999px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+/* Credit. */
+.tmr__credit {
+	margin: 10px 0 0;
+	font-size: 12px;
+	text-align: center;
+	color: rgba(0, 0, 0, 0.55);
+}
+.tmr__credit a {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+	.tmr__desk {
+		padding: 10px 6px;
+		gap: 4px;
+	}
+	.tmr__turn {
+		width: 34px;
+		height: 34px;
+	}
+	.tmr__page {
+		padding: 10px 8px 4px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tmr__book.is-turn-next .tmr__page,
+	.tmr__book.is-turn-prev .tmr__page,
+	.tmr__spinner {
+		animation-duration: 2.4s;
+	}
+}
+
+/* Themes style labels, buttons and selects globally: keep the reader's own look. */
+.tmr .tmr__bar,
+.tmr .tmr__bar label,
+.tmr .tmr__check,
+.tmr .tmr__now-title {
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.4;
+	margin: 0;
+}
+.tmr .tmr__now-title {
+	font-size: 16px;
+}
+.tmr .tmr__now-line {
+	color: rgba(255, 255, 255, 0.75);
+}
+.tmr .tmr__field > span {
+	color: var(--tmr-accent);
+}
+.tmr button.tmr__play,
+.tmr button.tmr__turn,
+.tmr button.tmr__back {
+	min-height: 0;
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: 0;
+	line-height: 1;
+}
+.tmr button.tmr__play {
+	background: #fff;
+	color: var(--tmr-accent);
+}
+.tmr button.tmr__turn {
+	background: transparent;
+	color: var(--tmr-accent-ink);
+}
+.tmr .tmr__check input {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+}
+@media (max-width: 600px) {
+	.tmr .tmr__desk {
+		padding: 8px;
+	}
+	.tmr button.tmr__turn {
+		position: absolute;
+		top: 50%;
+		z-index: 2;
+		transform: translateY(-50%);
+		background: rgba(0, 0, 0, 0.4);
+	}
+	.tmr .tmr__turn--next {
+		left: 2px;
+	}
+	.tmr .tmr__turn--prev {
+		right: 2px;
+	}
+}
+
+/* Memorization Link page (includes/links.php). */
+/* Themes give .site-main side margins / a sidebar width: take the full row. */
+.tmr-link-main {
+	box-sizing: border-box;
+	float: none !important;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 32px 16px 48px;
+}
+.tmr-link-wrap {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1100px;
+	margin-inline: auto;
+}
+.tmr-link-page__intro {
+	max-width: 1100px;
+	margin: 0 auto 18px;
+	padding: 18px 22px;
+	border-radius: 14px;
+	background: #f3f8f5;
+	border-inline-start: 4px solid var(--tmr-accent, #0f6b4f);
+	font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+	color: #1c1712;
+}
+.tmr-link-page__hello {
+	margin: 0 0 4px;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--tmr-accent, #0f6b4f);
+}
+.tmr-link-page__task {
+	margin: 0;
+	font-size: 16px;
+}
+.tmr-link-page__note {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 15px;
+	font-style: normal;
+	line-height: 1.6;
+}

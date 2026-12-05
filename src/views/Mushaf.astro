@@ -1,0 +1,453 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import Steps from '@/components/Steps.astro';
+import Icon from '@/components/Icon.astro';
+import data from '@/data/mushaf.json';
+import { LOCALE, lp, num, type Lang } from '@/i18n';
+import { copy } from '@/locales';
+import '@/vendor/tajweed-mushaf/reader.css';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const C = copy(lang).mushaf;
+const P = C.passage;
+const ar = lang === 'ar';
+const path = lp(lang, '/tajweed-mushaf/');
+
+const styles: Record<string, string> = C.styles;
+const reciters = data.reciters
+  .map((r) => ({
+    k: r.k,
+    n: (ar || !r.en ? r.ar : r.en).replace(/\s+/g, ' ').trim(),
+    m: styles[r.t] ?? (r.t === 'other' ? (ar ? r.kind_ar : r.kind_en || r.kind_ar) : ''),
+    u: r.url,
+    s: r.s,
+    r: r.r,
+  }))
+  .sort((a, b) => a.n.localeCompare(b.n, LOCALE[lang].intl) || a.m.localeCompare(b.m, LOCALE[lang].intl));
+
+// The reader speaks English and Arabic itself; `text` gives it the page's language.
+const config = { dataUrl: '/mushaf/data/', surah: 1, reciter: 'mahmoud-husary/r1', reciters, lang: ar ? 'ar' : 'en', text: C.reader };
+
+const surahs = (data.surahs as [string, string, number][]).map(([arabic, latin, ayahs], i) => ({ n: i + 1, name: ar ? arabic : latin, ayahs }));
+const repeats = [1, 2, 3, 5, 10, 0].map((n) => ({ n, label: n === 1 ? P.once : n === 0 ? P.endless : P.times.replace('{n}', num(lang, n)) }));
+const author = 'https://moatazmohammady.com/?utm_source=tajweed-mushaf-reader&utm_medium=credit&utm_campaign=wp-plugin';
+const icons = ['book-open-text', 'play-circle', 'repeat'];
+---
+
+<BaseLayout title={C.meta.title} description={C.meta.desc} lang={lang} sticky={false}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://verses.quran.foundation" crossorigin />
+    <link rel="preconnect" href="https://www.mp3quran.net" crossorigin />
+  </Fragment>
+
+  <PageHero align="center" eyebrow={C.eyebrow} title={C.title} lede={C.lede} compact lang={lang}>
+    <ul role="list" class="cluster mu-chips">
+      {C.chips.map((c, i) => <li class="chip"><Icon name={['book-open', 'speaker-high', 'gift'][i]} weight="fill" /> {c}</li>)}
+    </ul>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container mushaf" id="mushaf">
+      <h2 class="sr-only">{C.readerTitle}</h2>
+
+      <details class="mu-passage glass">
+        <summary><Icon name="repeat" weight="duotone" /> {P.title} <Icon name="caret-down" weight="bold" class="mu-caret" /></summary>
+        <form class="mu-form" method="get" action={`${path}#mushaf`} data-mushaf-form>
+          <p>{P.text}</p>
+          <div class="mu-fields">
+            <label class="field mu-surah">
+              <span>{P.surah}</span>
+              <select class="select" name="surah">
+                {surahs.map((s) => <option value={s.n} data-ayahs={s.ayahs} data-name={s.name} lang={ar ? undefined : 'ar-Latn'}>{num(lang, s.n)}. {s.name}</option>)}
+              </select>
+            </label>
+            <label class="field"><span>{P.from}</span><input class="input" name="from" type="number" min="1" max="7" value="1" required inputmode="numeric" /></label>
+            <label class="field"><span>{P.to}</span><input class="input" name="to" type="number" min="1" max="7" value="7" required inputmode="numeric" /></label>
+            <label class="field">
+              <span>{P.repeat}</span>
+              <select class="select" name="repeat">
+                {repeats.map((r) => <option value={r.n}>{r.label}</option>)}
+              </select>
+            </label>
+          </div>
+          <label class="mu-check"><input type="checkbox" name="memorize" value="1" /> <span>{P.memorise}</span></label>
+          <button class="btn btn--primary" type="submit">{P.open} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></button>
+        </form>
+      </details>
+
+      <div class="mu-now glass" data-mushaf-now hidden>
+        <p class="mu-now__text" data-mushaf-now-text data-template={P.now}></p>
+        <div class="mu-now__actions">
+          <button class="btn btn--sm btn--primary" type="button" data-mushaf-copy><Icon name="link" weight="bold" /> {P.share}</button>
+          <a class="btn btn--sm btn--glass" href={`${path}#mushaf`}>{P.whole}</a>
+        </div>
+        <p class="mu-now__status" role="status" data-mushaf-copied data-done={P.copied} data-failed={P.copyFail}></p>
+      </div>
+
+      <div class="tmr" data-tajweed-mushaf={JSON.stringify(config)} data-pagefind-ignore>
+        <div class="tmr__app">
+          <noscript><p class="tmr__noscript">{C.noscript}</p></noscript>
+        </div>
+        <p class="tmr__credit">{C.credit} <a href={author} target="_blank" rel="noopener">{C.author}</a></p>
+      </div>
+
+      <p class="mu-sources"><Icon name="info" weight="duotone" /> {C.sources}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead eyebrow={C.how.eyebrow} title={C.how.title} />
+      <Steps items={C.how.steps.map(([title, text], i) => ({ title, text, icon: icons[i] }))} />
+
+      <div class="mu-next">
+        <div class="mu-card glass" data-reveal>
+          <span class="chip"><Icon name="chalkboard-teacher" weight="fill" /> {C.teacher.kicker}</span>
+          <h3>{C.teacher.title}</h3>
+          <p>{C.teacher.text}</p>
+          <a class="btn btn--primary" href={lp(lang, '/quran-recitation-course/')}>{C.teacher.cta} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></a>
+        </div>
+        <div class="mu-card glass" data-reveal style="--reveal-delay:.07s">
+          <span class="icon-badge"><Icon name="microphone" /></span>
+          <p>{C.tilawa.text}</p>
+          <a class="btn btn--glass" href={lp(lang, '/tilawa/')}>{C.tilawa.cta} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initMushaf } from '@/scripts/mushaf';
+  initMushaf();
+</script>
+
+<style>
+  .mu-chips {
+    justify-content: center;
+  }
+
+  .mu-chips :global(svg) {
+    color: var(--accent-ink);
+  }
+
+  .mushaf {
+    display: grid;
+    /* minmax(0, …): a long word or the book must never widen the page */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 1148px;
+    scroll-margin-top: calc(var(--header-h) + 12px);
+  }
+
+  /* ── Passage form ─────────────────────────────────── */
+  .mu-passage {
+    --radius: var(--r-md);
+    overflow-wrap: anywhere;
+  }
+
+  .mu-passage summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 14px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--r-md);
+  }
+
+  .mu-passage summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mu-passage summary :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent-ink);
+  }
+
+  .mu-passage :global(.mu-caret) {
+    margin-inline-start: auto;
+    transition: rotate 0.25s var(--ease-out);
+  }
+
+  .mu-passage[open] :global(.mu-caret) {
+    rotate: 180deg;
+  }
+
+  .mu-form {
+    display: grid;
+    gap: 16px;
+    padding: 0 20px 20px;
+  }
+
+  .mu-form > p {
+    max-width: 70ch;
+    color: var(--ink-2);
+  }
+
+  .mu-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mu-surah {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 760px) {
+    .mu-fields {
+      grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .mu-surah {
+      grid-column: auto;
+    }
+  }
+
+  .mu-fields .field > span {
+    font-weight: 560;
+    font-size: 0.92rem;
+  }
+
+  .mu-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 28px;
+    cursor: pointer;
+  }
+
+  .mu-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--violet-600);
+  }
+
+  .mu-form .btn {
+    justify-self: start;
+  }
+
+  /* ── The open passage ─────────────────────────────── */
+  .mu-now {
+    --radius: var(--r-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 14px 20px;
+  }
+
+  .mu-now[hidden] {
+    display: none;
+  }
+
+  .mu-now__text {
+    font-weight: 600;
+  }
+
+  .mu-now__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mu-now__status {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .mu-now__status:empty {
+    display: none;
+  }
+
+  /* ── The reader, in the academy's colours ─────────── */
+  .mushaf :global(.tmr) {
+    --tmr-accent: #542c6c;
+    --tmr-gold: #bc6c7c;
+    --tmr-glow: rgb(164 126 204 / 0.34);
+    width: 100%;
+    color: var(--ink);
+  }
+
+  .mushaf :global(.tmr__sheet),
+  .mushaf :global(.tmr__page) {
+    color: #1c1712; /* the paper stays light in both themes */
+  }
+
+  /* The page is drawn with its own fonts. On Arabic pages the site's `:lang(ar)` rule gives every
+     element the interface font, which turns the Mushaf's glyphs into unreadable letters. */
+  .mushaf :global(.tmr__sheet .tmr__line),
+  .mushaf :global(.tmr__sheet .tmr__head),
+  .mushaf :global(.tmr__sheet .tmr__w),
+  .mushaf :global(.tmr__sheet .tmr__name-part) {
+    font-family: inherit;
+    line-height: inherit;
+  }
+
+  .mushaf :global(.tmr__sheet .tmr__line) {
+    line-height: 1;
+  }
+
+  .mushaf :global(.tmr__sheet .tmr__basmala) {
+    font-family: 'tmr-p1', serif;
+  }
+
+  .mushaf :global(.tmr__sheet .tmr__name) {
+    font-family: 'tmr-surah-names', serif;
+    line-height: 1;
+  }
+
+  .mushaf :global(.tmr__field),
+  .mushaf :global(.tmr .tmr__field > span),
+  .mushaf :global(.tmr__peek) {
+    color: var(--accent-ink);
+  }
+
+  .mushaf :global(.tmr__select) {
+    font-size: 16px; /* smaller and iOS zooms the page on focus */
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .mushaf :global(.tmr__head) {
+    background:
+      radial-gradient(circle at 6% 50%, var(--tmr-glow) 0 1.4cqi, transparent 1.5cqi),
+      radial-gradient(circle at 94% 50%, var(--tmr-glow) 0 1.4cqi, transparent 1.5cqi),
+      linear-gradient(180deg, #f7f2fb, #e9dff2);
+  }
+
+  .mushaf :global(.tmr__folio) {
+    color: #8a3f52;
+  }
+
+  .mushaf :global(.tmr__ayah.is-passage:not(.is-current)) {
+    background-color: rgb(84 44 108 / 0.08);
+  }
+
+  .mushaf :global(.tmr.is-text-hide .tmr__ayah.is-passage:not(.is-revealed)::after),
+  .mushaf :global(.tmr.is-text-first .tmr__ayah.is-passage:not(.is-revealed):not(.is-first)::after) {
+    background: #e2d7ee;
+  }
+
+  .mushaf :global(.tmr.is-text-hide .tmr__ayah.is-current:not(.is-revealed)::after),
+  .mushaf :global(.tmr.is-text-first .tmr__ayah.is-current:not(.is-revealed):not(.is-first)::after) {
+    background: #bfa3dc;
+  }
+
+  .mushaf :global(.tmr__memo) {
+    margin-bottom: 14px;
+    background: rgb(164 126 204 / 0.12);
+  }
+
+  @media (max-width: 600px) {
+    /* the two counts share a row, so the book is not pushed far down; the two long lists keep a row each */
+    .mushaf :global(.tmr__memo .tmr__field) {
+      flex-basis: 130px;
+      min-width: 0;
+    }
+
+    .mushaf :global(.tmr__memo .tmr__field:nth-child(n + 3)) {
+      flex-basis: 100%;
+    }
+  }
+
+  .mushaf :global(.tmr__note) {
+    background: #f1eaf8;
+    color: #2c1c44;
+  }
+
+  .mushaf :global(.tmr__bar) {
+    background: #2c1c44;
+    z-index: 35; /* over the floating language / install stack (30), under the header (50) */
+  }
+
+  .mushaf :global(.tmr .tmr__now-line) {
+    color: #ddd4ea;
+  }
+
+  .mushaf :global(.tmr.is-turn .tmr__now-line) {
+    color: #f2c3cd;
+  }
+
+  .mushaf :global(.tmr .tmr__check) {
+    min-height: 28px;
+  }
+
+  .mushaf :global(.tmr button.tmr__turn:focus-visible),
+  .mushaf :global(.tmr button.tmr__back:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .mushaf :global(.tmr__credit) {
+    color: var(--ink-3);
+  }
+
+  .mu-sources {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    max-width: 80ch;
+    margin-inline: auto;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+
+  .mu-sources :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+  }
+
+  /* ── Where next ───────────────────────────────────── */
+  .mu-next {
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  @media (min-width: 860px) {
+    .mu-next {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+
+  .mu-card {
+    --radius: var(--r-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: clamp(22px, 3vw, 34px);
+    overflow-wrap: anywhere;
+  }
+
+  .mu-card h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  }
+
+  .mu-card p {
+    color: var(--ink-2);
+  }
+
+  .mu-card .btn {
+    margin-top: auto;
+  }
+</style>

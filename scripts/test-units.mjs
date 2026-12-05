@@ -13,6 +13,7 @@ import { LEARNING_PATH } from '../src/data/learning-path.ts';
 import { getTests } from '../src/data/placement.ts';
 import { scoreTest } from '../src/data/placement-score.ts';
 import { checkPhone } from '../src/data/phone.ts';
+import { passageFrom, withPassage } from '../src/scripts/mushaf-passage.ts';
 
 const NB = '\u00a0';
 let n = 0;
@@ -21,6 +22,23 @@ const t = (name, fn) => {
   n++;
   if (process.argv.includes('-v')) console.log(`  ✓ ${name}`);
 };
+
+t('Mushaf passage links: only small whole numbers are read, kept inside the surah', () => {
+  const counts = [7, 286, 200];
+  assert.equal(passageFrom('', counts), null);
+  for (const q of ['?surah=0', '?surah=4', '?surah=2x', '?surah=-1', '?surah=1.5']) assert.equal(passageFrom(q, counts), null, q);
+  assert.deepEqual(passageFrom('?surah=2', counts), { surah: 2, repeat: 1, memorise: false });
+  assert.deepEqual(passageFrom('?surah=1&from=3&to=99&repeat=500', counts), { surah: 1, from: 3, to: 7, repeat: 20, memorise: false });
+  assert.deepEqual(passageFrom('?surah=2&from=10&to=4', counts), { surah: 2, from: 10, to: 10, repeat: 1, memorise: false });
+  assert.deepEqual(passageFrom('?surah=2&from=5', counts), { surah: 2, from: 5, to: 5, repeat: 1, memorise: false });
+  // memorising without a passage means the whole surah
+  assert.deepEqual(passageFrom('?surah=3&memorize=1&repeat=0', counts), { surah: 3, from: 1, to: 200, repeat: 0, memorise: true });
+  // nothing else in the address reaches the reader's settings
+  const settings = withPassage({ dataUrl: '/mushaf/data/', surah: 1 }, passageFrom('?surah=2&from=1&to=5&memorize=1&dataUrl=https://x.test/&track=1', counts));
+  assert.equal(settings.dataUrl, '/mushaf/data/');
+  assert.ok(!('track' in settings));
+  assert.deepEqual(settings.memo, { ayahRep: 3, rounds: 1, gap: 'turn', text: 'show', controls: true });
+});
 
 t('Arabic counted noun for dollars', () => {
   const table = { 1: 'دولار واحد', 2: 'دولاران', 3: 'دولارات', 10: 'دولارات', 11: 'دولارًا', 40: 'دولارًا', 99: 'دولارًا', 100: 'دولار', 101: 'دولار', 102: 'دولار', 103: 'دولارات', 110: 'دولارات', 111: 'دولارًا', 128: 'دولارًا', 200: 'دولار', 1000: 'دولار' };

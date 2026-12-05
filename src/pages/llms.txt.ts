@@ -24,6 +24,7 @@ export const GET: APIRoute = async () => {
     link('Book a trial / admissions', '/contact/'),
     link('Level placement', '/placement-test/'),
     link('Tilawa: free on-device Quran recitation companion', '/tilawa/'),
+    link('Tajweed Mushaf: colour-coded Madinah Mushaf with recitation, passage repeat and memorisation', '/tajweed-mushaf/'),
     link('Accessibility statement', '/accessibility/'),
     '## Learning programmes',
     link('Quran recitation and Tajweed', '/quran-recitation-course/'),

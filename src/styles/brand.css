@@ -827,14 +827,15 @@ h3 {
 .textarea {
   border-radius: 16px;
   border-color: var(--line-strong);
-  background: var(--tint-mist);
+  /* the colour only: the `background` shorthand also erased the select's arrow */
+  background-color: var(--tint-mist);
 }
 
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
   border-color: var(--brand-plum);
-  background: #fff;
+  background-color: #fff;
   box-shadow: 0 0 0 4px rgb(84 44 108 / 0.14);
 }
 

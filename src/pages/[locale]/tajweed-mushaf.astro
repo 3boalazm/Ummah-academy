@@ -1,0 +1,9 @@
+---
+import Mushaf from '@/views/Mushaf.astro';
+import { localePaths, type Lang } from '@/i18n';
+
+export const getStaticPaths = () => localePaths();
+const lang = Astro.params.locale as Lang;
+---
+
+<Mushaf lang={lang} />

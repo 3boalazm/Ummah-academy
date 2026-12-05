@@ -12,6 +12,7 @@ export { default as familyPortal } from './familyPortal';
 export { default as faq } from './faq';
 export { default as home } from './home';
 export { default as mockup } from './mockup';
+export { default as mushaf } from './mushaf';
 export { default as placement } from './placement';
 export { default as pricing } from './pricing';
 export { default as related } from './related';

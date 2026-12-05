@@ -54,6 +54,7 @@ export const TRANSLATED_ROUTES = [
   '/contact/',
   '/placement-test/',
   '/tilawa/',
+  '/tajweed-mushaf/',
   '/faq/',
   '/career/',
   '/thank-you/',
