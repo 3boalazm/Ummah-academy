@@ -377,6 +377,12 @@ const icons = ['book-open-text', 'play-circle', 'repeat'];
     z-index: 35; /* over the floating language / install stack (30), under the header (50) */
   }
 
+  /* The player asks for room under the book, but the reader's own `margin: 0` reset outranks it
+     and glued the two together. Same gap as above the book. */
+  .mushaf :global(.tmr .tmr__bar) {
+    margin-top: 14px;
+  }
+
   .mushaf :global(.tmr .tmr__now-line) {
     color: #ddd4ea;
   }
