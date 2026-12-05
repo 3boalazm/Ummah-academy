@@ -142,13 +142,31 @@ try {
 
 // ── 6. forms and analytics, read off the served HTML
 const contact = htmlOf.get('/contact/') ?? '';
-// an empty value is rendered as a bare `data-endpoint` attribute
+// an empty value is rendered as a bare `data-endpoint` / `data-mail` attribute
 const formTag = contact.match(/<form[^>]*\bdata-booking\b[^>]*>/i)?.[0];
-const endpoint = formTag === undefined ? undefined : (formTag.match(/\bdata-endpoint(?:="([^"]*)")?/)?.[1] ?? '');
-if (endpoint === undefined) warn('/contact/ has no booking form markup to inspect');
-else if (!endpoint) warn('booking form has no server endpoint: requests exist only as WhatsApp messages (nothing is recorded if the visitor does not send it)');
-else if (/localhost|127\.0\.0\.1/.test(endpoint)) fail(`booking form posts to ${endpoint}: a local address (rebuild with a real PUBLIC_INTAKE_URL)`);
-else pass(`booking form posts to ${endpoint}`);
+const attr = (name) => formTag?.match(new RegExp(`\\b${name}(?:="([^"]*)")?`))?.[1] ?? '';
+const endpoint = attr('data-endpoint');
+const mail = attr('data-mail');
+if (formTag === undefined) warn('/contact/ has no booking form markup to inspect');
+else {
+  const local = [endpoint, mail].find((url) => /localhost|127\.0\.0\.1/.test(url));
+  if (local) fail(`booking form posts to ${local}: a local address (rebuild with a real URL)`);
+  if (!endpoint && !mail) warn('booking form has no server endpoint: requests exist only as WhatsApp messages (nothing is recorded if the visitor does not send it)');
+  if (endpoint && !local) pass(`booking form posts to ${endpoint}`);
+  if (!endpoint && mail) warn('booking form is e-mailed but not recorded on the portal board (no PUBLIC_INTAKE_URL)');
+  if (mail.startsWith('/')) {
+    // a GET sends nothing: a working script refuses it with 405; the PHP source coming back means PHP is not running
+    try {
+      const res = await get(`${mail}?t=${Date.now()}`);
+      const body = await res.text();
+      if (body.includes('<?php')) fail(`${mail} is served as source code: PHP is not running there`);
+      else if (res.status === 405) pass(`form e-mail script answers at ${mail}`);
+      else fail(`form e-mail script ${mail} answered ${res.status} to a GET (expected 405)`);
+    } catch (e) {
+      fail(`${mail}: ${e.message}`);
+    }
+  }
+}
 const home = htmlOf.get('/') ?? '';
 // Vercel Web Analytics exists only on Vercel; anywhere else its script is a 404 on every page view.
 // Pass --vercel when checking a Vercel deployment, where it is expected.

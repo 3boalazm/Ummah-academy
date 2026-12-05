@@ -3,11 +3,12 @@
  * - 3 steps with per-step validation, focus management and progress
  * - Prefill from ?course= ?teacher= ?plan= ?level= ?learner=
  * - Timezone detection → country guess → WhatsApp placeholder dial code
- * - Optional portal intake (PUBLIC_INTAKE_URL → POST /api/intake) with first-touch attribution
+ * - Sends the request to the academy (e-mail script and/or portal intake, see requests.ts) with first-touch attribution
  * - Honest hand-off on /thank-you/ (received vs. "send on WhatsApp")
  */
 import { track } from './analytics';
 import { getAttribution } from './attribution';
+import { receivers, sendRequest } from './requests';
 import { checkPhone } from '@/data/phone';
 
 export const LEAD_KEY = 'ua:lead';
@@ -281,44 +282,35 @@ export function initBooking(): void {
     }
 
     let received = false;
-    const endpoint = form.dataset.endpoint;
-    if (endpoint) {
-      // The portal intake is the operations board ("طلبات الموقع"); `kind` routes
-      // the lead to the trial tab and `submissionId` keeps retries idempotent.
+    const urls = receivers(form);
+    if (urls.length) {
+      // `kind` routes the lead (portal: the trial tab of "طلبات الموقع") and
+      // `submissionId` keeps retries idempotent on both receivers.
       const submissionId = (crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`);
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-ua-request': '1' },
-          body: JSON.stringify({
-            ...data,
-            kind: 'trial',
-            submissionId,
-            name: data.firstName,
-            phone: data.whatsappE164 || data.whatsapp,
-            whatsapp: data.whatsapp,
-            learner: data.learnerLabel || data.learner,
-            message: data.notes,
-            payload: {
-              plan: data.plan,
-              teacher: data.teacher,
-              teacherGender: data.teacherGender,
-              days: data.daysLabel || data.days,
-              time: data.timeLabel || data.time,
-              childAge: data.childAge,
-              country: data.country,
-              timezone: data.timezone,
-              reference: data.reference,
-              whatsappE164: data.whatsappE164,
-            },
-            attribution: getAttribution(),
-            submitted_at: new Date().toISOString(),
-          }),
-        });
-        received = res.ok;
-      } catch {
-        received = false;
-      }
+      received = await sendRequest(urls, {
+        ...data,
+        kind: 'trial',
+        submissionId,
+        name: data.firstName,
+        phone: data.whatsappE164 || data.whatsapp,
+        whatsapp: data.whatsapp,
+        learner: data.learnerLabel || data.learner,
+        message: data.notes,
+        payload: {
+          plan: data.plan,
+          teacher: data.teacher,
+          teacherGender: data.teacherGender,
+          days: data.daysLabel || data.days,
+          time: data.timeLabel || data.time,
+          childAge: data.childAge,
+          country: data.country,
+          timezone: data.timezone,
+          reference: data.reference,
+          whatsappE164: data.whatsappE164,
+        },
+        attribution: getAttribution(),
+        submitted_at: new Date().toISOString(),
+      });
     }
     track('booking_submit', { course: data.course, learner: data.learner, received });
     sessionStorage.setItem(LEAD_KEY, JSON.stringify({ firstName: data.firstName, received, reference: data.reference, message: message(data, i18n) }));

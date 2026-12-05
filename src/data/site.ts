@@ -54,6 +54,11 @@ export const SITE = {
     (env.PUBLIC_INTAKE_URL as string | undefined) ??
     (env.PUBLIC_LEAD_ENDPOINT as string | undefined) ??
     '',
+  /**
+   * Script that e-mails every form to the academy mailbox (server/hostinger/notify.php).
+   * `npm run build:hostinger` sets it; other hosts have no PHP, so it stays empty there.
+   */
+  mailEndpoint: (env.PUBLIC_MAIL_ENDPOINT as string | undefined) ?? '',
 } as const;
 
 export const portalLinks = {

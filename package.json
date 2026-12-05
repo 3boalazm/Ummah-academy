@@ -29,7 +29,7 @@
     "check:seo": "node scripts/check-seo.mjs",
     "check:env": "node scripts/check-env.mjs",
     "check:live": "node scripts/check-live.mjs",
-    "build:hostinger": "node scripts/check-env.mjs && npm run build && node scripts/build-htaccess.mjs"
+    "build:hostinger": "node scripts/build-hostinger.mjs"
   },
   "engines": {
     "node": ">=20.19"

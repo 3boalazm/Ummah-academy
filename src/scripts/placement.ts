@@ -6,6 +6,7 @@
  * It is a preliminary reading: the result screen says the teacher confirms the level in the free session.
  */
 import { track } from './analytics';
+import { receivers, sendRequest } from './requests';
 import type { TrackTest, TrackKey, Question } from '@/data/placement';
 import { scoreTest } from '@/data/placement-score';
 
@@ -72,7 +73,7 @@ const isArabicText = (s: string) => /[\u0600-\u06FF]/.test(s) && !/[a-z]/i.test(
 
 /**
  * Level tests are half of what the portal's Website Requests board promises.
- * Fire-and-forget to the portal intake; the result screen never waits on this.
+ * Fire-and-forget to the academy (e-mail and/or portal); the result screen never waits on this.
  */
 function reportLevelTest(
   root: HTMLElement,
@@ -81,9 +82,9 @@ function reportLevelTest(
   percent: number,
   rec: Rec,
 ): void {
-  const endpoint = root.dataset.endpoint;
-  if (!endpoint) return;
-  const body = {
+  const urls = receivers(root);
+  if (!urls.length) return;
+  void sendRequest(urls, {
     kind: 'level-test',
     submissionId: `pt-${Date.now()}-${t.key}`,
     course: rec.trial,
@@ -99,17 +100,7 @@ function reportLevelTest(
       recommended: rec.course,
     },
     submitted_at: new Date().toISOString(),
-  };
-  try {
-    void fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-ua-request': '1' },
-      body: JSON.stringify(body),
-      keepalive: true,
-    }).catch(() => {});
-  } catch {
-    /* never block the student's result on reporting */
-  }
+  });
 }
 
 export function initPlacement(): void {

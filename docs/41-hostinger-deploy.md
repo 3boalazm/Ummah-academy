@@ -22,6 +22,16 @@ Deploy: zip `dist/` (or only changed files), upload through hPanel → File Mana
 Extract with **destination = home folder, folder name = `public_html`, "Overwrite existing files" ticked**: it merges over the live site. Then **hPanel → Dashboard → Cache → Clear cache**, otherwise the CDN keeps serving the old home page.
 Without "Overwrite", the extractor answers `500`.
 
+### Form e-mails
+
+`build:hostinger` also publishes `server/hostinger/notify.php` as `/forms/notify.php` and points the trial booking, the teacher application and the placement test at it. Each submission becomes one plain-text e-mail to `info@ummahacademy.net`; a forwarder on that mailbox (hPanel → Emails → Forwarders, "keep a copy" on) delivers the second copy to the team's Gmail. Change who receives by editing that forwarder, not the code.
+
+- No password or key: the script uses PHP `mail()` with the mailbox's own address as sender. `Reply-To` is the visitor's address when they gave one.
+- Limits: 8 per visitor per hour; 200 requests and 60 anonymous level tests per day.
+- The thank-you page says "received" only when the script accepted the request; otherwise the visitor is asked to send it on WhatsApp, as before.
+- `npm run check:live` asks the script with a GET (sends nothing): `405` means it runs.
+- This is independent of the portal board: that needs `PUBLIC_INTAKE_URL` and a portal that has `/api/intake` (see docs/40).
+
 ## Portal
 
 First run only (operator, on your machine):
