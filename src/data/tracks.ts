@@ -1,7 +1,7 @@
-import quranImg from '@/assets/art/recitation-lesson.webp';
-import arabicImg from '@/assets/art/arabic-practice.webp';
-import kidsImg from '@/assets/art/kids-learning.webp';
-import islamicImg from '@/assets/art/family-stories.webp';
+import quranImg from '@/assets/art/azhari-lesson.webp';
+import arabicImg from '@/assets/art/evening-study.webp';
+import kidsImg from '@/assets/art/cubs-blocks.webp';
+import islamicImg from '@/assets/art/reading-together.webp';
 import type { Lang } from '@/i18n';
 import { PRICES } from '@/data/prices';
 import tracksDe from '@/locales/de/data/tracks';

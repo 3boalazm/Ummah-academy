@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import Icon from '@/components/Icon.astro';
 import art from '@/assets/art/teacher-welcome.webp';
+import certificateArt from '@/assets/art/certificate.webp';
 import { lp, num, type Lang } from '@/i18n';
 import { copy, ui } from '@/locales';
 
@@ -86,6 +87,9 @@ const VALUE_LINKS = ['#method-title', lp(lang, '/courses/'), '#ummah-title'];
         </a>
 
         <article class="ab__cert" data-reveal style="--reveal-delay:.14s">
+          <div class="ab__cert-art" aria-hidden="true">
+            <Image src={certificateArt} alt="" widths={[320, 480, 720]} sizes="(min-width: 1000px) 280px, 90vw" />
+          </div>
           <span class="icon-badge"><Icon name="certificate" /></span>
           <h3>{C.certTitle}</h3>
           <p>{C.cert}</p>
@@ -387,6 +391,8 @@ const VALUE_LINKS = ['#method-title', lp(lang, '/courses/'), '#ummah-title'];
   .ab__feat {
     display: flex;
     flex-direction: column;
+    /* the certificate card beside it is taller: keep the tags at the top and the title at the foot */
+    justify-content: space-between;
     gap: clamp(22px, 3vw, 34px);
     padding: clamp(22px, 3vw, 34px);
     border-radius: 32px;
@@ -496,6 +502,22 @@ const VALUE_LINKS = ['#method-title', lp(lang, '/courses/'), '#ummah-title'];
     background: var(--card);
     border: 1px solid var(--card-line);
     box-shadow: var(--shadow-soft);
+  }
+
+  .ab__cert-art {
+    align-self: stretch;
+    overflow: hidden;
+    margin: -14px -14px 4px;
+    border-radius: 22px;
+  }
+
+  .ab__cert-art :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 30%;
   }
 
   .ab__cert h3 {

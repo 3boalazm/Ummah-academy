@@ -6,17 +6,40 @@ import arabic from '@/assets/art/arabic-practice.webp';
 import kids from '@/assets/art/kids-learning.webp';
 import islamic from '@/assets/art/family-stories.webp';
 import general from '@/assets/art/teacher-welcome.webp';
+import azhari from '@/assets/art/azhari-lesson.webp';
+import hifz from '@/assets/art/hifz-with-father.webp';
+import stand from '@/assets/art/quran-stand.webp';
+import evening from '@/assets/art/evening-study.webp';
+import cubs from '@/assets/art/cubs-blocks.webp';
+import mother from '@/assets/art/mother-daughter.webp';
+import desk from '@/assets/art/teacher-desk.webp';
+import arch from '@/assets/art/arch-window.webp';
+import together from '@/assets/art/reading-together.webp';
+import { loadBlog } from '@/data/blog';
 interface Props {
   title: string;
   track: string;
   small?: boolean;
 }
-const { track, small = false } = Astro.props;
-const artwork: Record<string, ImageMetadata> = { quran, arabic, kids, islamic, general };
+const { title, track, small = false } = Astro.props;
+// Several covers per track, handed out in turn to that track's articles in one language, so a page
+// of articles does not repeat one picture.
+const artwork: Record<string, ImageMetadata[]> = {
+  quran: [azhari, hifz, stand, quran],
+  arabic: [evening, arabic],
+  kids: [mother, cubs, kids],
+  islamic: [together, islamic],
+  general: [desk, arch, general],
+};
+const pool = artwork[track] ?? artwork.general;
+const { posts } = await loadBlog();
+const self = posts.find((p) => p.entry.data.title === title);
+const peers = posts.filter((p) => p.lang === self?.lang && p.entry.data.track === track);
+const cover = pool[Math.max(0, peers.findIndex((p) => p === self)) % pool.length];
 ---
 
 <span class:list={['cover', { 'cover--small': small }]} aria-hidden="true">
-  <Image src={artwork[track] ?? general} alt="" widths={[320, 480, 720, 960]} sizes={small ? '(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw' : '(min-width: 960px) 800px, 92vw'} />
+  <Image src={cover} alt="" widths={[320, 480, 720, 960]} sizes={small ? '(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw' : '(min-width: 960px) 800px, 92vw'} />
 </span>
 
 <style>

@@ -1,6 +1,8 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import { Image } from 'astro:assets';
+import booksArt from '@/assets/art/quran-stand.webp';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
@@ -119,6 +121,9 @@ const sheets = C.sheets.map((s) => ({ ...s, pdf: fileFor(s.id), tag: SHEET_TAG[s
   <section class="section section--tight" aria-labelledby="books">
     <div class="container">
       <div class="res-books">
+        <div class="res-books__art" aria-hidden="true" data-reveal>
+          <Image src={booksArt} alt="" widths={[360, 640, 960]} sizes="(min-width: 800px) 680px, 88vw" />
+        </div>
         <SectionHead id="books" eyebrow={C.booksEyebrow} title={C.booksTitle} lede={C.booksLede} />
         <ul role="list" class="res-books__grid">
           {
@@ -472,6 +477,23 @@ const sheets = C.sheets.map((s) => ({ ...s, pdf: fileFor(s.id), tag: SHEET_TAG[s
     padding: clamp(24px, 4.5vw, 64px) clamp(16px, 4vw, 56px);
     border-radius: var(--sheet-radius);
     background: var(--grad-dawn);
+  }
+
+  .res-books__art {
+    overflow: hidden;
+    max-width: 680px;
+    margin: 0 auto clamp(24px, 3vw, 36px);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .res-books__art :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 70%;
   }
 
   .res-books__grid {

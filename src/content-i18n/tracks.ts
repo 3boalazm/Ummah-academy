@@ -23,7 +23,7 @@ export interface TrackPageContent {
   lede: string;
   trial: string;
   testTrack: 'quran' | 'arabic' | 'kids' | 'islamic';
-  art: 'quran' | 'arabic' | 'kids' | 'islamic' | 'hero';
+  art: 'quran' | 'arabic' | 'kids' | 'islamic' | 'hifz';
   courseTrack?: 'quran' | 'arabic' | 'kids' | 'islamic';
   courseFilter?: string[];
   glance: [string, string][];
@@ -104,7 +104,7 @@ const EN: Record<TrackPageKey, TrackPageContent> = {
     lede: 'The Itqan method groups verses by theme and meaning so they connect in memory — with live Tajweed correction and structured review, toward a formal Ijazah with an unbroken Sanad.',
     trial: 'Quran Memorization (Hifz)',
     testTrack: 'quran',
-    art: 'hero',
+    art: 'hifz',
     glance: [
       ['Format', 'Live, 1-on-1'],
       ['Method', 'Itqan (thematic) + daily Muraja’ah'],

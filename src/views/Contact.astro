@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import welcomeArt from '@/assets/art/teacher-welcome.webp';
+import bookingArt from '@/assets/art/mother-daughter.webp';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BookingWizard from '@/components/BookingWizard.astro';
 import Faq from '@/components/Faq.astro';
@@ -71,7 +71,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
       </div>
       <aside class="book-main__aside" data-reveal style="--reveal-delay:.08s">
         <div class="book-main__art" aria-hidden="true">
-          <Image src={welcomeArt} alt="" widths={[360, 560, 720]} sizes="(min-width: 1000px) 420px, 90vw" />
+          <Image src={bookingArt} alt="" widths={[360, 560, 720]} sizes="(min-width: 1000px) 420px, 90vw" />
         </div>
         <ul role="list" class="book-gets">
           {
