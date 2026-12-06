@@ -1,7 +1,8 @@
 ---
 /**
- * Home · section 2 — the Tilawa recitation companion. A static, CSS-animated preview of the
+ * Home · free tools — the Tilawa recitation companion. A static, CSS-animated preview of the
  * real tool (words light up as they are "recited", one gentle mistake note) and a link to /tilawa/.
+ * The slot goes under the panel. The button is the quiet kind: booking is the section's main action.
  */
 import Icon from './Icon.astro';
 import { lp, type Lang } from '@/i18n';
@@ -36,7 +37,7 @@ let i = 0;
           {H.points.map((p) => <li><Icon name="check-circle" weight="fill" /> {p}</li>)}
         </ul>
         <div class="tth__actions">
-          <a class="btn btn--lg btn--primary" href={lp(lang, '/tilawa/')} data-track="home-tilawa">
+          <a class="btn btn--lg btn--glass" href={lp(lang, '/tilawa/')} data-track="home-tilawa">
             <Icon name="microphone" weight="fill" /> {H.cta}
           </a>
           <span class="tth__note">{H.note}</span>
@@ -75,6 +76,7 @@ let i = 0;
         <span class="tth__orb tth__orb--2"></span>
       </div>
     </div>
+    <slot />
   </div>
 </section>
 

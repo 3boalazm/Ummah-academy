@@ -74,6 +74,14 @@ export default {
       tabs: ['30 minutes', '60 minutes'],
       perSession: 'par séance',
       all: 'Toutes les formules et les détails',
+      pick: 'Choisissez une formule pour réserver vos deux séances gratuites.',
+    },
+    tools: {
+      mushafTitle: 'Mushaf Tajwid',
+      mushafText: 'Les 604 pages aux couleurs du tajwid. À la lecture, le verset récité s’illumine.',
+      mushafCta: 'Ouvrir le Mushaf',
+      bookTitle: 'Entraînez-vous ici, un enseignant vous corrige',
+      bookText: 'Vos deux premiers cours en direct sont gratuits, sans carte bancaire.',
     },
     faq: {
       eyebrow: 'Questions',

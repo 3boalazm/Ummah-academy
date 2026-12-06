@@ -25,11 +25,8 @@ export const SITE = {
     number: '971502760242',
     display: '+971 50 276 0242',
   },
-  /**
-   * Student/family portal (WordPress today). Before DNS cut-over, move it to a
-   * sub-domain and set PUBLIC_PORTAL_URL. See docs/06-launch-checklist.md.
-   */
-  portalBase: (env.PUBLIC_PORTAL_URL as string | undefined) ?? 'https://ummahacademy.net',
+  /** The academy portal: "sign in" and "create account" go here. PUBLIC_PORTAL_URL overrides it. */
+  portalBase: (env.PUBLIC_PORTAL_URL as string | undefined) || 'https://portal.ummahacademy.net',
   /**
    * Provider identification for the legal notice (German "Impressum", § 5 DDG; French
    * "mentions légales"). Leave null until the business supplies real data — the page

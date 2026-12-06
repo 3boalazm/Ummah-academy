@@ -12,6 +12,8 @@
     { "source": "/online-quran-memorization-hifz{/}?", "destination": "/quran-memorization-hifz/", "permanent": true },
     { "source": "/careers{/}?", "destination": "/career/", "permanent": true },
     { "source": "/home{/}?", "destination": "/", "permanent": true },
+    { "source": "/login{/}?", "destination": "https://portal.ummahacademy.net/login", "permanent": true },
+    { "source": "/register{/}?", "destination": "https://portal.ummahacademy.net/register", "permanent": true },
     { "source": "/category/:path*", "destination": "/blog/", "permanent": true },
     { "source": "/tag/:path*", "destination": "/blog/", "permanent": true },
     { "source": "/author/:path*", "destination": "/blog/", "permanent": true },

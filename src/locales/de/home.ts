@@ -74,6 +74,14 @@ export default {
       tabs: ['30 Minuten', '60 Minuten'],
       perSession: 'pro Einheit',
       all: 'Alle Tarife & Details',
+      pick: 'Wählen Sie einen Tarif und buchen Sie damit Ihre zwei kostenlosen Stunden.',
+    },
+    tools: {
+      mushafTitle: 'Tadschwid-Mushaf',
+      mushafText: 'Alle 604 Seiten in Tadschwid-Farben. Beim Abspielen leuchtet der rezitierte Vers auf.',
+      mushafCta: 'Mushaf öffnen',
+      bookTitle: 'Hier üben, von der Lehrkraft korrigiert werden',
+      bookText: 'Ihre ersten zwei Live-Stunden sind kostenlos, ohne Kreditkarte.',
     },
     faq: {
       eyebrow: 'Fragen',

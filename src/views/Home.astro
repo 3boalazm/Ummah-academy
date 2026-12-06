@@ -12,6 +12,7 @@ import { getTracks } from '@/data/tracks';
 import { getTeachers, getTestimonials } from '@/data/people';
 import { getPlans, perSession } from '@/data/pricing';
 import Money from '@/components/Money.astro';
+import { trialLink } from '@/data/site';
 import { lp, num, type Lang } from '@/i18n';
 import { copy, ui } from '@/locales';
 
@@ -124,10 +125,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     </div>
   </section>
 
-  <!-- 2 · Tilawa — free on-device recitation companion -->
-  <TilawaTeaser lang={lang} />
-
-  <!-- 3 · Who's learning: two pastel cards, status pills, "I want to…" rows -->
+  <!-- 2 · Who's learning: two pastel cards, status pills, "I want to…" rows -->
   <section class="section rt" aria-labelledby="router-title">
     <div class="container">
       <div class="rt__head" data-reveal>
@@ -175,7 +173,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     </div>
   </section>
 
-  <!-- 4 · Programmes: numbered panels that open on hover / focus -->
+  <!-- 3 · Programmes: numbered panels that open on hover / focus -->
   <section class="section" aria-labelledby="tracks-title">
     <div class="container">
       <div class="head-row" data-reveal>
@@ -215,6 +213,27 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
       </div>
     </div>
   </section>
+
+  <!-- 4 · Free tools (after the paid programmes): Tilawa, the Tajweed Mushaf and the way back to booking -->
+  <TilawaTeaser lang={lang}>
+    <div class="tools-more" data-reveal>
+      <a class="tools-mushaf tone tone--sky" href={lp(lang, '/tajweed-mushaf/')} data-track="home-mushaf">
+        <span class="icon-badge" aria-hidden="true"><Icon name="book-open" /></span>
+        <span class="tools-more__copy">
+          <strong>{C.tools.mushafTitle}</strong>
+          <span>{C.tools.mushafText}</span>
+          <span class="link-arrow">{C.tools.mushafCta} <Icon name="arrow-right" weight="bold" /></span>
+        </span>
+      </a>
+      <div class="tools-book tone tone--lavender">
+        <p class="tools-more__copy">
+          <strong>{C.tools.bookTitle}</strong>
+          <span>{C.tools.bookText}</span>
+        </p>
+        <a class="btn btn--primary" href={lp(lang, '/contact/') + '#book'} data-track="home-tools">{t.book2} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></a>
+      </div>
+    </div>
+  </TilawaTeaser>
 
   <!-- 5 · Why: bento of the Sanad card, figures, the method and the promises -->
   <section class="section" aria-labelledby="why-title">
@@ -336,6 +355,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
             <button role="tab" type="button" aria-selected="true" aria-controls="pt-30" id="tab-30" data-tab="30">{C.pricing.tabs[0]}</button>
             <button role="tab" type="button" aria-selected="false" aria-controls="pt-60" id="tab-60" data-tab="60" tabindex="-1">{C.pricing.tabs[1]}</button>
           </div>
+          <p class="price-teaser__pick">{C.pricing.pick}</p>
           {
             [
               ['30', plans30],
@@ -344,20 +364,23 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
               <div role="tabpanel" id={`pt-${id}`} aria-labelledby={`tab-${id}`} hidden={id === '60'}>
                 <ul role="list" class="mini-plans">
                   {(list as typeof plans).map((p, i) => (
-                    <li class:list={['mini-plan', 'tone', ['tone--lavender', 'tone--sky', 'tone--mauve', 'tone--rose'][i % 4], { 'mini-plan--badge': p.badge }]}>
-                      <div>
-                        <p class="mini-plan__name">
-                          {p.name} {p.badge && <span class="mini-plan__badge">{p.badge}</span>}
-                        </p>
-                        <p class="mini-plan__meta">{p.sessionsLabel}</p>
-                      </div>
-                      <p class="mini-plan__price">
-                        <Money usd={p.price} lang={lang} />
-                        <small>{t.perMonth}</small>
-                        <span>
-                          {t.approx}<Money usd={perSession(p)} lang={lang} /> {C.pricing.perSession}
+                    <li>
+                      <a class:list={['mini-plan', 'tone', ['tone--lavender', 'tone--sky', 'tone--mauve', 'tone--rose'][i % 4], { 'mini-plan--badge': p.badge }]} href={trialLink({ plan: p.canonical }, lang)} data-track="home-plan">
+                        <span class="mini-plan__who">
+                          <span class="mini-plan__name">
+                            {p.name} {p.badge && <span class="mini-plan__badge">{p.badge}</span>}
+                          </span>
+                          <span class="mini-plan__meta">{p.sessionsLabel}</span>
                         </span>
-                      </p>
+                        <span class="mini-plan__price">
+                          <Money usd={p.price} lang={lang} />
+                          <small>{t.perMonth}</small>
+                          <span class="mini-plan__each">
+                            {t.approx}<Money usd={perSession(p)} lang={lang} /> {C.pricing.perSession}
+                          </span>
+                        </span>
+                        <span class="arrow-btn mini-plan__go" style="--arrow-size:34px" aria-hidden="true"><Icon name="arrow-up-right" weight="bold" /></span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -1366,6 +1389,76 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     font-size: 0.92rem;
   }
 
+  /* ── Free tools: Mushaf card + the way back to booking, under Tilawa ── */
+  .tools-more {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 960px) {
+    .tools-more {
+      grid-template-columns: 1fr 1.05fr;
+    }
+  }
+
+  .tools-mushaf,
+  .tools-book {
+    display: flex;
+    gap: 16px;
+    padding: clamp(20px, 2.6vw, 30px);
+    border-radius: var(--r-xl);
+  }
+
+  .tools-mushaf {
+    align-items: flex-start;
+    text-decoration: none;
+    transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) {
+    .tools-mushaf:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .tools-mushaf:active {
+    transform: scale(0.98);
+  }
+
+  .tools-mushaf .icon-badge {
+    flex: none;
+  }
+
+  .tools-book {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tools-more__copy {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    flex: 1 1 220px;
+  }
+
+  .tools-more__copy strong {
+    font-size: 1.15rem;
+    font-weight: 640;
+  }
+
+  .tools-more__copy > span:not(.link-arrow) {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 599px) {
+    .tools-book .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
   /* ── 8 · Pricing teaser ───────────────────────────────────── */
   .price-teaser {
     display: grid;
@@ -1423,6 +1516,12 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     gap: 10px;
   }
 
+  .price-teaser__pick {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
   .mini-plan {
     display: flex;
     align-items: center;
@@ -1430,6 +1529,47 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     gap: 14px;
     padding: 16px 18px;
     border-radius: 22px;
+    text-decoration: none;
+    transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) {
+    .mini-plan:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .mini-plan:active {
+    transform: scale(0.98);
+  }
+
+  .mini-plan__who {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mini-plan__go {
+    flex: none;
+  }
+
+  /* narrow phones: the price drops under the name so neither is squeezed */
+  @media (max-width: 479px) {
+    .mini-plan {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+    }
+
+    .mini-plan .mini-plan__price {
+      grid-column: 1;
+      text-align: start;
+    }
+
+    .mini-plan__go {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
   }
 
   .mini-plan--badge {
@@ -1460,6 +1600,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
   }
 
   .mini-plan__price {
+    display: block;
     text-align: end;
     font-size: 1.6rem;
     font-weight: 600;
@@ -1475,7 +1616,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     letter-spacing: 0;
   }
 
-  .mini-plan__price span {
+  .mini-plan__price .mini-plan__each {
     display: block;
     font-size: 0.76rem;
     font-weight: 500;

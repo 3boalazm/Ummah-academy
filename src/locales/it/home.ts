@@ -74,6 +74,14 @@ export default {
       tabs: ['30 minuti', '60 minuti'],
       perSession: 'a lezione',
       all: 'Tutti i piani e i dettagli',
+      pick: 'Scegli un piano e prenota le tue due lezioni gratuite.',
+    },
+    tools: {
+      mushafTitle: 'Mushaf Tajwid',
+      mushafText: 'Tutte le 604 pagine nei colori del Tajweed. Durante l’ascolto il versetto recitato si illumina.',
+      mushafCta: 'Apri il Mushaf',
+      bookTitle: 'Esercitati qui, l’insegnante ti corregge',
+      bookText: 'Le prime due lezioni dal vivo sono gratuite, senza carta.',
     },
     faq: {
       eyebrow: 'Domande',

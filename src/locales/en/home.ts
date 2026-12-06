@@ -74,6 +74,14 @@ export default {
       tabs: ['30 minutes', '60 minutes'],
       perSession: 'per session',
       all: 'All plans & details',
+      pick: 'Choose a plan to book your two free lessons with it.',
+    },
+    tools: {
+      mushafTitle: 'Tajweed Mushaf',
+      mushafText: 'All 604 pages in Tajweed colours. Press play and the ayah being recited lights up.',
+      mushafCta: 'Open the Mushaf',
+      bookTitle: 'Practise here, get corrected by a teacher',
+      bookText: 'Your first two live lessons are free, with no card needed.',
     },
     faq: {
       eyebrow: 'Questions',
