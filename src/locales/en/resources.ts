@@ -28,8 +28,8 @@ export default {
     cta: {
       eyebrow: 'Next step',
       title: 'Free Resources Are Just <span class="accent">the Beginning</span>',
-      lede: 'Pair these resources with live 1-on-1 sessions from our Al-Azhar teachers.',
-      label: 'Book 2 Free Live Sessions',
+      lede: 'Pair these resources with live 1-to-1 sessions from our Al-Azhar teachers.',
+      label: 'Book a Free Live Session',
     },
     sheets: [
       { id: 'tajweed-rules-summary', icon: 'list-checks', title: 'Tajweed Rules Summary', text: 'One colour-coded page: Noon & Meem Sakinah, the Madd family and Qalqalah — with Qur’anic examples.' },

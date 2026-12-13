@@ -29,7 +29,7 @@ export default {
       eyebrow: 'Étape suivante',
       title: 'Les ressources gratuites ne sont que <span class="accent">le début</span>',
       lede: 'Associez ces ressources à des séances en direct et en tête-à-tête avec nos enseignants d’al-Azhar.',
-      label: 'Réserver 2 séances gratuites en direct',
+      label: 'Réserver une séance gratuite en direct',
     },
     sheets: [
       { id: 'tajweed-rules-summary', icon: 'list-checks', title: 'Résumé des règles de tajwid', text: 'Une page en couleurs\u00a0: noun et mim sakina, la famille du madd et la qalqala — avec des exemples tirés du Coran.' },

@@ -11,7 +11,7 @@ export default {
     steps: [
       'Wir bestätigen Ihre Lehrkraft und einen Termin, der zu Ihrer Zeitzone passt.',
       'Sie erhalten einen Unterrichtslink (Zoom oder Google Meet) und 15 Minuten vorher eine Erinnerung.',
-      'Sie nehmen an zwei kostenlosen Stunden teil – und entscheiden dann, ganz ohne Verpflichtung.',
+      'Sie nehmen an einer kostenlosen Stunde teil – und entscheiden dann, ganz ohne Verpflichtung.',
     ],
     alt: 'Kein WhatsApp? Schreiben Sie uns an',
     wait: 'Machen Sie währenddessen den Einstufungstest',

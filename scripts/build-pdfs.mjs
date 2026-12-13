@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { ROOT } from './pdfs/shared.mjs';
 
@@ -30,7 +31,7 @@ const modules = await Promise.all(
     .readdirSync(sheetsDir)
     .filter((f) => f.endsWith('.mjs'))
     .sort()
-    .map(async (f) => (await import(path.join(sheetsDir, f))).default)
+    .map(async (f) => (await import(pathToFileURL(path.join(sheetsDir, f)).href)).default)
 );
 const sheets = modules.filter((s) => !filter || s.id.includes(filter));
 fs.mkdirSync(outDir, { recursive: true });

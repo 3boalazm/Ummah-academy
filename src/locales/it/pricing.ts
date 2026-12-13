@@ -9,12 +9,12 @@ export default {
     allPlans: 'Tutti i piani',
     meta: {
       title: `Prezzi delle lezioni di Corano — Piani da ${P.from} al mese | Ummah Academy`,
-      desc: `Piani mensili trasparenti da ${P.from} a ${P.to} per lezioni individuali dal vivo di Corano, arabo e studi islamici. Ogni piano inizia con 2 lezioni gratuite.`,
+      desc: `Piani mensili trasparenti da ${P.from} a ${P.to} per lezioni individuali dal vivo di Corano, arabo e studi islamici. Ogni piano inizia con una lezione gratuita.`,
     },
     eyebrow: 'Prezzi',
     title: 'Prezzi semplici e <span class="accent">trasparenti</span>',
-    lede: 'Ogni piano inizia con due lezioni gratuite. Prezzi in dollari USA, nessuna carta, nessun contratto — metti in pausa o disdici quando vuoi.',
-    chips: ['2 lezioni gratuite', 'Nessuna carta', 'Disdici quando vuoi'],
+    lede: 'Ogni piano inizia con una lezione gratuita. Prezzi in dollari USA, nessuna carta, nessun contratto — metti in pausa o disdici quando vuoi.',
+    chips: ['1 lezione gratuita', 'Nessuna carta', 'Disdici quando vuoi'],
     finderTitle: 'Trova il tuo piano in pochi secondi',
     q1: 'Quanto deve durare ogni lezione?',
     len: [
@@ -25,7 +25,7 @@ export default {
     perWeek: (n: number) => `${n} × a settimana`,
     result: 'Il tuo piano',
     perSession: 'a lezione',
-    start: 'Inizia con 2 lezioni gratuite',
+    start: 'Inizia con una lezione gratuita',
     compare: 'oppure confronta tutti i piani qui sotto',
     g30: 'Lezioni da 30 minuti',
     g30s: 'Ideali per i bambini (Ummah Cubs) e il ripasso mirato.',
@@ -48,6 +48,6 @@ export default {
       { q: 'Quali metodi di pagamento accettate?', a: 'Visa, Mastercard, PayPal, bonifico bancario, Western Union e MoneyGram.' },
     ],
     ctaTitle: 'Prova prima di <span class="accent">scegliere.</span>',
-    ctaLede: 'Prenota prima due lezioni gratuite: il tuo insegnante ti consiglierà il piano adatto al tuo obiettivo.',
+    ctaLede: 'Prenota prima una lezione gratuita: il tuo insegnante ti consiglierà il piano adatto al tuo obiettivo.',
   },
 };

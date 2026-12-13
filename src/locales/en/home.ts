@@ -6,15 +6,15 @@ const P = prices('en');
 export default {
   C: {
     meta: {
-      title: 'Quran & Arabic Classes Online with Al-Azhar Teachers | 2 Free Sessions | Ummah Academy',
-      desc: 'Live 1-on-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers — every Qur’an teacher holds a verified Ijazah. Kids and adults, any time zone — your first 2 sessions are free.',
+      title: 'Quran & Arabic Classes Online with Al-Azhar Teachers | 1 Free Session | Ummah Academy',
+      desc: 'Live 1-to-1 Qur’an, Tajweed, Arabic and Islamic studies with Al-Azhar teachers — every Qur’an teacher holds a verified Ijazah. Kids and adults, any time zone — your first session is free.',
     },
-    eyebrow: 'Live 1-on-1 · Al-Azhar scholars',
+    eyebrow: 'Live 1-to-1 · Al-Azhar scholars',
     title: 'Learn the Qur’an with confidence. <span class="accent">One step at a time.</span>',
-    lede: 'For your child or yourself: one-to-one Quran, Tajweed, Arabic and Islamic studies with Al-Azhar teachers. Start at your level, with lesson times that fit your day.',
+    lede: 'For your child or yourself: 1-to-1 Quran, Tajweed, Arabic and Islamic studies with Al-Azhar teachers. Start at your level, with lesson times that fit your day.',
     test: '3-minute test',
     reassure: ['No card needed', 'Female teachers available', 'Cancel or pause anytime'],
-    card1: ['Learn Tajweed', 'One-to-one with a teacher'],
+    card1: ['Learn Tajweed', '1-to-1 with a teacher'],
     card2: ['Live lessons', 'A teacher who listens', 'A plan that fits your goal'],
     verified: 'Ijazah verified',
     stats: [
@@ -50,18 +50,18 @@ export default {
       sanadText: 'Every Qur’an teacher holds an Ijazah — a documented chain of transmission — and every teacher passes a four-stage check: credentials, Ijazah or certificate verification, a live teaching demo and ongoing review.',
       sanadLink: 'How we vet teachers',
       itqan: ['The Itqan method', 'Verses grouped by theme and meaning, corrected live — memorisation that lasts, not recitation for show.', 'How it works'],
-      safe: ['Safe for every family', 'Private 1-on-1 lessons, female teachers for women and girls, and a report after every session.'],
+      safe: ['Safe for every family', 'Private 1-to-1 lessons, female teachers for women and girls, and a report after every session.'],
       time: ['Built around your clock', 'Morning in Sydney or evening in Toronto — book any time, with a WhatsApp reminder 15 minutes before.'],
-      price: [`From ${P.from} a month`, 'Transparent plans. Two free sessions first.', 'See pricing'],
+      price: [`From ${P.from} a month`, 'Transparent plans. A free session first.', 'See pricing'],
     },
     how: {
       eyebrow: 'How it works',
       title: 'What happens <span class="accent">after you book</span>',
-      lede: 'Tell us your goal and try two lessons with a teacher. Then decide whether you would like to continue.',
+      lede: 'Tell us your goal and try a lesson with a teacher. Then decide whether you would like to continue.',
       steps: [
         ['Tell us about you', 'Choose the learner, your preferred programme and the times that suit you.'],
         ['We match your teacher', 'We contact you on WhatsApp to confirm a teacher and available lesson times.'],
-        ['Two free live lessons', 'Your teacher assesses your level and builds a plan around your goal.'],
+        ['A free live lesson', 'Your teacher assesses your level and builds a plan around your goal.'],
         ['Learn and see progress', 'A report after every session and a certificate for every level.'],
       ],
     },
@@ -69,19 +69,19 @@ export default {
     stories: { eyebrow: 'Stories', title: 'Learning together, <span class="accent">in families’ own words.</span>', note: '', all: 'Read every story' },
     pricing: {
       eyebrow: 'Pricing',
-      title: 'Simple pricing. <span class="accent">Two free sessions first.</span>',
+      title: 'Simple pricing. <span class="accent">A free session first.</span>',
       text: 'Compare 30- and 60-minute lessons and choose a schedule that works for you. You can discuss your plan with your teacher during the free trial.',
       tabs: ['30 minutes', '60 minutes'],
       perSession: 'per session',
       all: 'All plans & details',
-      pick: 'Choose a plan to book your two free lessons with it.',
+      pick: 'Choose a plan to book your free lesson with it.',
     },
     tools: {
       mushafTitle: 'Tajweed Mushaf',
       mushafText: 'All 604 pages in Tajweed colours. Press play and the ayah being recited lights up.',
       mushafCta: 'Open the Mushaf',
       bookTitle: 'Practise here, get corrected by a teacher',
-      bookText: 'Your first two live lessons are free, with no card needed.',
+      bookText: 'Your first live lesson is free, with no card needed.',
     },
     faq: {
       eyebrow: 'Questions',
@@ -89,8 +89,8 @@ export default {
       more: 'All questions',
       items: [
         {
-          q: 'Are the two trial sessions really free?',
-          a: 'Yes. Two full live lessons with your matched teacher — no card, no obligation. If you continue, you choose a monthly plan; if not, that’s it.',
+          q: 'Is the free session really free?',
+          a: 'Yes. A full live lesson with your matched teacher — no card, no obligation. If you continue, you choose a monthly plan; if not, that’s it.',
         },
         {
           q: 'How much does it cost, and can I cancel?',
@@ -101,14 +101,14 @@ export default {
         { q: 'I don’t speak Arabic. Will I understand?', a: 'Yes. Every teacher is fully bilingual in Arabic and English, and many of our students start from zero.' },
         {
           q: 'Are lessons live? Are they recorded?',
-          a: 'Every lesson is live and 1-on-1 on Zoom or Google Meet. Teachers send a report after each session; recordings are available on request while the Family Portal library rolls out.',
+          a: 'Every lesson is live and 1-to-1 on Zoom or Google Meet. Teachers send a report after each session; recordings are available on request while the Family Portal library rolls out.',
         },
       ],
     },
     cta: {
       eyebrow: 'Begin today',
-      title: 'Begin with <span class="accent">two free lessons.</span>',
-      lede: 'Meet your teacher, feel the difference of live 1-on-1 learning, then decide. No card, no commitment.',
+      title: 'Begin with <span class="accent">a free lesson.</span>',
+      lede: 'Meet your teacher, feel the difference of live 1-to-1 learning, then decide. No card, no commitment.',
     },
   },
 };

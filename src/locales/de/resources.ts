@@ -29,7 +29,7 @@ export default {
       eyebrow: 'Nächster Schritt',
       title: 'Kostenlose Materialien sind erst <span class="accent">der Anfang</span>',
       lede: 'Kombinieren Sie diese Materialien mit Live-Einzelunterricht bei unseren Al-Azhar-Lehrkräften.',
-      label: '2 kostenlose Live-Stunden buchen',
+      label: 'Eine kostenlose Live-Stunde buchen',
     },
     sheets: [
       { id: 'tajweed-rules-summary', icon: 'list-checks', title: 'Tajweed-Regeln auf einen Blick', text: 'Eine farbcodierte Seite: Nun und Mim Sakina, die Madd-Familie und Qalqala – mit Beispielen aus dem Koran.' },

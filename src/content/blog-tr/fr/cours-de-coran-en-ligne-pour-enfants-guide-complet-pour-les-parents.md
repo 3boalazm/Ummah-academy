@@ -73,4 +73,4 @@ Pour les questions précises sur l’inscription, les tarifs et les horaires, co
 
 ## Prochaine étape
 
-Si vous ne savez pas par où votre enfant commencerait, le [test de niveau gratuit pour enfants](/fr/placement-test/?track=kids) donne un aperçu rapide de ses acquis en quelques minutes — ou rendez-vous directement sur [Ummah Cubs](/fr/ummah-cubs-kids-islamic-studies/) pour réserver 2 séances d’essai gratuites.
+Si vous ne savez pas par où votre enfant commencerait, le [test de niveau gratuit pour enfants](/fr/placement-test/?track=kids) donne un aperçu rapide de ses acquis en quelques minutes — ou rendez-vous directement sur [Ummah Cubs](/fr/ummah-cubs-kids-islamic-studies/) pour réserver une séance d’essai gratuite.

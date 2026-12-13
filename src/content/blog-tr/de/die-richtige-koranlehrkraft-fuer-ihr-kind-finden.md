@@ -44,4 +44,4 @@ Viele Eltern wünschen sich für Töchter ausdrücklich eine Lehrerin, besonders
 
 ## Der Einstieg
 
-Die Lehrkräfte von [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) haben an der Al-Azhar-Universität studiert und sind speziell in früher islamischer Bildung zertifiziert; auf Wunsch stehen eigene Lehrerinnen zur Verfügung. Mit 2 kostenlosen Probestunden lernt Ihr Kind seine Lehrkraft kennen, bevor irgendetwas gebucht ist. Den gesamten Lernweg, in den sich das einfügt, beschreibt [Online-Koranunterricht für Kinder: der komplette Ratgeber für Eltern](/de/blog/online-koranunterricht-fuer-kinder-ratgeber-fuer-eltern/).
+Die Lehrkräfte von [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) haben an der Al-Azhar-Universität studiert und sind speziell in früher islamischer Bildung zertifiziert; auf Wunsch stehen eigene Lehrerinnen zur Verfügung. Mit einer kostenlosen Probestunde lernt Ihr Kind seine Lehrkraft kennen, bevor irgendetwas gebucht ist. Den gesamten Lernweg, in den sich das einfügt, beschreibt [Online-Koranunterricht für Kinder: der komplette Ratgeber für Eltern](/de/blog/online-koranunterricht-fuer-kinder-ratgeber-fuer-eltern/).

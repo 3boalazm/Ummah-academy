@@ -30,6 +30,6 @@ Unlike information you memorize and can forget, correct pronunciation habits bec
 
 ## Where to Start
 
-If you’re already reading Arabic and want to move into proper Tajweed, the fastest path is direct, corrected practice with a qualified teacher rather than self-study alone. [Ummah Academy’s Tajweed program](/quran-recitation-course/) is built around exactly this — live, 1-on-1 correction from Al-Azhar certified teachers, with two free trial sessions to start.
+If you’re already reading Arabic and want to move into proper Tajweed, the fastest path is direct, corrected practice with a qualified teacher rather than self-study alone. [Ummah Academy’s Tajweed program](/quran-recitation-course/) is built around exactly this — live, 1-to-1 correction from Al-Azhar certified teachers, with a free trial session to start.
 
 For a structured overview of the core rules — including Makharij, Noon Sakinah, and Madd — start with [Tajweed Rules for Beginners](/tajweed-rules-for-beginners-a-simple-introduction-to-reciting-the-quran-correctly/). To go deeper on one specific rule set, see [Noon Sakinah and Tanween Rules Explained Simply](/noon-sakinah-and-tanween-rules-explained-simply/).

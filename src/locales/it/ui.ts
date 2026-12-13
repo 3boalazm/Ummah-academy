@@ -4,7 +4,7 @@ export default {
   signIn: 'Accedi',
   bookTrial: 'Prova gratuita',
   bookTrialShort: 'Prova gratis',
-  book2: 'Prenota 2 lezioni gratuite',
+  book2: 'Prenota la mia lezione gratuita',
   findLevel: 'Scopri il mio livello',
   whatsapp: 'Scrivici su WhatsApp',
   from: 'Da',
@@ -51,7 +51,7 @@ export default {
   approx: 'ca. ',
   min: 'min',
   metaDescription:
-    'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
+    'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: la prima lezione è gratuita.',
   ogImage: '/og/default-it.png',
   language: 'Lingua',
   langPartial: 'Se questa pagina non è ancora tradotta, il link apre la sezione più vicina.',

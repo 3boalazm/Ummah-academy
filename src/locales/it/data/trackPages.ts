@@ -8,7 +8,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
   recitation: {
     meta: {
       title: 'Corso online di recitazione del Corano e Tajweed | Ummah Academy',
-      desc: 'Impara a recitare correttamente il Corano con il Tajweed — lezioni individuali dal vivo con insegnanti di al-Azhar, dalle prime lettere alla padronanza. Per bambini e adulti, 2 lezioni gratuite.',
+      desc: 'Impara a recitare correttamente il Corano con il Tajweed — lezioni individuali dal vivo con insegnanti di al-Azhar, dalle prime lettere alla padronanza. Per bambini e adulti, 1 lezione gratuita.',
     },
     crumb: 'Recitazione e Tajweed',
     eyebrow: 'Recitazione del Corano e Tajweed',
@@ -32,7 +32,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     method: [
       { title: 'Corretto sul momento', text: 'Il tuo insegnante ti ferma alla lettera esatta, così un errore non diventa mai un’abitudine.' },
       { title: 'Programmi collaudati', text: 'Noor Al-Bayan per la lettura e testi classici per le regole — mai piani improvvisati.' },
-      { title: 'Un piano costruito per te', text: 'Il tuo insegnante ti valuta nelle lezioni gratuite e adatta il ritmo di ogni livello al tuo obiettivo.' },
+      { title: 'Un piano costruito per te', text: 'Il tuo insegnante ti valuta nella lezione gratuita e adatta il ritmo di ogni livello al tuo obiettivo.' },
     ],
     plansNote: 'La maggior parte degli adulti sceglie due lezioni da 60 minuti a settimana; i bambini spesso iniziano con lezioni da 30 minuti.',
     faq: [
@@ -45,7 +45,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Gli insegnanti hanno una vera ijaza?', a: 'Sì. L’ijaza e il sanad di ogni insegnante vengono verificati prima che inizi a insegnare.' },
       { q: 'E se salto una lezione?', a: 'Spostala gratuitamente con 24 ore di preavviso — basta un messaggio WhatsApp al tuo insegnante.' },
     ],
-    cta: { title: 'Senti la differenza <span class="accent">già dalla prima lezione.</span>', lede: 'Due lezioni gratuite di Tajweed dal vivo con un insegnante certificato. Nessuna carta, nessun impegno.' },
+    cta: { title: 'Senti la differenza <span class="accent">già dalla prima lezione.</span>', lede: 'Una lezione gratuita di Tajweed dal vivo con un insegnante certificato. Nessuna carta, nessun impegno.' },
     schemaName: 'Corso online di recitazione del Corano e Tajweed',
   },
   hifz: {
@@ -82,14 +82,14 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     faq: [
       { q: 'Che cos’è il metodo Itqan?', a: 'Itqan significa «perfezione». Invece di memorizzare versetti isolati, si raggruppano i versetti collegati per tema, così significato e sequenza si rafforzano a vicenda — una memorizzazione più duratura e più facile da richiamare.' },
       { q: 'Che cos’è esattamente un’ijaza?', a: 'Un’autorizzazione formale che attesta che hai memorizzato una parte — o tutto — il Corano e che sai recitarla correttamente, con un sanad documentato: una catena ininterrotta di maestri fino al Profeta ﷺ.' },
-      { q: 'Serve il Tajweed prima di iniziare?', a: 'Una lettura sicura e le basi del Tajweed aiutano. Il tuo insegnante lo verifica nelle lezioni gratuite e, se serve, può costruire il Tajweed insieme alla memorizzazione.' },
+      { q: 'Serve il Tajweed prima di iniziare?', a: 'Una lettura sicura e le basi del Tajweed aiutano. Il tuo insegnante lo verifica nella lezione gratuita e, se serve, può costruire il Tajweed insieme alla memorizzazione.' },
       { q: 'Quanto dura l’hifz?', a: 'Un juz’ o un gruppo di sure può richiedere qualche mese; l’intero Corano di solito richiede diversi anni, in base al tempo, all’età e alla costanza. Il tuo insegnante fissa una tabella di marcia personale e onesta.' },
       { q: 'Possono partecipare i bambini?', a: 'Sì, dai 7 anni circa, con un ritmo adatto all’età. Per i più piccoli, Ummah Cubs è un inizio più dolce.' },
       { q: 'Ho già memorizzato una parte del Corano.', a: 'Il tuo insegnante valuta ciò che hai già memorizzato e riparte da lì — non ricominci mai da zero.' },
       { q: 'Con che frequenza si tengono le lezioni di hifz?', a: 'La maggior parte degli studenti segue 2–4 lezioni a settimana, organizzate in modo flessibile con il proprio insegnante.' },
       { q: 'L’ijaza e il sanad degli insegnanti sono autentici?', a: 'Sì — l’ijaza e il sanad di ogni insegnante di hifz vengono verificati prima che inizi a insegnare, nell’ambito della nostra selezione in quattro fasi.' },
     ],
-    cta: { title: 'Inizia il tuo percorso di hifz <span class="accent">con due lezioni gratuite.</span>', lede: 'Conosci un insegnante con un vero sanad, prova il metodo Itqan, poi decidi.' },
+    cta: { title: 'Inizia il tuo percorso di hifz <span class="accent">con una lezione gratuita.</span>', lede: 'Conosci un insegnante con un vero sanad, prova il metodo Itqan, poi decidi.' },
     schemaName: 'Memorizzazione del Corano online (hifz) e programma di ijaza',
   },
   arabic: {
@@ -125,9 +125,9 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Insegnate anche la grammatica, oltre alla lettura?', a: 'Sì — dopo aver raggiunto una lettura fluida, gli studenti passano al nahw e al sarf con l’Ajrumiyya, poi alla conversazione.' },
       { q: 'Le lezioni sono individuali?', a: 'Sì, sempre — ogni studente impara con il proprio insegnante.' },
       { q: 'Con che frequenza si tengono le lezioni?', a: 'Di solito 2–3 lezioni a settimana, organizzate in base al tuo fuso orario.' },
-      { q: 'Quanto costa?', a: `Da ${P.from} al mese per lezioni da 30 minuti; grammatica e conversazione da ${P.from60}. Ogni piano inizia con 2 lezioni gratuite.` },
+      { q: 'Quanto costa?', a: `Da ${P.from} al mese per lezioni da 30 minuti; grammatica e conversazione da ${P.from60}. Ogni piano inizia con una lezione gratuita.` },
     ],
-    cta: { title: 'Le prime due lezioni di arabo <span class="accent">te le offriamo noi.</span>', lede: 'Trova la tua tappa, conosci il tuo insegnante, poi decidi. Nessuna carta richiesta.' },
+    cta: { title: 'La prima lezione di arabo <span class="accent">te la offriamo noi.</span>', lede: 'Trova la tua tappa, conosci il tuo insegnante, poi decidi. Nessuna carta richiesta.' },
     schemaName: 'Lezioni online di arabo coranico',
   },
   kids: {
@@ -163,15 +163,15 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Gli insegnanti sono preparati per i bambini?', a: 'Sì. La nostra responsabile del programma è certificata in educazione islamica per la prima infanzia, e gli insegnanti Cubs sono specializzati nella fascia 5–14 anni.' },
       { q: 'Posso chiedere un’insegnante donna per mia figlia?', a: 'Sì — ci sono insegnanti donne, in un ambiente del tutto riservato e rispettoso della fede.' },
       { q: 'Come saprò che mio figlio sta facendo progressi?', a: 'Con un breve resoconto dopo ogni lezione, badge mensili per i traguardi e tutto raccolto in un unico account nell’Area famiglie.' },
-      { q: 'Quanto costa?', a: `Da ${P.from} al mese, con prima 2 lezioni gratuite. Non sei sicuro del livello? Fai il test di livello gratuito per bambini.` },
+      { q: 'Quanto costa?', a: `Da ${P.from} al mese, con una lezione gratuita iniziale. Non sei sicuro del livello? Fai il test di livello gratuito per bambini.` },
     ],
-    cta: { title: 'Fai conoscere a tuo figlio il suo insegnante — <span class="accent">gratis.</span>', lede: 'Due lezioni gratuite, nessuna carta. Guarda come reagisce tuo figlio prima di decidere qualsiasi cosa.' },
+    cta: { title: 'Fai conoscere a tuo figlio il suo insegnante — <span class="accent">gratis.</span>', lede: 'Una lezione gratuita, nessuna carta. Guarda come reagisce tuo figlio prima di decidere qualsiasi cosa.' },
     schemaName: 'Ummah Cubs — Corano e studi islamici online per bambini',
   },
   islamic: {
     meta: {
       title: 'Studi islamici online per adulti | Aqida, fiqh, tafsir, sira | Ummah Academy',
-      desc: 'Un vero programma di aqida, fiqh, tafsir e sira, con lezioni individuali dal vivo tenute da studiosi di al-Azhar che rispondono alle tue domande reali. 2 lezioni gratuite.',
+      desc: 'Un vero programma di aqida, fiqh, tafsir e sira, con lezioni individuali dal vivo tenute da studiosi di al-Azhar che rispondono alle tue domande reali. 1 lezione gratuita.',
     },
     crumb: 'Studi islamici',
     eyebrow: 'Studi islamici',
@@ -194,7 +194,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     ],
     plansNote: 'La maggior parte degli adulti sceglie una o due lezioni da 60 minuti a settimana.',
     faq: [
-      { q: 'Devo studiare tutte e quattro le materie?', a: 'No — concentrati su una, oppure segui una panoramica a rotazione. Il tuo insegnante ti aiuta a decidere nelle lezioni gratuite.' },
+      { q: 'Devo studiare tutte e quattro le materie?', a: 'No — concentrati su una, oppure segui una panoramica a rotazione. Il tuo insegnante ti aiuta a decidere nella lezione gratuita.' },
       { q: 'Non ho mai studiato in modo strutturato: è troppo avanzato?', a: 'Per niente. Il tuo insegnante adatta il materiale al tuo punto di partenza.' },
       { q: 'Lezione frontale o posso fare domande?', a: 'Scegli tu: un programma strutturato, una discussione costruita intorno alle tue domande, oppure un mix.' },
       { q: 'Quale scuola giuridica seguono gli insegnanti?', a: 'Gli insegnanti sono formati ad al-Azhar e insegnano la tradizione sunnita maggioritaria; preferenze specifiche si possono discutere con il proprio insegnante.' },
@@ -203,7 +203,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Con che frequenza si tengono le lezioni?', a: 'Di solito 2–3 lezioni a settimana.' },
       { q: 'E se salto una lezione?', a: 'Spostala gratuitamente su WhatsApp con 24 ore di preavviso.' },
     ],
-    cta: { title: 'Porta le tue domande <span class="accent">alla prima lezione gratuita.</span>', lede: 'Due lezioni gratuite dal vivo con uno studioso di al-Azhar. Nessuna carta, nessun impegno.' },
+    cta: { title: 'Porta le tue domande <span class="accent">alla prima lezione gratuita.</span>', lede: 'Una lezione gratuita dal vivo con uno studioso di al-Azhar. Nessuna carta, nessun impegno.' },
     schemaName: 'Studi islamici online per adulti',
   },
 };

@@ -25,7 +25,7 @@ Most online academies, including [Ummah Academy’s Quran Recitation course](/qu
 Not every “certified” teacher is certified the same way. A few real signals worth checking:
 
 - **Where they studied.** Al-Azhar Al-Sharif in Egypt is one of the oldest and most respected institutions for Quranic and Islamic sciences in the world — a teacher with a real Al-Azhar credential has been through a rigorous, standardized process.
-- **Whether they teach 1-on-1 or in groups.** Group classes are cheaper, but a 1-on-1 session means every minute is corrected feedback on your own recitation, not waiting your turn.
+- **Whether they teach 1-to-1 or in groups.** Group classes are cheaper, but a 1-to-1 session means every minute is corrected feedback on your own recitation, not waiting your turn.
 - **Whether you get a free trial.** A confident teacher and academy will let you sit a real session before you pay anything — if a site pushes you straight to checkout, that’s worth noticing.
 
 ## Your First Month: What to Realistically Expect
@@ -43,8 +43,8 @@ Progress in the first month is usually not dramatic — it’s foundational. The
 
 ## How Online Learning Compares to In-Person
 
-The biggest practical advantage of online Quran learning is scheduling — a live, 1-on-1 session works around your day rather than the other way around, and teachers across time zones mean early mornings and late evenings both have real options. The biggest myth is that online teaching can’t correct pronunciation properly — in practice, a clear video/audio connection lets a teacher hear your Tajweed exactly as well as sitting next to you, and many students find the screen-share/repeat format actually easier to follow than in-person group classes.
+The biggest practical advantage of online Quran learning is scheduling — a live, 1-to-1 session works around your day rather than the other way around, and teachers across time zones mean early mornings and late evenings both have real options. The biggest myth is that online teaching can’t correct pronunciation properly — in practice, a clear video/audio connection lets a teacher hear your Tajweed exactly as well as sitting next to you, and many students find the screen-share/repeat format actually easier to follow than in-person group classes.
 
 ## Getting Started
 
-If you’re ready to begin, the most useful first step is a real trial session with a real teacher — not a sales call. [Ummah Academy offers two free trial sessions](/contact/) with Al-Azhar certified teachers before you commit to anything, across Quran recitation, Tajweed, [Hifz memorization](/quran-memorization-hifz/), [Arabic language](/online-arabic-classes/), and [Islamic Studies](/online-islamic-studies-classes/) tracks.
+If you’re ready to begin, the most useful first step is a real trial session with a real teacher — not a sales call. [Ummah Academy offers a free trial session](/contact/) with Al-Azhar certified teachers before you commit to anything, across Quran recitation, Tajweed, [Hifz memorization](/quran-memorization-hifz/), [Arabic language](/online-arabic-classes/), and [Islamic Studies](/online-islamic-studies-classes/) tracks.

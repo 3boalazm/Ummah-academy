@@ -40,4 +40,4 @@ Ob es um eine Tajweed-Regel geht, um eine Meinung im Fiqh oder darum, wie lange 
 
 ## Wie Sie diese Anzeichen tatsächlich prüfen
 
-Der einzige verlässliche Weg, alle sieben zu prüfen, ist eine echte Stunde – nicht das Lesen einer Profilseite. Die [zwei kostenlosen Probestunden der Ummah Academy](/de/contact/) gibt es genau dafür: damit Sie eine echte Al-Azhar-zertifizierte Lehrkraft anhand dieser Liste beurteilen können, bevor Sie irgendetwas entscheiden. Der Unterricht findet auf Arabisch oder Englisch statt.
+Der einzige verlässliche Weg, alle sieben zu prüfen, ist eine echte Stunde – nicht das Lesen einer Profilseite. Die [kostenlose Probestunde der Ummah Academy](/de/contact/) gibt es genau dafür: damit Sie eine echte Al-Azhar-zertifizierte Lehrkraft anhand dieser Liste beurteilen können, bevor Sie irgendetwas entscheiden. Der Unterricht findet auf Arabisch oder Englisch statt.

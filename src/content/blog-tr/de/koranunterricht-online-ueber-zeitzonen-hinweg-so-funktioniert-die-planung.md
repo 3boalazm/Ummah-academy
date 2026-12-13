@@ -36,4 +36,4 @@ Familien, die mehr als ein Kind anmelden (oder einen Elternteil zusammen mit den
 
 ## Der echte Test: erst ausprobieren, dann festlegen
 
-Ob ein Termin langfristig wirklich passt, wissen Sie erst, wenn Sie ihn mit einer echten Probestunde zu Ihrer geplanten Zeit testen. [Buchen Sie zwei kostenlose Probestunden bei der Ummah Academy](/de/contact/) zu dem Zeitfenster, das Sie realistischerweise jede Woche möchten – und sehen Sie selbst, ob es passt. (Der Unterricht findet auf Arabisch oder Englisch statt.)
+Ob ein Termin langfristig wirklich passt, wissen Sie erst, wenn Sie ihn mit einer echten Probestunde zu Ihrer geplanten Zeit testen. [Buchen Sie eine kostenlose Probestunde bei der Ummah Academy](/de/contact/) zu dem Zeitfenster, das Sie realistischerweise jede Woche möchten – und sehen Sie selbst, ob es passt. (Der Unterricht findet auf Arabisch oder Englisch statt.)

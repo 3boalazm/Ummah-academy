@@ -6,8 +6,8 @@ const P = prices('de');
 export default {
   C: {
     meta: {
-      title: 'Koran & Arabisch online lernen mit Al-Azhar-Lehrkräften | 2 Stunden gratis | Ummah Academy',
-      desc: 'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, in jeder Zeitzone. Die ersten 2 Stunden sind kostenlos.',
+      title: 'Koran & Arabisch online lernen mit Al-Azhar-Lehrkräften | 1 Stunde gratis | Ummah Academy',
+      desc: 'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, in jeder Zeitzone. Die erste Stunde ist kostenlos.',
     },
     eyebrow: 'Live im Einzelunterricht · Al-Azhar-Gelehrte',
     title: 'Der Koran, gelehrt <span class="accent">so, wie er überliefert wurde.</span>',
@@ -52,16 +52,16 @@ export default {
       itqan: ['Die Itqan-Methode', 'Verse nach Thema und Bedeutung gruppiert, live korrigiert – Auswendiglernen, das bleibt, statt Rezitation fürs Schaufenster.', 'So funktioniert es'],
       safe: ['Sicher für jede Familie', 'Privater Einzelunterricht, Lehrerinnen für Frauen und Mädchen und ein Bericht nach jeder Einheit.'],
       time: ['Nach Ihrer Uhr geplant', 'Morgens in Berlin oder abends in Toronto – buchen Sie jederzeit, mit WhatsApp-Erinnerung 15 Minuten vorher.'],
-      price: [`Ab ${P.from} im Monat`, 'Transparente Tarife. Zuerst zwei kostenlose Stunden.', 'Preise ansehen'],
+      price: [`Ab ${P.from} im Monat`, 'Transparente Tarife. Zuerst eine kostenlose Stunde.', 'Preise ansehen'],
     },
     how: {
       eyebrow: 'So funktioniert es',
       title: 'Was <span class="accent">nach der Buchung</span> passiert',
-      lede: 'Kein Anmelde-Labyrinth – eine echte Lehrkraft und zwei echte Stunden, dann entscheiden Sie.',
+      lede: 'Kein Anmelde-Labyrinth – eine echte Lehrkraft und eine echte Stunde, dann entscheiden Sie.',
       steps: [
         ['Erzählen Sie uns von sich', 'Drei kurze Fragen: wer lernt, was und wann. Etwa eine Minute.'],
         ['Wir finden Ihre Lehrkraft', 'Lehrkraft und Termine bestätigen wir per WhatsApp – meist innerhalb von Minuten, spätestens nach 2 Stunden.'],
-        ['Zwei kostenlose Live-Stunden', 'Ihre Lehrkraft ermittelt Ihr Niveau und erstellt einen Plan rund um Ihr Ziel.'],
+        ['Eine kostenlose Live-Stunde', 'Ihre Lehrkraft ermittelt Ihr Niveau und erstellt einen Plan rund um Ihr Ziel.'],
         ['Lernen und Fortschritt sehen', 'Ein Bericht nach jeder Einheit und ein Zertifikat für jede Stufe.'],
       ],
     },
@@ -69,19 +69,19 @@ export default {
     stories: { eyebrow: 'Erfahrungen', title: 'Familien in über 50 Ländern, <span class="accent">ein Klassenzimmer nach dem anderen.</span>', note: 'Erfahrungsberichte, aus dem Englischen übersetzt.', all: 'Alle Erfahrungen lesen' },
     pricing: {
       eyebrow: 'Preise',
-      title: 'Einfache Preise. <span class="accent">Zuerst zwei kostenlose Stunden.</span>',
+      title: 'Einfache Preise. <span class="accent">Zuerst eine kostenlose Stunde.</span>',
       text: 'Wählen Sie 30-Minuten-Einheiten für Kinder und gezieltes Üben – oder 60 Minuten für Erwachsene, Tajweed und Hifz.',
       tabs: ['30 Minuten', '60 Minuten'],
       perSession: 'pro Einheit',
       all: 'Alle Tarife & Details',
-      pick: 'Wählen Sie einen Tarif und buchen Sie damit Ihre zwei kostenlosen Stunden.',
+      pick: 'Wählen Sie einen Tarif und buchen Sie damit Ihre kostenlose Stunde.',
     },
     tools: {
       mushafTitle: 'Tadschwid-Mushaf',
       mushafText: 'Alle 604 Seiten in Tadschwid-Farben. Beim Abspielen leuchtet der rezitierte Vers auf.',
       mushafCta: 'Mushaf öffnen',
       bookTitle: 'Hier üben, von der Lehrkraft korrigiert werden',
-      bookText: 'Ihre ersten zwei Live-Stunden sind kostenlos, ohne Kreditkarte.',
+      bookText: 'Ihre erste Live-Stunde ist kostenlos, ohne Kreditkarte.',
     },
     faq: {
       eyebrow: 'Fragen',
@@ -89,8 +89,8 @@ export default {
       more: 'Alle Fragen',
       items: [
         {
-          q: 'Sind die zwei Probestunden wirklich kostenlos?',
-          a: 'Ja. Zwei vollständige Live-Stunden mit Ihrer Lehrkraft – ohne Kreditkarte, ohne Verpflichtung. Wenn Sie weitermachen, wählen Sie einen Monatstarif; wenn nicht, ist damit alles erledigt.',
+          q: 'Ist die Probestunde wirklich kostenlos?',
+          a: 'Ja. Eine vollständige Live-Stunde mit Ihrer Lehrkraft – ohne Kreditkarte, ohne Verpflichtung. Wenn Sie weitermachen, wählen Sie einen Monatstarif; wenn nicht, ist damit alles erledigt.',
         },
         {
           q: 'Was kostet es, und kann ich kündigen?',
@@ -110,7 +110,7 @@ export default {
     },
     cta: {
       eyebrow: 'Heute beginnen',
-      title: 'Beginnen Sie mit <span class="accent">zwei kostenlosen Stunden.</span>',
+      title: 'Beginnen Sie mit <span class="accent">einer kostenlosen Stunde.</span>',
       lede: 'Lernen Sie Ihre Lehrkraft kennen, erleben Sie den Unterschied von Live-Einzelunterricht – und entscheiden Sie dann. Keine Kreditkarte, keine Verpflichtung.',
     },
   },

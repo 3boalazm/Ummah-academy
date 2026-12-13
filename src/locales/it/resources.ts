@@ -29,7 +29,7 @@ export default {
       eyebrow: 'Prossimo passo',
       title: 'Le risorse gratuite sono solo <span class="accent">l’inizio</span>',
       lede: 'Abbina queste risorse a lezioni individuali dal vivo con i nostri insegnanti di al-Azhar.',
-      label: 'Prenota 2 lezioni gratuite dal vivo',
+      label: 'Prenota una lezione gratuita dal vivo',
     },
     sheets: [
       { id: 'tajweed-rules-summary', icon: 'list-checks', title: 'Riepilogo delle regole del Tajweed', text: 'Una pagina a colori: nun e mim sakina, la famiglia del madd e la qalqala — con esempi dal Corano.' },

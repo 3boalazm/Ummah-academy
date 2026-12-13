@@ -1,6 +1,6 @@
 ---
 title: "Online Quran Classes for Kids: A Complete Guide for Parents"
-description: "When to start, what to learn first, 1-on-1 vs group, choosing a teacher, supporting learning at home and keeping kids motivated — the full parent’s guide."
+description: "When to start, what to learn first, 1-to-1 vs group, choosing a teacher, supporting learning at home and keeping kids motivated — the full parent’s guide."
 date: 2026-08-23T21:20:44
 category: Kids & Parents
 track: kids
@@ -41,9 +41,9 @@ Alongside Quran skills, age-appropriate Islamic studies — Prophet stories, bas
 
 A real session is live and interactive, not a pre-recorded video — a teacher watches the child read or recite in real time and corrects immediately, the same way in-person Quran teaching always has. What changes online is convenience: no commute, flexible scheduling, and (in programs like Ummah Cubs) parent visibility through a report after every session (recordings are available on request).
 
-## One-to-One vs Group Classes
+## 1-to-1 vs Group Classes
 
-Group classes can work for older children with strong attention spans, but for younger kids specifically, 1-on-1 sessions matter more than with adult students — a child who’s shy, easily distracted, or still building confidence needs a teacher’s full attention to actually participate rather than passively sit in on a group call.
+Group classes can work for older children with strong attention spans, but for younger kids specifically, 1-to-1 sessions matter more than with adult students — a child who’s shy, easily distracted, or still building confidence needs a teacher’s full attention to actually participate rather than passively sit in on a group call.
 
 ## How to Choose a Quran Teacher for Your Child
 
@@ -71,4 +71,4 @@ For specific questions about enrollment, pricing, and scheduling, see the full [
 
 ## Next Step
 
-If you’re not sure where your child would start, the free [Kids Placement Test](/placement-test/?track=kids) gives a quick skill snapshot in a few minutes, or you can go straight to [Ummah Cubs](/ummah-cubs-kids-islamic-studies/) to book 2 free trial sessions.
+If you’re not sure where your child would start, the free [Kids Placement Test](/placement-test/?track=kids) gives a quick skill snapshot in a few minutes, or you can go straight to [Ummah Cubs](/ummah-cubs-kids-islamic-studies/) to book a free trial session.

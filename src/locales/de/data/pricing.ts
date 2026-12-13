@@ -11,7 +11,7 @@ const pricing: PricingText = {
     diamond: { name: 'Diamant', bestFor: 'Schneller Fortschritt – ideal für Hifz und Ijaza.', label: '12 Einheiten · 3 pro Woche' },
   },
   included: [
-    { title: '2 kostenlose Stunden', desc: 'Vollständige Stunden mit Ihrer Lehrkraft, bevor Sie irgendetwas bezahlen.' },
+    { title: '1 kostenlose Stunde', desc: 'Eine vollständige Stunde mit Ihrer Lehrkraft, bevor Sie irgendetwas bezahlen.' },
     { title: 'Berichte nach jeder Einheit', desc: 'Was behandelt wurde, Hausaufgaben und nächste Schritte.' },
     { title: 'Zertifikate pro Stufe', desc: 'Ein Zertifikat für jede abgeschlossene Stufe.' },
     { title: 'Kostenlos verlegen', desc: 'Verlegen Sie eine Einheit mit 24 Stunden Vorlauf.' },

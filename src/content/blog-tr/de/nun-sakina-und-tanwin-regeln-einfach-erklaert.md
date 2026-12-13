@@ -44,4 +44,4 @@ Genau diese Arbeit an echten Versen – statt mit isolierten Karteikarten – l�
 
 ## Korrektur in Echtzeit
 
-Gerade Ikhfa und Idgham lassen sich kaum selbst beurteilen – den eigenen feinen Nasalklang genau zu hören, ist schwer. Genau solche Details korrigiert eine [Tajweed-Lehrkraft](/de/quran-recitation-course/) im Live-Einzelunterricht in Echtzeit, Vers für Vers – etwas, das eine App oder Aufnahme nicht zuverlässig erfasst. [Zwei kostenlose Probestunden](/de/contact/) genügen, um diese Art der Korrektur selbst zu erleben.
+Gerade Ikhfa und Idgham lassen sich kaum selbst beurteilen – den eigenen feinen Nasalklang genau zu hören, ist schwer. Genau solche Details korrigiert eine [Tajweed-Lehrkraft](/de/quran-recitation-course/) im Live-Einzelunterricht in Echtzeit, Vers für Vers – etwas, das eine App oder Aufnahme nicht zuverlässig erfasst. [Eine kostenlose Probestunde](/de/contact/) genügt, um diese Art der Korrektur selbst zu erleben.

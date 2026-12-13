@@ -32,7 +32,7 @@ export default {
     steps: [
       { icon: 'cursor-click', title: 'Choisissez-la dans le formulaire', text: 'Son nom est déjà renseigné. Dites-nous pour qui sont les cours et votre fuseau horaire.' },
       { icon: 'whatsapp-logo', title: 'Nous confirmons ses horaires sur WhatsApp', text: 'Si son planning est complet à votre horaire, nous vous le disons franchement et proposons l’option la plus proche.' },
-      { icon: 'gift', title: 'Deux séances gratuites, puis vous décidez', text: 'Sans carte, sans engagement. Vous continuez seulement si cela vous convient.' },
+      { icon: 'gift', title: 'Une séance gratuite, puis vous décidez', text: 'Sans carte, sans engagement. Vous continuez seulement si cela vous convient.' },
     ],
     faqTitle: 'Questions sur la réservation',
     faq: [
@@ -45,10 +45,10 @@ export default {
     ],
     othersTitle: 'Les autres responsables pédagogiques',
     ctaTitle: `Commencez avec <span class="accent">${first}</span> cette semaine.`,
-    ctaLede: 'Vos 2 premières séances sont gratuites. Nous confirmons les horaires sur WhatsApp en quelques minutes.',
+    ctaLede: 'Votre première séance est gratuite. Nous confirmons les horaires sur WhatsApp en quelques minutes.',
   }),
   meta: (t: Teacher) => ({
     title: `${t.name} — ${t.role} | Ummah Academy`,
-    desc: `${t.name}, ${t.role} chez Ummah Academy\u00a0: ${t.specialty}. Ses diplômes, les élèves à qui elle convient le mieux, et comment réserver 2 séances gratuites avec elle.`,
+    desc: `${t.name}, ${t.role} chez Ummah Academy\u00a0: ${t.specialty}. Ses diplômes, les élèves à qui elle convient le mieux, et comment réserver une séance gratuite avec elle.`,
   }),
 };

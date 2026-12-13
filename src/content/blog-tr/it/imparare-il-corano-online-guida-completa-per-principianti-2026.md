@@ -50,4 +50,4 @@ Il vantaggio pratico più grande dello studio del Corano online è l’organizza
 
 ## Come iniziare
 
-Se sei pronto a iniziare, il primo passo più utile è una vera lezione di prova con un vero insegnante — non una telefonata commerciale. [Ummah Academy offre due lezioni di prova gratuite](/it/contact/) con insegnanti certificati di al-Azhar prima di qualsiasi impegno, nei percorsi di recitazione del Corano, Tajweed, [hifz](/it/quran-memorization-hifz/), [lingua araba](/it/online-arabic-classes/) e [studi islamici](/it/online-islamic-studies-classes/).
+Se sei pronto a iniziare, il primo passo più utile è una vera lezione di prova con un vero insegnante — non una telefonata commerciale. [Ummah Academy offre una lezione di prova gratuita](/it/contact/) con insegnanti certificati di al-Azhar prima di qualsiasi impegno, nei percorsi di recitazione del Corano, Tajweed, [hifz](/it/quran-memorization-hifz/), [lingua araba](/it/online-arabic-classes/) e [studi islamici](/it/online-islamic-studies-classes/).

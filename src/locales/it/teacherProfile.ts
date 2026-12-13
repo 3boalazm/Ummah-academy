@@ -32,7 +32,7 @@ export default {
     steps: [
       { icon: 'cursor-click', title: 'Sceglila nel modulo di prenotazione', text: 'Il suo nome è già inserito. Dicci per chi sono le lezioni e il tuo fuso orario.' },
       { icon: 'whatsapp-logo', title: 'Confermiamo i suoi orari su WhatsApp', text: 'Se nel tuo orario la sua agenda è piena, te lo diciamo con sincerità e ti proponiamo l’alternativa più vicina.' },
-      { icon: 'gift', title: 'Due lezioni gratuite, poi decidi', text: 'Nessuna carta, nessun impegno. Continui solo se ti trovi bene.' },
+      { icon: 'gift', title: 'Una lezione gratuita, poi decidi', text: 'Nessuna carta, nessun impegno. Continui solo se ti trovi bene.' },
     ],
     faqTitle: 'Domande sulla prenotazione',
     faq: [
@@ -45,10 +45,10 @@ export default {
     ],
     othersTitle: 'Le altre responsabili di dipartimento',
     ctaTitle: `Inizia con <span class="accent">${first}</span> questa settimana.`,
-    ctaLede: 'Le prime 2 lezioni sono gratuite. Confermiamo gli orari su WhatsApp in pochi minuti.',
+    ctaLede: 'La prima lezione è gratuita. Confermiamo gli orari su WhatsApp in pochi minuti.',
   }),
   meta: (t: Teacher) => ({
     title: `${t.name} — ${t.role} | Ummah Academy`,
-    desc: `${t.name}, ${t.role} presso Ummah Academy: ${t.specialty}. I suoi titoli, per chi è più indicata e come prenotare 2 lezioni gratuite con lei.`,
+    desc: `${t.name}, ${t.role} presso Ummah Academy: ${t.specialty}. I suoi titoli, per chi è più indicata e come prenotare una lezione gratuita con lei.`,
   }),
 };

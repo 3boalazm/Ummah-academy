@@ -9,12 +9,12 @@ export default {
     allPlans: 'Toutes les formules',
     meta: {
       title: `Tarifs des cours de Coran — Formules dès ${P.from}/mois | Ummah Academy`,
-      desc: `Des formules mensuelles transparentes, de ${P.from} à ${P.to}, pour des cours de Coran, d’arabe et de sciences islamiques en direct et en tête-à-tête. Chaque formule commence par 2 séances gratuites.`,
+      desc: `Des formules mensuelles transparentes, de ${P.from} à ${P.to}, pour des cours de Coran, d’arabe et de sciences islamiques en direct et en tête-à-tête. Chaque formule commence par une séance gratuite.`,
     },
     eyebrow: 'Tarifs',
     title: 'Des tarifs simples et <span class="accent">transparents</span>',
-    lede: 'Chaque formule commence par deux séances gratuites. Prix en dollars américains, sans carte, sans contrat — pause ou résiliation à tout moment.',
-    chips: ['2 séances gratuites', 'Sans carte', 'Résiliable à tout moment'],
+    lede: 'Chaque formule commence par une séance gratuite. Prix en dollars américains, sans carte, sans contrat — pause ou résiliation à tout moment.',
+    chips: ['1 séance gratuite', 'Sans carte', 'Résiliable à tout moment'],
     finderTitle: 'Trouvez votre formule en quelques secondes',
     q1: 'Quelle durée par séance\u00a0?',
     len: [
@@ -25,7 +25,7 @@ export default {
     perWeek: (n: number) => `${n} × par semaine`,
     result: 'Votre formule',
     perSession: 'par séance',
-    start: 'Commencer par 2 séances gratuites',
+    start: 'Commencer par une séance gratuite',
     compare: 'ou comparer toutes les formules ci-dessous',
     g30: 'Séances de 30 minutes',
     g30s: 'Idéal pour les enfants (Ummah Cubs) et les révisions ciblées.',
@@ -48,6 +48,6 @@ export default {
       { q: 'Quels moyens de paiement acceptez-vous\u00a0?', a: 'Visa, Mastercard, PayPal, virement bancaire, Western Union et MoneyGram.' },
     ],
     ctaTitle: 'Essayez avant de <span class="accent">choisir.</span>',
-    ctaLede: 'Réservez d’abord deux séances gratuites — votre professeur vous recommandera la formule adaptée à votre objectif.',
+    ctaLede: 'Réservez d’abord une séance gratuite — votre professeur vous recommandera la formule adaptée à votre objectif.',
   },
 };

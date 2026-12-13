@@ -71,7 +71,7 @@ export const perSession = (p: Plan) => Math.round((p.price / p.sessionsPerMonth)
 
 const INCLUDED = {
   en: [
-    { icon: 'gift', title: '2 free sessions', desc: 'Full lessons with your matched teacher before you pay anything.' },
+    { icon: 'gift', title: '1 free session', desc: 'A full lesson with your matched teacher before you pay anything.' },
     { icon: 'clipboard-text', title: 'Post-session reports', desc: 'What you covered, homework and next steps.' },
     { icon: 'certificate', title: 'Level certificates', desc: 'A certificate for every level you complete.' },
     { icon: 'calendar-check', title: 'Free rescheduling', desc: 'Move a session with 24 hours’ notice.' },
@@ -81,7 +81,7 @@ const INCLUDED = {
     { icon: 'video-camera', title: 'Session recordings', desc: 'Available on request; library rolling out in the portal.' },
   ],
   ar: [
-    { icon: 'gift', title: 'حصتان مجانيتان', desc: 'حصتان كاملتان مع معلمك قبل أن تدفع أي شيء.' },
+    { icon: 'gift', title: 'حصة مجانية', desc: 'حصة كاملة مع معلمك قبل أن تدفع أي شيء.' },
     { icon: 'clipboard-text', title: 'تقرير بعد كل حصة', desc: 'ما تم إنجازه، والواجب، والخطوة التالية.' },
     { icon: 'certificate', title: 'شهادة لكل مستوى', desc: 'شهادة إتمام عند إنهاء كل مستوى.' },
     { icon: 'calendar-check', title: 'تغيير الموعد مجانًا', desc: 'غيّر موعد الحصة بإشعار قبلها بـ ٢٤ ساعة.' },

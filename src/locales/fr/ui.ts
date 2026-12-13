@@ -4,7 +4,7 @@ export default {
   signIn: 'Connexion',
   bookTrial: 'Essai gratuit',
   bookTrialShort: 'Essai gratuit',
-  book2: 'Réserver 2 séances gratuites',
+  book2: 'Réserver ma séance gratuite',
   findLevel: 'Trouver mon niveau',
   whatsapp: 'Écrire sur WhatsApp',
   from: 'Dès',
@@ -51,7 +51,7 @@ export default {
   approx: 'env.\u00a0',
   min: 'min',
   metaDescription:
-    'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar — chaque enseignant de Coran est titulaire d’une ijaza vérifiée. Enfants et adultes : 2 séances offertes.',
+    'Cours de Coran, tajwid, arabe et sciences islamiques en direct et en tête-à-tête, avec des enseignants d’al-Azhar — chaque enseignant de Coran est titulaire d’une ijaza vérifiée. Enfants et adultes : 1 séance offerte.',
   ogImage: '/og/default-fr.png',
   language: 'Langue',
   langPartial: 'Si cette page précise n’est pas encore traduite, le lien ouvre la section la plus proche.',

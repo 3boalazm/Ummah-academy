@@ -61,6 +61,6 @@ export default {
     certTitle: 'Un certificat pour chaque niveau',
     cert: 'Chaque élève reçoit un certificat à la fin de chaque niveau\u00a0; les élèves de l’ijaza reçoivent un sanad documenté.',
     ctaTitle: 'Rejoignez notre <span class="accent">famille.</span>',
-    ctaLede: 'Vos deux premières séances sont entièrement gratuites — ressentez la différence par vous-même.',
+    ctaLede: 'Votre première séance est entièrement gratuite — ressentez la différence par vous-même.',
   },
 };

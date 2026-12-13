@@ -45,4 +45,4 @@ La méthode Itqan profite particulièrement aux élèves qui ont eu du mal à re
 
 ## Apprendre la méthode Itqan avec un vrai professeur
 
-Le [programme Hifz & ijaza d’Ummah Academy](/fr/quran-memorization-hifz/) repose sur la méthode Itqan, enseignée en tête-à-tête par des enseignants certifiés d’al-Azhar (en arabe ou en anglais). [Deux séances d’essai gratuites](/fr/contact/) sont le moyen le plus rapide de ressentir ce qu’est la mémorisation thématique dans un vrai cours.
+Le [programme Hifz & ijaza d’Ummah Academy](/fr/quran-memorization-hifz/) repose sur la méthode Itqan, enseignée en tête-à-tête par des enseignants certifiés d’al-Azhar (en arabe ou en anglais). [Une séance d’essai gratuite](/fr/contact/) est le moyen le plus rapide de ressentir ce qu’est la mémorisation thématique dans un vrai cours.

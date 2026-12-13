@@ -49,4 +49,4 @@ Tajweed ist im Kern eine Fähigkeit des Hörens: Sie brauchen jemanden, der gena
 
 ## Der Einstieg
 
-Wenn Sie bereits Arabisch lesen und mit richtigem Tajweed weitermachen möchten, sind [zwei kostenlose Probestunden](/de/contact/) der schnellste Weg, um genau zu sehen, wo Ihre Rezitation heute steht und wie Ihre erste echte Stunde aussähe. Der Unterricht findet auf Arabisch oder Englisch statt.
+Wenn Sie bereits Arabisch lesen und mit richtigem Tajweed weitermachen möchten, ist [eine kostenlose Probestunde](/de/contact/) der schnellste Weg, um genau zu sehen, wo Ihre Rezitation heute steht und wie Ihre erste echte Stunde aussähe. Der Unterricht findet auf Arabisch oder Englisch statt.

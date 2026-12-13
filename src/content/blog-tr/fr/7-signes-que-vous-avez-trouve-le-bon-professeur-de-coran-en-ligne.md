@@ -40,4 +40,4 @@ Qu’il s’agisse d’une règle de tajwid, d’un avis en fiqh ou du temps ré
 
 ## Comment vérifier réellement ces signes
 
-Le seul moyen fiable de vérifier ces sept points est de suivre un vrai cours, pas de lire une page de présentation. Les [deux séances d’essai gratuites d’Ummah Academy](/fr/contact/) existent précisément pour que vous puissiez évaluer un vrai enseignant certifié d’al-Azhar à l’aune de cette liste avant de décider quoi que ce soit. Les cours ont lieu en arabe ou en anglais.
+Le seul moyen fiable de vérifier ces sept points est de suivre un vrai cours, pas de lire une page de présentation. La [séance d’essai gratuite d’Ummah Academy](/fr/contact/) existe précisément pour que vous puissiez évaluer un vrai enseignant certifié d’al-Azhar à l’aune de cette liste avant de décider quoi que ce soit. Les cours ont lieu en arabe ou en anglais.

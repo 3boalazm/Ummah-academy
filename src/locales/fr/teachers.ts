@@ -38,6 +38,6 @@ export default {
     quote: '«\u00a0Rechercher la science est un chemin vers Allah — et plus la science grandit, plus la foi augmente.\u00a0»',
     quoteBy: 'Ustadha Omneya Ali, responsable du tajwid',
     ctaTitle: 'Apprenez auprès d’une <span class="accent">savante certifiée.</span>',
-    ctaLede: 'Réservez deux séances gratuites et nous vous proposerons le professeur adapté à votre objectif.',
+    ctaLede: 'Réservez une séance gratuite et nous vous proposerons le professeur adapté à votre objectif.',
   },
 };

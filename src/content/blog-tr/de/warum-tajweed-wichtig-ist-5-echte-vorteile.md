@@ -32,6 +32,6 @@ Anders als Wissen, das man auswendig lernt und vergessen kann, werden korrekte A
 
 ## Wo Sie anfangen
 
-Wenn Sie bereits Arabisch lesen und mit richtigem Tajweed weitermachen möchten, führt der schnellste Weg über direktes, korrigiertes Üben mit einer qualifizierten Lehrkraft statt über reines Selbststudium. Das [Tajweed-Programm der Ummah Academy](/de/quran-recitation-course/) ist genau dafür gemacht – Live-Korrektur im Einzelunterricht durch Al-Azhar-zertifizierte Lehrkräfte (auf Arabisch oder Englisch), mit zwei kostenlosen Probestunden zum Start.
+Wenn Sie bereits Arabisch lesen und mit richtigem Tajweed weitermachen möchten, führt der schnellste Weg über direktes, korrigiertes Üben mit einer qualifizierten Lehrkraft statt über reines Selbststudium. Das [Tajweed-Programm der Ummah Academy](/de/quran-recitation-course/) ist genau dafür gemacht – Live-Korrektur im Einzelunterricht durch Al-Azhar-zertifizierte Lehrkräfte (auf Arabisch oder Englisch), mit einer kostenlosen Probestunde zum Start.
 
 Einen strukturierten Überblick über die Kernregeln – darunter Makharij, Nun Sakina und Madd – bietet [Tajweed-Regeln für Anfänger](/de/blog/tajweed-regeln-fuer-anfaenger-einfuehrung-in-die-korrekte-koranrezitation/). Vertiefen können Sie ein bestimmtes Regelfeld mit [Nun Sakina und Tanwin: die Regeln einfach erklärt](/de/blog/nun-sakina-und-tanwin-regeln-einfach-erklaert/).

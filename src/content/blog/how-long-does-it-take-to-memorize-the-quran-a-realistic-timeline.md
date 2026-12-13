@@ -35,4 +35,4 @@ Two students memorizing the same amount of time per day can progress very differ
 
 ## Setting a Realistic Personal Timeline
 
-Rather than aiming at a generic number, a good [Hifz teacher](/quran-memorization-hifz/) will build a plan around your actual available time and current level, then adjust it as your real pace becomes clear over the first few weeks. [Two free trial sessions](/contact/) are a practical way to get an honest, personalized estimate rather than a generic answer.
+Rather than aiming at a generic number, a good [Hifz teacher](/quran-memorization-hifz/) will build a plan around your actual available time and current level, then adjust it as your real pace becomes clear over the first few weeks. [A free trial session](/contact/) is a practical way to get an honest, personalized estimate rather than a generic answer.

@@ -43,8 +43,8 @@ Madd rules govern how long certain vowel sounds are held — anywhere from two c
 
 ## Why a Live Teacher Matters More Than an App Here
 
-Tajweed is fundamentally an auditory skill — you need someone who can hear the specific way you’re producing a sound and correct it in real time. This is exactly what a structured, [1-on-1 Tajweed course with an Al-Azhar certified teacher](/quran-recitation-course/) is built for: live correction, not just rule explanations.
+Tajweed is fundamentally an auditory skill — you need someone who can hear the specific way you’re producing a sound and correct it in real time. This is exactly what a structured, [1-to-1 Tajweed course with an Al-Azhar certified teacher](/quran-recitation-course/) is built for: live correction, not just rule explanations.
 
 ## Getting Started
 
-If you already read Arabic and want to move into proper Tajweed, [two free trial sessions](/contact/) are the fastest way to see exactly where your recitation currently stands and what your first real lesson would look like.
+If you already read Arabic and want to move into proper Tajweed, [a free trial session](/contact/) is the fastest way to see exactly where your recitation currently stands and what your first real lesson would look like.

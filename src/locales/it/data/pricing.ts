@@ -11,7 +11,7 @@ const pricing: PricingText = {
     diamond: { name: 'Diamante', bestFor: 'Progressi rapidi — ideale per hifz e ijaza.', label: '12 lezioni · 3 a settimana' },
   },
   included: [
-    { title: '2 lezioni gratuite', desc: 'Lezioni complete con il tuo insegnante prima di pagare qualsiasi cosa.' },
+    { title: '1 lezione gratuita', desc: 'Una lezione completa con il tuo insegnante prima di pagare qualsiasi cosa.' },
     { title: 'Resoconti dopo ogni lezione', desc: 'Cosa è stato fatto, i compiti e i prossimi passi.' },
     { title: 'Certificati di livello', desc: 'Un certificato per ogni livello completato.' },
     { title: 'Spostamenti gratuiti', desc: 'Sposta una lezione con 24 ore di preavviso.' },

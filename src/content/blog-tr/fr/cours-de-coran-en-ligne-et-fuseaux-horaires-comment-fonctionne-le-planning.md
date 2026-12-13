@@ -36,4 +36,4 @@ Les familles qui inscrivent plusieurs enfants (ou un parent avec ses enfants) cr
 
 ## Le vrai test : essayer avant de s’engager
 
-La seule façon de savoir si un horaire fonctionnera vraiment sur la durée, c’est de le tester avec une vraie séance d’essai au créneau que vous envisagez. [Réservez deux séances d’essai gratuites avec Ummah Academy](/fr/contact/) au créneau que vous voudriez réellement chaque semaine, et voyez par vous-même s’il vous convient. (Les cours ont lieu en arabe ou en anglais.)
+La seule façon de savoir si un horaire fonctionnera vraiment sur la durée, c’est de le tester avec une vraie séance d’essai au créneau que vous envisagez. [Réservez une séance d’essai gratuite avec Ummah Academy](/fr/contact/) au créneau que vous voudriez réellement chaque semaine, et voyez par vous-même s’il vous convient. (Les cours ont lieu en arabe ou en anglais.)

@@ -4,7 +4,7 @@ export default {
   readTime: (m: number) => `${m} min di lettura`,
   L: {
     blog: 'Blog',
-    cta: 'Imparalo con un vero insegnante — le prime 2 lezioni dal vivo sono gratuite.',
+    cta: 'Imparalo con un vero insegnante — la prima lezione dal vivo è gratuita.',
     book: 'Prova gratuita',
     about: 'Scopri il corso',
     prev: 'Precedente',

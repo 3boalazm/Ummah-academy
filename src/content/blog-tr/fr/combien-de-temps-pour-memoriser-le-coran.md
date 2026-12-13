@@ -37,4 +37,4 @@ Deux élèves qui mémorisent le même temps chaque jour peuvent progresser trè
 
 ## Fixer un calendrier personnel réaliste
 
-Plutôt que de viser un chiffre générique, un bon [enseignant de hifz](/fr/quran-memorization-hifz/) construira un plan autour de votre temps réellement disponible et de votre niveau actuel, puis l’ajustera à mesure que votre vrai rythme apparaît au fil des premières semaines. [Deux séances d’essai gratuites](/fr/contact/) sont un moyen concret d’obtenir une estimation honnête et personnalisée, plutôt qu’une réponse générique.
+Plutôt que de viser un chiffre générique, un bon [enseignant de hifz](/fr/quran-memorization-hifz/) construira un plan autour de votre temps réellement disponible et de votre niveau actuel, puis l’ajustera à mesure que votre vrai rythme apparaît au fil des premières semaines. [Une séance d’essai gratuite](/fr/contact/) est un moyen concret d’obtenir une estimation honnête et personnalisée, plutôt qu’une réponse générique.

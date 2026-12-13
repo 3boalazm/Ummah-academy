@@ -9,7 +9,7 @@
           "a": "Per WhatsApp meist innerhalb von Minuten – spätestens nach 2 Stunden, in jeder Zeitzone."
         },
         {
-          "q": "Sind die 2 Probestunden wirklich kostenlos?",
+          "q": "Ist die Probestunde wirklich kostenlos?",
           "a": "Ja – vollkommen kostenlos, ohne Kreditkarte und ohne Verpflichtung."
         },
         {
@@ -92,7 +92,7 @@
       "items": [
         {
           "q": "Was kostet es?",
-          "a": "Je nach Dauer und Häufigkeit der Einheiten zwischen {{from}} und {{to}} im Monat – jeder Tarif beginnt mit 2 kostenlosen Stunden. Siehe [Preise](/pricing/)."
+          "a": "Je nach Dauer und Häufigkeit der Einheiten zwischen {{from}} und {{to}} im Monat – jeder Tarif beginnt mit einer kostenlosen Stunde. Siehe [Preise](/pricing/)."
         },
         {
           "q": "Kann ich kündigen oder pausieren?",

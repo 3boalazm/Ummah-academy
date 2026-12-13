@@ -32,7 +32,7 @@ export default {
     steps: [
       { icon: 'cursor-click', title: 'Wählen Sie sie im Buchungsformular', text: 'Ihr Name ist bereits eingetragen. Sagen Sie uns, für wen der Unterricht ist und in welcher Zeitzone Sie leben.' },
       { icon: 'whatsapp-logo', title: 'Wir bestätigen ihre Zeiten per WhatsApp', text: 'Ist ihr Kalender zu Ihrer Zeit voll, sagen wir es ehrlich und schlagen die nächstbeste Option vor.' },
-      { icon: 'gift', title: 'Zwei kostenlose Stunden, dann entscheiden', text: 'Keine Kreditkarte, keine Verpflichtung. Machen Sie nur weiter, wenn es sich richtig anfühlt.' },
+      { icon: 'gift', title: 'Eine kostenlose Stunde, dann entscheiden', text: 'Keine Kreditkarte, keine Verpflichtung. Machen Sie nur weiter, wenn es sich richtig anfühlt.' },
     ],
     faqTitle: 'Fragen zur Buchung',
     faq: [
@@ -45,10 +45,10 @@ export default {
     ],
     othersTitle: 'Die weiteren Fachbereichsleiterinnen',
     ctaTitle: `Beginnen Sie diese Woche mit <span class="accent">${first}</span>.`,
-    ctaLede: 'Ihre ersten 2 Stunden sind kostenlos. Termine bestätigen wir per WhatsApp innerhalb von Minuten.',
+    ctaLede: 'Ihre erste Stunde ist kostenlos. Termine bestätigen wir per WhatsApp innerhalb von Minuten.',
   }),
   meta: (t: Teacher) => ({
     title: `${t.name} – ${t.role} | Ummah Academy`,
-    desc: `${t.name}, ${t.role} an der Ummah Academy: ${t.specialty}. Ihre Qualifikationen, für wen sie besonders geeignet ist und wie Sie 2 kostenlose Stunden bei ihr buchen.`,
+    desc: `${t.name}, ${t.role} an der Ummah Academy: ${t.specialty}. Ihre Qualifikationen, für wen sie besonders geeignet ist und wie Sie eine kostenlose Stunde bei ihr buchen.`,
   }),
 };

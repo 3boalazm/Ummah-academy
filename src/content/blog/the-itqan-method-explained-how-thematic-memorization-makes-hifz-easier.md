@@ -43,4 +43,4 @@ The Itqan method tends to particularly benefit students who’ve struggled with 
 
 ## Learning the Itqan Method With a Real Teacher
 
-[Ummah Academy’s Hifz & Ijazah program](/quran-memorization-hifz/) is built around the Itqan method, taught 1-on-1 by Al-Azhar certified teachers. [Two free trial sessions](/contact/) are the fastest way to experience how thematic memorization actually feels in a real class.
+[Ummah Academy’s Hifz & Ijazah program](/quran-memorization-hifz/) is built around the Itqan method, taught 1-to-1 by Al-Azhar certified teachers. [A free trial session](/contact/) is the fastest way to experience how thematic memorization actually feels in a real class.

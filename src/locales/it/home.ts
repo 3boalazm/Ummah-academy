@@ -6,8 +6,8 @@ const P = prices('it');
 export default {
   C: {
     meta: {
-      title: 'Corano e arabo online con insegnanti di al-Azhar | 2 lezioni gratuite | Ummah Academy',
-      desc: 'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: le prime 2 lezioni sono gratuite.',
+      title: 'Corano e arabo online con insegnanti di al-Azhar | 1 lezione gratuita | Ummah Academy',
+      desc: 'Lezioni individuali dal vivo di Corano, Tajweed, arabo e studi islamici con insegnanti di al-Azhar — ogni insegnante di Corano ha un’ijaza verificata. Per bambini e adulti, in ogni fuso orario: la prima lezione è gratuita.',
     },
     eyebrow: 'Dal vivo, individuale · Studiosi di al-Azhar',
     title: 'Il Corano, insegnato <span class="accent">così come è stato trasmesso.</span>',
@@ -52,16 +52,16 @@ export default {
       itqan: ['Il metodo Itqan', 'Versetti raggruppati per tema e significato, corretti dal vivo — una memorizzazione che dura, non una recitazione di facciata.', 'Come funziona'],
       safe: ['Sicuro per ogni famiglia', 'Lezioni private individuali, insegnanti donne per donne e ragazze, e un resoconto dopo ogni lezione.'],
       time: ['Costruito sul tuo orario', 'Al mattino a Milano o la sera a New York — prenota quando vuoi, con un promemoria su WhatsApp 15 minuti prima.'],
-      price: [`Da ${P.from} al mese`, 'Piani trasparenti. Prima due lezioni gratuite.', 'Vedi i prezzi'],
+      price: [`Da ${P.from} al mese`, 'Piani trasparenti. Prima una lezione gratuita.', 'Vedi i prezzi'],
     },
     how: {
       eyebrow: 'Come funziona',
       title: 'Cosa succede <span class="accent">dopo la prenotazione</span>',
-      lede: 'Nessuna registrazione infinita: un vero insegnante e due vere lezioni, poi decidi tu.',
+      lede: 'Nessuna registrazione infinita: un vero insegnante e una vera lezione, poi decidi tu.',
       steps: [
         ['Raccontaci di te', 'Tre domande veloci: chi studia, cosa e quando. Circa un minuto.'],
         ['Troviamo il tuo insegnante', 'Confermiamo insegnante e orari su WhatsApp — di solito in pochi minuti, sempre entro 2 ore.'],
-        ['Due lezioni gratuite dal vivo', 'Il tuo insegnante valuta il tuo livello e costruisce un piano intorno al tuo obiettivo.'],
+        ['Una lezione gratuita dal vivo', 'Il tuo insegnante valuta il tuo livello e costruisce un piano intorno al tuo obiettivo.'],
         ['Impara e guarda i progressi', 'Un resoconto dopo ogni lezione e un certificato per ogni livello.'],
       ],
     },
@@ -69,19 +69,19 @@ export default {
     stories: { eyebrow: 'Storie', title: 'Famiglie in oltre 50 paesi, <span class="accent">una classe alla volta.</span>', note: 'Testimonianze tradotte dall’inglese.', all: 'Leggi tutte le storie' },
     pricing: {
       eyebrow: 'Prezzi',
-      title: 'Prezzi semplici. <span class="accent">Prima due lezioni gratuite.</span>',
+      title: 'Prezzi semplici. <span class="accent">Prima una lezione gratuita.</span>',
       text: 'Scegli lezioni da 30 minuti per i bambini e la pratica mirata, oppure da 60 minuti per adulti, Tajweed e hifz.',
       tabs: ['30 minuti', '60 minuti'],
       perSession: 'a lezione',
       all: 'Tutti i piani e i dettagli',
-      pick: 'Scegli un piano e prenota le tue due lezioni gratuite.',
+      pick: 'Scegli un piano e prenota la tua lezione gratuita.',
     },
     tools: {
       mushafTitle: 'Mushaf Tajwid',
       mushafText: 'Tutte le 604 pagine nei colori del Tajweed. Durante l’ascolto il versetto recitato si illumina.',
       mushafCta: 'Apri il Mushaf',
       bookTitle: 'Esercitati qui, l’insegnante ti corregge',
-      bookText: 'Le prime due lezioni dal vivo sono gratuite, senza carta.',
+      bookText: 'La prima lezione dal vivo è gratuita, senza carta.',
     },
     faq: {
       eyebrow: 'Domande',
@@ -89,8 +89,8 @@ export default {
       more: 'Tutte le domande',
       items: [
         {
-          q: 'Le due lezioni di prova sono davvero gratuite?',
-          a: 'Sì. Due lezioni complete dal vivo con il tuo insegnante — senza carta e senza impegno. Se continui, scegli un piano mensile; altrimenti, finisce lì.',
+          q: 'La lezione di prova è davvero gratuita?',
+          a: 'Sì. Una lezione completa dal vivo con il tuo insegnante — senza carta e senza impegno. Se continui, scegli un piano mensile; altrimenti, finisce lì.',
         },
         {
           q: 'Quanto costa, e posso disdire?',
@@ -110,7 +110,7 @@ export default {
     },
     cta: {
       eyebrow: 'Inizia oggi',
-      title: 'Inizia con <span class="accent">due lezioni gratuite.</span>',
+      title: 'Inizia con <span class="accent">una lezione gratuita.</span>',
       lede: 'Conosci il tuo insegnante, scopri la differenza di una lezione individuale dal vivo, poi decidi. Nessuna carta, nessun impegno.',
     },
   },

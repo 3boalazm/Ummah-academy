@@ -29,7 +29,7 @@ A genuine Hifz program should end in more than a certificate of attendance. An I
 
 Beyond method and certification, a few practical things separate a program that works from one that stalls out:
 
-- **Live, 1-on-1 sessions** with a teacher who corrects Tajweed in real time, so mistakes never get memorized alongside the verse.
+- **Live, 1-to-1 sessions** with a teacher who corrects Tajweed in real time, so mistakes never get memorized alongside the verse.
 - **Al-Azhar certified teachers** who hold their own Ijazah and documented Sanad, not just someone who happens to have memorized the Quran themselves.
 - **Structured daily or weekly review (Muraja’ah)**, not just forward progress, so earlier surahs stay fresh.
 - **A pace matched to the student**, whether that’s a few short surahs for daily prayer or working toward a complete Hifz over several years.
@@ -37,4 +37,4 @@ Beyond method and certification, a few practical things separate a program that 
 
 ## Getting Started
 
-Whether you’re starting with Juz’ Amma, continuing memorization you began elsewhere, or working toward a full Ijazah, the right program starts with an honest placement conversation, not a fixed curriculum applied to everyone equally. Ummah Academy’s [Hifz & Ijazah Program](/quran-memorization-hifz/) is built around the Itqan method described above, taught 1-on-1 by Al-Azhar certified teachers, with 2 free trial sessions to experience it before committing to anything. You can also reach out directly through our [contact page](/contact/) with any questions about pacing or starting point.
+Whether you’re starting with Juz’ Amma, continuing memorization you began elsewhere, or working toward a full Ijazah, the right program starts with an honest placement conversation, not a fixed curriculum applied to everyone equally. Ummah Academy’s [Hifz & Ijazah Program](/quran-memorization-hifz/) is built around the Itqan method described above, taught 1-to-1 by Al-Azhar certified teachers, with a free trial session to experience it before committing to anything. You can also reach out directly through our [contact page](/contact/) with any questions about pacing or starting point.

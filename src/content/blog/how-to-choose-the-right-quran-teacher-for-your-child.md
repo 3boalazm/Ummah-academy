@@ -41,4 +41,4 @@ Many parents specifically want a female teacher for daughters, particularly as c
 
 ## Getting Started
 
-[Ummah Cubs](/ummah-cubs-kids-islamic-studies/) teachers are Al-Azhar University graduates certified specifically in Early Islamic Education, with dedicated female teachers available on request. 2 free trial sessions let your child meet their teacher before anything is booked. For the full learning path this fits into, see [Online Quran Classes for Kids: A Complete Guide for Parents](/online-quran-classes-for-kids-a-complete-guide-for-parents/).
+[Ummah Cubs](/ummah-cubs-kids-islamic-studies/) teachers are Al-Azhar University graduates certified specifically in Early Islamic Education, with dedicated female teachers available on request. A free trial session lets your child meet their teacher before anything is booked. For the full learning path this fits into, see [Online Quran Classes for Kids: A Complete Guide for Parents](/online-quran-classes-for-kids-a-complete-guide-for-parents/).

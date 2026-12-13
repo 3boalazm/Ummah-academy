@@ -45,7 +45,7 @@ export default {
     strengths: 'Punti di forza',
     focus: 'Su cosa lavorare',
     recKicker: 'Punto di partenza consigliato',
-    book: 'Prenota 2 lezioni gratuite con questo piano',
+    book: 'Prenota una lezione gratuita con questo piano',
     see: 'Vedi il corso',
     share: 'Invia il mio risultato su WhatsApp per un piano di studio',
     voice: 'Facoltativo: invia nella stessa chat un breve vocale della tua recitazione, così un insegnante potrà ascoltarlo.',

@@ -42,4 +42,4 @@ Doing this with real verses — rather than isolated flashcards — is what actu
 
 ## Getting Real-Time Correction
 
-Ikhfa and Idgham in particular are genuinely difficult to self-assess — it’s hard to hear your own subtle nasal sound accurately. This is exactly the kind of detail a live, 1-on-1 [Tajweed teacher](/quran-recitation-course/) corrects in real time, verse by verse, rather than something an app or recording can reliably catch. [Two free trial sessions](/contact/) are enough to see this kind of correction firsthand.
+Ikhfa and Idgham in particular are genuinely difficult to self-assess — it’s hard to hear your own subtle nasal sound accurately. This is exactly the kind of detail a live, 1-to-1 [Tajweed teacher](/quran-recitation-course/) corrects in real time, verse by verse, rather than something an app or recording can reliably catch. [A free trial session](/contact/) is enough to see this kind of correction firsthand.

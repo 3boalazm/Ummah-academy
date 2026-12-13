@@ -62,7 +62,7 @@ export default {
     },
     ctaEyebrow: 'For Muslim families worldwide',
     ctaTitle: 'Create Your Free <span class="accent">Family Account</span> Today',
-    ctaLede: 'Start with 2 free trials for each child. No payment required.',
+    ctaLede: 'Start with a free trial session for each child. No payment required.',
     ask: 'Ask on WhatsApp',
   },
 };

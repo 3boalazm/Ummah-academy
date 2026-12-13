@@ -11,7 +11,7 @@ export default {
     steps: [
       'Confermiamo il tuo insegnante e un orario adatto al tuo fuso.',
       'Ricevi il link della lezione (Zoom o Google Meet) e un promemoria 15 minuti prima.',
-      'Segui due lezioni gratuite — poi decidi, senza alcun impegno.',
+      'Segui una lezione gratuita — poi decidi, senza alcun impegno.',
     ],
     alt: 'Non usi WhatsApp? Scrivici a',
     wait: 'Nel frattempo, fai il test di livello',

@@ -38,6 +38,6 @@ export default {
     quote: '„Wissen zu suchen ist ein Weg zu Allah – und mit dem Wissen wächst der Glaube.“',
     quoteBy: 'Ustadha Omneya Ali, Leiterin Tajweed',
     ctaTitle: 'Lernen Sie bei einer <span class="accent">zertifizierten Gelehrten.</span>',
-    ctaLede: 'Buchen Sie zwei kostenlose Stunden – wir finden die Lehrkraft, die zu Ihrem Ziel passt.',
+    ctaLede: 'Buchen Sie eine kostenlose Stunde – wir finden die Lehrkraft, die zu Ihrem Ziel passt.',
   },
 };

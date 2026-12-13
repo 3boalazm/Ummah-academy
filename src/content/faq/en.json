@@ -9,7 +9,7 @@
           "a": "On WhatsApp, usually within minutes — always within 2 hours, in every time zone."
         },
         {
-          "q": "Are the 2 trial sessions really free?",
+          "q": "Is the free session really free?",
           "a": "Yes — completely free, no card and no commitment."
         },
         {
@@ -92,7 +92,7 @@
       "items": [
         {
           "q": "How much does it cost?",
-          "a": "From {{from}} to {{to}} a month depending on session length and frequency — every plan starts with 2 free sessions. See [pricing](/pricing/)."
+          "a": "From {{from}} to {{to}} a month depending on session length and frequency — every plan starts with a free session. See [pricing](/pricing/)."
         },
         {
           "q": "Can I cancel or pause?",

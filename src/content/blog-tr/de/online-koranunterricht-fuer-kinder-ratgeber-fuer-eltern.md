@@ -73,4 +73,4 @@ Konkrete Fragen zu Anmeldung, Preisen und Terminen beantwortet die vollständige
 
 ## Der nächste Schritt
 
-Wenn Sie nicht sicher sind, wo Ihr Kind einsteigen würde, gibt Ihnen der kostenlose [Einstufungstest für Kinder](/de/placement-test/?track=kids) in wenigen Minuten einen schnellen Überblick – oder Sie gehen direkt zu [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) und buchen 2 kostenlose Probestunden.
+Wenn Sie nicht sicher sind, wo Ihr Kind einsteigen würde, gibt Ihnen der kostenlose [Einstufungstest für Kinder](/de/placement-test/?track=kids) in wenigen Minuten einen schnellen Überblick – oder Sie gehen direkt zu [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) und buchen eine kostenlose Probestunde.

@@ -8,7 +8,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
   recitation: {
     meta: {
       title: 'Online-Kurs Koranrezitation & Tajweed | Ummah Academy',
-      desc: 'Lernen Sie, den Koran mit Tajweed korrekt zu rezitieren – live im Einzelunterricht mit Al-Azhar-Lehrkräften, von den ersten Buchstaben bis zur Meisterschaft. Für Kinder und Erwachsene, 2 Stunden gratis.',
+      desc: 'Lernen Sie, den Koran mit Tajweed korrekt zu rezitieren – live im Einzelunterricht mit Al-Azhar-Lehrkräften, von den ersten Buchstaben bis zur Meisterschaft. Für Kinder und Erwachsene, 1 Stunde gratis.',
     },
     crumb: 'Rezitation & Tajweed',
     eyebrow: 'Koranrezitation & Tajweed',
@@ -32,7 +32,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     method: [
       { title: 'Sofort korrigiert', text: 'Ihre Lehrkraft unterbricht genau beim falschen Buchstaben – so wird ein Fehler nie zur Gewohnheit.' },
       { title: 'Bewährte Lehrpläne', text: 'Noor Al-Bayan zum Lesen und klassische Texte für die Regeln – keine improvisierten Stundenpläne.' },
-      { title: 'Ein Plan für Sie', text: 'Ihre Lehrkraft schätzt Sie in den kostenlosen Stunden ein und passt das Tempo jeder Stufe an Ihr Ziel an.' },
+      { title: 'Ein Plan für Sie', text: 'Ihre Lehrkraft schätzt Sie in der kostenlosen Stunde ein und passt das Tempo jeder Stufe an Ihr Ziel an.' },
     ],
     plansNote: 'Die meisten Erwachsenen wählen zwei 60-Minuten-Einheiten pro Woche; Kinder starten oft mit 30-Minuten-Einheiten.',
     faq: [
@@ -45,7 +45,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Haben die Lehrkräfte eine echte Ijaza?', a: 'Ja. Ijaza und Sanad jeder Lehrkraft werden geprüft, bevor sie unterrichtet.' },
       { q: 'Was ist, wenn ich eine Stunde verpasse?', a: 'Mit 24 Stunden Vorlauf verlegen Sie kostenlos – schreiben Sie Ihrer Lehrkraft einfach per WhatsApp.' },
     ],
-    cta: { title: 'Hören Sie den Unterschied <span class="accent">schon in der ersten Stunde.</span>', lede: 'Zwei kostenlose Live-Stunden Tajweed mit einer zertifizierten Lehrkraft. Keine Kreditkarte, keine Verpflichtung.' },
+    cta: { title: 'Hören Sie den Unterschied <span class="accent">schon in der ersten Stunde.</span>', lede: 'Eine kostenlose Live-Stunde Tajweed mit einer zertifizierten Lehrkraft. Keine Kreditkarte, keine Verpflichtung.' },
     schemaName: 'Online-Kurs Koranrezitation & Tajweed',
   },
   hifz: {
@@ -82,14 +82,14 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     faq: [
       { q: 'Was ist die Itqan-Methode?', a: 'Itqan bedeutet „Vollendung“. Statt Verse isoliert zu lernen, werden zusammengehörige Verse nach Thema gruppiert, sodass Bedeutung und Reihenfolge sich gegenseitig stützen – das Gelernte hält länger und lässt sich leichter abrufen.' },
       { q: 'Was genau ist eine Ijaza?', a: 'Eine förmliche Bestätigung, dass Sie einen Teil des Korans – oder den ganzen Koran – auswendig können und korrekt rezitieren, mit einem dokumentierten Sanad: einer lückenlosen Kette von Lehrern bis zum Propheten ﷺ.' },
-      { q: 'Brauche ich vorher Tajweed?', a: 'Sicheres Lesen und Tajweed-Grundlagen helfen. Ihre Lehrkraft prüft das in den kostenlosen Stunden und kann Tajweed bei Bedarf parallel zum Auswendiglernen aufbauen.' },
+      { q: 'Brauche ich vorher Tajweed?', a: 'Sicheres Lesen und Tajweed-Grundlagen helfen. Ihre Lehrkraft prüft das in der kostenlosen Stunde und kann Tajweed bei Bedarf parallel zum Auswendiglernen aufbauen.' },
       { q: 'Wie lange dauert Hifz?', a: 'Ein Juz’ oder eine Gruppe von Suren kann Monate dauern; der gesamte Koran meist mehrere Jahre – je nach Zeit, Alter und Regelmäßigkeit. Ihre Lehrkraft legt einen ehrlichen, persönlichen Zeitplan fest.' },
       { q: 'Können Kinder teilnehmen?', a: 'Ja, ab etwa 7 Jahren, mit einem Tempo, das zum Alter passt. Für Jüngere ist Ummah Cubs ein sanfterer Einstieg.' },
       { q: 'Ich habe schon einen Teil des Korans auswendig gelernt.', a: 'Ihre Lehrkraft prüft, was Sie bereits können, und macht dort weiter – Sie fangen nie wieder bei null an.' },
       { q: 'Wie oft findet der Hifz-Unterricht statt?', a: 'Die meisten Lernenden nehmen 2–4 Einheiten pro Woche, flexibel mit ihrer Lehrkraft abgestimmt.' },
       { q: 'Sind Ijaza und Sanad der Lehrkräfte echt?', a: 'Ja – Ijaza und Sanad jeder Hifz-Lehrkraft werden im Rahmen unserer vierstufigen Prüfung kontrolliert, bevor sie unterrichtet.' },
     ],
-    cta: { title: 'Beginnen Sie Ihren Hifz-Weg <span class="accent">mit zwei kostenlosen Stunden.</span>', lede: 'Lernen Sie eine Lehrkraft mit echtem Sanad kennen, erleben Sie die Itqan-Methode – und entscheiden Sie dann.' },
+    cta: { title: 'Beginnen Sie Ihren Hifz-Weg <span class="accent">mit einer kostenlosen Stunde.</span>', lede: 'Lernen Sie eine Lehrkraft mit echtem Sanad kennen, erleben Sie die Itqan-Methode – und entscheiden Sie dann.' },
     schemaName: 'Koran auswendig lernen online (Hifz) & Ijaza-Programm',
   },
   arabic: {
@@ -125,9 +125,9 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Unterrichten Sie neben dem Lesen auch Grammatik?', a: 'Ja – nach dem flüssigen Lesen geht es mit Nahw und Sarf anhand der Ajrumiyya weiter, danach mit Konversation.' },
       { q: 'Ist der Unterricht einzeln?', a: 'Ja, immer – jede und jeder lernt mit einer eigenen Lehrkraft.' },
       { q: 'Wie oft findet der Unterricht statt?', a: 'Meist 2–3 Einheiten pro Woche, geplant nach Ihrer Zeitzone.' },
-      { q: 'Was kostet es?', a: `Ab ${P.from} im Monat für 30-Minuten-Einheiten; Grammatik und Konversation ab ${P.from60}. Jeder Tarif beginnt mit 2 kostenlosen Stunden.` },
+      { q: 'Was kostet es?', a: `Ab ${P.from} im Monat für 30-Minuten-Einheiten; Grammatik und Konversation ab ${P.from60}. Jeder Tarif beginnt mit einer kostenlosen Stunde.` },
     ],
-    cta: { title: 'Ihre ersten zwei Arabischstunden <span class="accent">gehen auf uns.</span>', lede: 'Etappe finden, Lehrkraft kennenlernen, dann entscheiden. Keine Kreditkarte nötig.' },
+    cta: { title: 'Ihre erste Arabischstunde <span class="accent">geht auf uns.</span>', lede: 'Etappe finden, Lehrkraft kennenlernen, dann entscheiden. Keine Kreditkarte nötig.' },
     schemaName: 'Online-Unterricht in koranischem Arabisch',
   },
   kids: {
@@ -163,15 +163,15 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Sind die Lehrkräfte für Kinder ausgebildet?', a: 'Ja. Unsere Programmleiterin hat eine Zertifizierung in früher islamischer Bildung, und die Cubs-Lehrkräfte sind auf 5- bis 14-Jährige spezialisiert.' },
       { q: 'Kann ich für meine Tochter eine Lehrerin wünschen?', a: 'Ja – Lehrerinnen sind verfügbar, in einem ganz privaten Rahmen, der religiöse Werte achtet.' },
       { q: 'Woran erkenne ich, dass mein Kind Fortschritte macht?', a: 'An einem kurzen Bericht nach jeder Stunde, monatlichen Abzeichen – und an allem gebündelt in einem Konto im Familienportal.' },
-      { q: 'Was kostet es?', a: `Ab ${P.from} im Monat, mit zuerst 2 kostenlosen Stunden. Unsicher beim Niveau? Machen Sie den kostenlosen Einstufungstest für Kinder.` },
+      { q: 'Was kostet es?', a: `Ab ${P.from} im Monat, mit zuerst einer kostenlosen Stunde. Unsicher beim Niveau? Machen Sie den kostenlosen Einstufungstest für Kinder.` },
     ],
-    cta: { title: 'Lassen Sie Ihr Kind seine Lehrkraft kennenlernen – <span class="accent">kostenlos.</span>', lede: 'Zwei kostenlose Stunden, keine Kreditkarte. Sehen Sie, wie Ihr Kind reagiert, bevor Sie irgendetwas entscheiden.' },
+    cta: { title: 'Lassen Sie Ihr Kind seine Lehrkraft kennenlernen – <span class="accent">kostenlos.</span>', lede: 'Eine kostenlose Stunde, keine Kreditkarte. Sehen Sie, wie Ihr Kind reagiert, bevor Sie irgendetwas entscheiden.' },
     schemaName: 'Ummah Cubs – Koran & Islamische Studien online für Kinder',
   },
   islamic: {
     meta: {
       title: 'Islamische Studien online für Erwachsene | Aqida, Fiqh, Tafsir, Sira | Ummah Academy',
-      desc: 'Ein echter Lehrplan in Aqida, Fiqh, Tafsir und Sira – live im Einzelunterricht mit Al-Azhar-Gelehrten, die auf Ihre tatsächlichen Fragen eingehen. 2 Stunden gratis.',
+      desc: 'Ein echter Lehrplan in Aqida, Fiqh, Tafsir und Sira – live im Einzelunterricht mit Al-Azhar-Gelehrten, die auf Ihre tatsächlichen Fragen eingehen. 1 Stunde gratis.',
     },
     crumb: 'Islamische Studien',
     eyebrow: 'Islamische Studien',
@@ -194,7 +194,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     ],
     plansNote: 'Die meisten Erwachsenen wählen eine oder zwei 60-Minuten-Einheiten pro Woche.',
     faq: [
-      { q: 'Muss ich alle vier Fächer belegen?', a: 'Nein – konzentrieren Sie sich auf eines oder wählen Sie einen wechselnden Überblick. Ihre Lehrkraft hilft Ihnen in den kostenlosen Stunden bei der Entscheidung.' },
+      { q: 'Muss ich alle vier Fächer belegen?', a: 'Nein – konzentrieren Sie sich auf eines oder wählen Sie einen wechselnden Überblick. Ihre Lehrkraft hilft Ihnen in der kostenlosen Stunde bei der Entscheidung.' },
       { q: 'Ich habe noch nie strukturiert gelernt – ist das zu anspruchsvoll?', a: 'Überhaupt nicht. Ihre Lehrkraft passt den Stoff an Ihren Ausgangspunkt an.' },
       { q: 'Eher Vorlesung, oder kann ich Fragen stellen?', a: 'Sie entscheiden: ein strukturierter Lehrplan, ein Gespräch rund um Ihre Fragen oder eine Mischung aus beidem.' },
       { q: 'Welcher Rechtsschule folgen die Lehrkräfte?', a: 'Die Lehrkräfte sind an der Al-Azhar ausgebildet und lehren die sunnitische Gelehrsamkeit des Hauptstroms; besondere Wünsche können Sie mit Ihrer Lehrkraft besprechen.' },
@@ -203,7 +203,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Wie oft findet der Unterricht statt?', a: 'Meist 2–3 Einheiten pro Woche.' },
       { q: 'Was ist, wenn ich eine Stunde verpasse?', a: 'Mit 24 Stunden Vorlauf verlegen Sie kostenlos per WhatsApp.' },
     ],
-    cta: { title: 'Bringen Sie Ihre Fragen <span class="accent">in die erste kostenlose Stunde mit.</span>', lede: 'Zwei kostenlose Live-Stunden mit einem Al-Azhar-Gelehrten. Keine Kreditkarte, keine Verpflichtung.' },
+    cta: { title: 'Bringen Sie Ihre Fragen <span class="accent">in die erste kostenlose Stunde mit.</span>', lede: 'Eine kostenlose Live-Stunde mit einem Al-Azhar-Gelehrten. Keine Kreditkarte, keine Verpflichtung.' },
     schemaName: 'Islamische Studien online für Erwachsene',
   },
 };

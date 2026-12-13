@@ -40,4 +40,4 @@ Che si tratti di una regola di Tajweed, di un’opinione nel fiqh o di quanto te
 
 ## Come verificare davvero questi segnali
 
-L’unico modo affidabile per verificarli tutti e sette è seguire una vera lezione, non leggere una pagina di presentazione. Le [due lezioni di prova gratuite di Ummah Academy](/it/contact/) esistono proprio perché tu possa valutare un vero insegnante certificato di al-Azhar con questa lista prima di decidere qualsiasi cosa. Le lezioni si tengono in arabo o in inglese.
+L’unico modo affidabile per verificarli tutti e sette è seguire una vera lezione, non leggere una pagina di presentazione. La [lezione di prova gratuita di Ummah Academy](/it/contact/) esiste proprio perché tu possa valutare un vero insegnante certificato di al-Azhar con questa lista prima di decidere qualsiasi cosa. Le lezioni si tengono in arabo o in inglese.

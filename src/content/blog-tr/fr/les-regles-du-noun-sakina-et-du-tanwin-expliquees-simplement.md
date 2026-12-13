@@ -44,4 +44,4 @@ C’est ce travail sur de vrais versets — plutôt que sur des fiches isolées 
 
 ## Une correction en temps réel
 
-L’ikhfa et l’idgham, en particulier, sont vraiment difficiles à auto-évaluer : il est difficile d’entendre avec précision son propre son nasal, si subtil. C’est exactement le genre de détail qu’un [professeur de tajwid](/fr/quran-recitation-course/) en direct et en tête-à-tête corrige en temps réel, verset par verset — ce qu’une application ou un enregistrement ne peut pas repérer de façon fiable. [Deux séances d’essai gratuites](/fr/contact/) suffisent pour découvrir ce type de correction par vous-même.
+L’ikhfa et l’idgham, en particulier, sont vraiment difficiles à auto-évaluer : il est difficile d’entendre avec précision son propre son nasal, si subtil. C’est exactement le genre de détail qu’un [professeur de tajwid](/fr/quran-recitation-course/) en direct et en tête-à-tête corrige en temps réel, verset par verset — ce qu’une application ou un enregistrement ne peut pas repérer de façon fiable. [Une séance d’essai gratuite](/fr/contact/) suffit pour découvrir ce type de correction par vous-même.

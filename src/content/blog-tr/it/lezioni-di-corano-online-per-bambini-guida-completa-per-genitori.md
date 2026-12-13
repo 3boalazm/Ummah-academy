@@ -73,4 +73,4 @@ Per domande specifiche su iscrizione, prezzi e orari, consulta le [FAQ complete 
 
 ## Prossimo passo
 
-Se non sei sicuro da dove partirebbe tuo figlio, il [test di livello gratuito per bambini](/it/placement-test/?track=kids) offre in pochi minuti un quadro rapido delle sue competenze — oppure vai direttamente a [Ummah Cubs](/it/ummah-cubs-kids-islamic-studies/) per prenotare 2 lezioni di prova gratuite.
+Se non sei sicuro da dove partirebbe tuo figlio, il [test di livello gratuito per bambini](/it/placement-test/?track=kids) offre in pochi minuti un quadro rapido delle sue competenze — oppure vai direttamente a [Ummah Cubs](/it/ummah-cubs-kids-islamic-studies/) per prenotare una lezione di prova gratuita.

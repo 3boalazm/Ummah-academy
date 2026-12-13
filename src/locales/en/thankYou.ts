@@ -11,7 +11,7 @@ export default {
     steps: [
       'We confirm your teacher and a time that suits your timezone.',
       'You receive a lesson link (Zoom or Google Meet) and a reminder 15 minutes before.',
-      'You attend two free lessons — then decide, with no obligation.',
+      'You attend a free lesson — then decide, with no obligation.',
     ],
     alt: 'No WhatsApp? Email us at',
     wait: 'Take the placement test while you wait',

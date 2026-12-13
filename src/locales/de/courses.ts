@@ -9,11 +9,11 @@ export default {
     jump: 'Zu einem Bereich springen',
     meta: {
       title: 'Online-Korankurse | Tajweed, Hifz, Arabisch & Islamische Studien | Ummah Academy',
-      desc: `Vier Bereiche – Koran & Tajweed, Arabisch, Ummah Cubs für Kinder und Islamische Studien – live im Einzelunterricht mit Al-Azhar-Lehrkräften. Ab ${P.from} im Monat, 2 Stunden gratis.`,
+      desc: `Vier Bereiche – Koran & Tajweed, Arabisch, Ummah Cubs für Kinder und Islamische Studien – live im Einzelunterricht mit Al-Azhar-Lehrkräften. Ab ${P.from} im Monat, 1 Stunde gratis.`,
     },
     eyebrow: 'Kurse',
     title: 'Jeder Kurs, <span class="accent">ein klarer Weg.</span>',
-    lede: 'Vier Bereiche – Koran & Tajweed, Arabisch, Ummah Cubs und Islamische Studien – live im Einzelunterricht mit Al-Azhar-Lehrkräften. Starten Sie mit zwei kostenlosen Stunden.',
+    lede: 'Vier Bereiche – Koran & Tajweed, Arabisch, Ummah Cubs und Islamische Studien – live im Einzelunterricht mit Al-Azhar-Lehrkräften. Starten Sie mit einer kostenlosen Stunde.',
     chooserTitle: 'Welches Programm passt zu mir?',
     chooserLede: 'Ein schneller Vergleich – oder machen Sie den Einstufungstest für eine persönliche Empfehlung.',
     cols: ['Programm', 'Ideal für', 'Für Anfänger geeignet', 'Hauptziel'],
@@ -28,7 +28,7 @@ export default {
     details: 'Zum Bereich',
     kidsTest: 'Noch unsicher? Machen Sie den kostenlosen Einstufungstest für Kinder',
     ctaTitle: 'Unsicher, wo Sie anfangen sollen? <span class="accent">Wir helfen.</span>',
-    ctaLede: 'Machen Sie den 3-Minuten-Einstufungstest – oder buchen Sie zwei kostenlose Stunden, und Ihre Lehrkraft findet Ihren Ausgangspunkt.',
+    ctaLede: 'Machen Sie den 3-Minuten-Einstufungstest – oder buchen Sie eine kostenlose Stunde, und Ihre Lehrkraft findet Ihren Ausgangspunkt.',
     ctaSecondary: 'Einstufungstest',
   },
 };

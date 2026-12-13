@@ -11,7 +11,7 @@ const pricing: PricingText = {
     diamond: { name: 'Diamant', bestFor: 'Des progrès rapides — idéal pour le hifz et l’ijaza.', label: '12 séances · 3 par semaine' },
   },
   included: [
-    { title: '2 séances gratuites', desc: 'Des cours complets avec votre professeur avant de payer quoi que ce soit.' },
+    { title: '1 séance gratuite', desc: 'Un cours complet avec votre professeur avant de payer quoi que ce soit.' },
     { title: 'Comptes rendus après chaque séance', desc: 'Ce qui a été vu, les devoirs et les prochaines étapes.' },
     { title: 'Certificats de niveau', desc: 'Un certificat pour chaque niveau terminé.' },
     { title: 'Report gratuit', desc: 'Déplacez une séance en prévenant 24\u00a0heures à l’avance.' },

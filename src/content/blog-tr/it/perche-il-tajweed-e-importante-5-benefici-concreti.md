@@ -32,6 +32,6 @@ A differenza delle informazioni che memorizzi e puoi dimenticare, le abitudini d
 
 ## Da dove iniziare
 
-Se sai già leggere l’arabo e vuoi passare a un vero Tajweed, la strada più rapida è la pratica diretta e corretta con un insegnante qualificato, invece dello studio da autodidatta. Il [programma di Tajweed di Ummah Academy](/it/quran-recitation-course/) è pensato proprio per questo — correzione dal vivo, individuale, con insegnanti certificati di al-Azhar (in arabo o in inglese), con due lezioni di prova gratuite per iniziare.
+Se sai già leggere l’arabo e vuoi passare a un vero Tajweed, la strada più rapida è la pratica diretta e corretta con un insegnante qualificato, invece dello studio da autodidatta. Il [programma di Tajweed di Ummah Academy](/it/quran-recitation-course/) è pensato proprio per questo — correzione dal vivo, individuale, con insegnanti certificati di al-Azhar (in arabo o in inglese), con una lezione di prova gratuita per iniziare.
 
 Per una panoramica strutturata delle regole fondamentali — tra cui makharij, nun sakina e madd — inizia da [Regole del Tajweed per principianti](/it/blog/regole-del-tajweed-per-principianti-introduzione-alla-recitazione-corretta/). Per approfondire un gruppo di regole specifico, leggi [Le regole del nun sakina e del tanwin spiegate semplicemente](/it/blog/le-regole-del-nun-sakina-e-del-tanwin-spiegate-semplicemente/).

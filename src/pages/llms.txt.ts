@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
   const sections = [
     `# ${SITE.name} | ${SITE.nameAr}`,
     `> ${SITE.description}`,
-    'Ummah Academy provides live online one-to-one lessons for children and adults. Website languages are English, Arabic, German, French and Italian; teaching and support languages are English and Arabic. Website translation does not imply instruction in that language.',
+    'Ummah Academy provides live online 1-to-1 lessons for children and adults. Website languages are English, Arabic, German, French and Italian; teaching and support languages are English and Arabic. Website translation does not imply instruction in that language.',
     'Use the linked public pages as primary sources. Consult the current pricing and admissions pages for availability and terms. This overview is not a claim of independent endorsement or guaranteed learning outcomes.',
     '## Academy and admissions',
     link('About the academy', '/about/'),

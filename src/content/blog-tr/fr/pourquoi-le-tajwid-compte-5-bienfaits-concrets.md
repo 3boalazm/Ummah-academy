@@ -32,6 +32,6 @@ Contrairement à une information que l’on mémorise et que l’on peut oublier
 
 ## Par où commencer
 
-Si vous lisez déjà l’arabe et voulez passer à un vrai tajwid, le chemin le plus rapide reste la pratique directe et corrigée avec un enseignant qualifié, plutôt que l’autoformation seule. Le [programme de tajwid d’Ummah Academy](/fr/quran-recitation-course/) est conçu exactement pour cela : une correction en direct, en tête-à-tête, par des enseignants certifiés d’al-Azhar (en arabe ou en anglais), avec deux séances d’essai gratuites pour commencer.
+Si vous lisez déjà l’arabe et voulez passer à un vrai tajwid, le chemin le plus rapide reste la pratique directe et corrigée avec un enseignant qualifié, plutôt que l’autoformation seule. Le [programme de tajwid d’Ummah Academy](/fr/quran-recitation-course/) est conçu exactement pour cela : une correction en direct, en tête-à-tête, par des enseignants certifiés d’al-Azhar (en arabe ou en anglais), avec une séance d’essai gratuite pour commencer.
 
 Pour une vue d’ensemble structurée des règles essentielles — dont les makharij, le noun sakina et le madd —, commencez par [Les règles du tajwid pour débutants](/fr/blog/regles-de-tajwid-pour-debutants-introduction-a-la-recitation-correcte-du-coran/). Pour approfondir un ensemble de règles précis, lisez [Les règles du noun sakina et du tanwin expliquées simplement](/fr/blog/les-regles-du-noun-sakina-et-du-tanwin-expliquees-simplement/).

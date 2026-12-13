@@ -45,4 +45,4 @@ Il metodo Itqan è particolarmente utile per chi in passato ha avuto difficoltà
 
 ## Imparare il metodo Itqan con un vero insegnante
 
-Il [programma Hifz e ijaza di Ummah Academy](/it/quran-memorization-hifz/) è costruito intorno al metodo Itqan, con lezioni individuali tenute da insegnanti certificati di al-Azhar (in arabo o in inglese). [Due lezioni di prova gratuite](/it/contact/) sono il modo più rapido per scoprire come si vive la memorizzazione tematica in una vera lezione.
+Il [programma Hifz e ijaza di Ummah Academy](/it/quran-memorization-hifz/) è costruito intorno al metodo Itqan, con lezioni individuali tenute da insegnanti certificati di al-Azhar (in arabo o in inglese). [Una lezione di prova gratuita](/it/contact/) è il modo più rapido per scoprire come si vive la memorizzazione tematica in una vera lezione.

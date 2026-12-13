@@ -32,7 +32,7 @@ export default {
     steps: [
       { icon: 'cursor-click', title: 'Choose her in the booking form', text: 'Her name is already filled in. Tell us who the lessons are for and your time zone.' },
       { icon: 'whatsapp-logo', title: 'We confirm her times on WhatsApp', text: 'If her schedule is full at your time, we’ll say so honestly and suggest the closest option.' },
-      { icon: 'gift', title: 'Two free sessions, then decide', text: 'No card, no commitment. Continue only if it feels right.' },
+      { icon: 'gift', title: 'A free session, then decide', text: 'No card, no commitment. Continue only if it feels right.' },
     ],
     faqTitle: 'Questions about booking',
     faq: [
@@ -45,10 +45,10 @@ export default {
     ],
     othersTitle: 'Meet the other department leads',
     ctaTitle: `Start with <span class="accent">${first}</span> this week.`,
-    ctaLede: 'Your first 2 sessions are free. We confirm times on WhatsApp within minutes.',
+    ctaLede: 'Your first session is free. We confirm times on WhatsApp within minutes.',
   }),
   meta: (t: Teacher) => ({
     title: `${t.name} — ${t.role} | Ummah Academy`,
-    desc: `${t.name}, ${t.role} at Ummah Academy: ${t.specialty}. Her credentials, who she teaches best, and how to book 2 free sessions with her.`,
+    desc: `${t.name}, ${t.role} at Ummah Academy: ${t.specialty}. Her credentials, who she teaches best, and how to book a free session with her.`,
   }),
 };

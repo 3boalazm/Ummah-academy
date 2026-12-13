@@ -61,6 +61,6 @@ export default {
     certTitle: 'Ein Zertifikat für jede Stufe',
     cert: 'Alle Lernenden erhalten am Ende jeder Stufe ein Abschlusszertifikat; wer eine Ijaza erwirbt, erhält einen dokumentierten Sanad.',
     ctaTitle: 'Werden Sie Teil <span class="accent">unserer Familie.</span>',
-    ctaLede: 'Ihre ersten beiden Stunden sind vollkommen kostenlos – erleben Sie den Unterschied selbst.',
+    ctaLede: 'Ihre erste Stunde ist vollkommen kostenlos – erleben Sie den Unterschied selbst.',
   },
 };

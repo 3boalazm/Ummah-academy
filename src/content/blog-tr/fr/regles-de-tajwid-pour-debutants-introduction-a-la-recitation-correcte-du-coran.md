@@ -49,4 +49,4 @@ Le tajwid est fondamentalement une compétence d’écoute : il faut quelqu’u
 
 ## Bien commencer
 
-Si vous lisez déjà l’arabe et voulez passer à un vrai tajwid, [deux séances d’essai gratuites](/fr/contact/) sont le moyen le plus rapide de voir exactement où en est votre récitation et à quoi ressemblerait votre premier vrai cours. Les cours ont lieu en arabe ou en anglais.
+Si vous lisez déjà l’arabe et voulez passer à un vrai tajwid, [une séance d’essai gratuite](/fr/contact/) est le moyen le plus rapide de voir exactement où en est votre récitation et à quoi ressemblerait votre premier vrai cours. Les cours ont lieu en arabe ou en anglais.

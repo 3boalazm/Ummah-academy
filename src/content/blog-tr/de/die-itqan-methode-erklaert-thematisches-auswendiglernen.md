@@ -45,4 +45,4 @@ Besonders profitieren oft Lernende, die früher Mühe mit dem Behalten hatten od
 
 ## Die Itqan-Methode mit einer echten Lehrkraft lernen
 
-Das [Hifz- & Ijaza-Programm der Ummah Academy](/de/quran-memorization-hifz/) ist um die Itqan-Methode herum aufgebaut und wird im Einzelunterricht von Al-Azhar-zertifizierten Lehrkräften erteilt (auf Arabisch oder Englisch). [Zwei kostenlose Probestunden](/de/contact/) sind der schnellste Weg, zu erleben, wie sich thematisches Auswendiglernen in einer echten Stunde anfühlt.
+Das [Hifz- & Ijaza-Programm der Ummah Academy](/de/quran-memorization-hifz/) ist um die Itqan-Methode herum aufgebaut und wird im Einzelunterricht von Al-Azhar-zertifizierten Lehrkräften erteilt (auf Arabisch oder Englisch). [Eine kostenlose Probestunde](/de/contact/) ist der schnellste Weg, zu erleben, wie sich thematisches Auswendiglernen in einer echten Stunde anfühlt.

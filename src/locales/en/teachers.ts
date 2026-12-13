@@ -38,6 +38,6 @@ export default {
     quote: '“Seeking knowledge is a pursuit towards Allah — and as knowledge grows, faith increases.”',
     quoteBy: 'Ustadha Omneya Ali, Head of Tajweed',
     ctaTitle: 'Learn from a <span class="accent">certified scholar.</span>',
-    ctaLede: 'Book two free sessions and we’ll match you with the right teacher for your goal.',
+    ctaLede: 'Book a free session and we’ll match you with the right teacher for your goal.',
   },
 };

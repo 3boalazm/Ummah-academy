@@ -120,7 +120,7 @@ export function document(o) {
   <div class="body">${body}</div>
   <footer class="foot">
     <span><b>ummahacademy.net</b> · Free to print and share for personal, family and classroom use</span>
-    <span>2 free live lessons: ummahacademy.net/contact · ${i + 1}/${n}</span>
+    <span>A free live lesson: ummahacademy.net/contact · ${i + 1}/${n}</span>
   </footer>
 </section>`
     )

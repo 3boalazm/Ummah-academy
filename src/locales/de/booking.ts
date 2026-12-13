@@ -2,7 +2,7 @@
 export default {
   L: {
     msg: {
-      hello: 'Assalamu alaikum! Ich möchte meine 2 kostenlosen Probestunden bei der Ummah Academy buchen.',
+      hello: 'Assalamu alaikum! Ich möchte meine kostenlose Probestunde bei der Ummah Academy buchen.',
       name: 'Name: {v}',
       learner: 'Wer lernt: {v}',
       childAge: ' (Kind, {v} Jahre)',
@@ -64,14 +64,14 @@ export default {
     notesPh: 'z. B. eine bestimmte Lehrkraft, Geschwister, Vorkenntnisse …',
     next: 'Weiter',
     back: 'Zurück',
-    submit: 'Meine 2 kostenlosen Stunden buchen',
+    submit: 'Meine kostenlose Stunde buchen',
     req: 'Pflichtfeld',
     eLearner: 'Bitte wählen Sie, wer lernen möchte.',
     eCourse: 'Bitte wählen Sie, was Sie lernen möchten.',
     eFirst: 'Bitte geben Sie Ihren Vornamen ein.',
     eWa: 'Bitte geben Sie eine gültige WhatsApp-Nummer mit Ländervorwahl ein.',
     eCountry: 'Bitte wählen Sie Ihr Land.',
-    note: '2 kostenlose Stunden · Keine Kreditkarte · Keine Verpflichtung',
+    note: '1 kostenlose Stunde · Keine Kreditkarte · Keine Verpflichtung',
     privacy: 'Ihre Angaben nutzen wir nur, um Ihre Probestunde zu organisieren.',
     privacyLink: 'Datenschutz',
     nojs: 'JavaScript scheint deaktiviert zu sein. Buchen Sie direkt per WhatsApp oder E-Mail:',

@@ -59,7 +59,7 @@ export default {
   teacher: {
     kicker: 'Meglio con un insegnante',
     title: 'Tilawa controlla la tua memoria. Il tuo insegnante perfeziona la tua recitazione.',
-    text: 'Ripassa con Tilawa tra una lezione e l’altra, poi lascia che un insegnante di Al-Azhar corregga dal vivo tajwid, makharij e scorrevolezza — prima con due lezioni gratuite.',
+    text: 'Ripassa con Tilawa tra una lezione e l’altra, poi lascia che un insegnante di Al-Azhar corregga dal vivo tajwid, makharij e scorrevolezza — prima con una lezione gratuita.',
     cta: 'Scopri Tajwid e Hifz',
   },
   preview: 'Anteprima: Tilawa può non notare alcuni errori e talvolta segnala una parola recitata correttamente. Non è ancora adatto alla recitazione molto veloce (hadr) né alle voci dei bambini piccoli.',

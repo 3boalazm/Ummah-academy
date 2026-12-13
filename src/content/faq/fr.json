@@ -9,7 +9,7 @@
           "a": "Sur WhatsApp, en général en quelques minutes — toujours sous 2 heures, quel que soit votre fuseau horaire."
         },
         {
-          "q": "Les 2 séances d’essai sont-elles vraiment gratuites ?",
+          "q": "La séance d’essai est-elle vraiment gratuite ?",
           "a": "Oui — entièrement gratuites, sans carte et sans engagement."
         },
         {
@@ -92,7 +92,7 @@
       "items": [
         {
           "q": "Combien cela coûte-t-il ?",
-          "a": "De {{from}} à {{to}} par mois selon la durée et la fréquence des séances — chaque formule commence par 2 séances gratuites. Voir les [tarifs](/pricing/)."
+          "a": "De {{from}} à {{to}} par mois selon la durée et la fréquence des séances — chaque formule commence par une séance gratuite. Voir les [tarifs](/pricing/)."
         },
         {
           "q": "Puis-je résilier ou faire une pause ?",

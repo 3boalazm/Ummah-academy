@@ -49,4 +49,4 @@ Il Tajweed è fondamentalmente un’abilità di ascolto: ti serve qualcuno che s
 
 ## Come iniziare
 
-Se sai già leggere l’arabo e vuoi passare a un vero Tajweed, [due lezioni di prova gratuite](/it/contact/) sono il modo più rapido per capire esattamente a che punto è la tua recitazione e come sarebbe la tua prima vera lezione. Le lezioni si tengono in arabo o in inglese.
+Se sai già leggere l’arabo e vuoi passare a un vero Tajweed, [una lezione di prova gratuita](/it/contact/) è il modo più rapido per capire esattamente a che punto è la tua recitazione e come sarebbe la tua prima vera lezione. Le lezioni si tengono in arabo o in inglese.

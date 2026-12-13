@@ -2,7 +2,7 @@
 export default {
   L: {
     msg: {
-      hello: 'Assalamu alaikum! I would like to book my 2 free trial sessions with Ummah Academy.',
+      hello: 'Assalamu alaikum! I would like to book my free trial session with Ummah Academy.',
       name: 'Name: {v}',
       learner: 'Learner: {v}',
       childAge: ' (child aged {v})',
@@ -64,14 +64,14 @@ export default {
     notesPh: 'e.g. a specific teacher, siblings joining, prior study…',
     next: 'Continue',
     back: 'Back',
-    submit: 'Book my 2 free sessions',
+    submit: 'Book my free session',
     req: 'required',
     eLearner: 'Choose who is learning.',
     eCourse: 'Choose what you’d like to learn.',
     eFirst: 'Please enter your first name.',
     eWa: 'Please enter a valid WhatsApp number with country code.',
     eCountry: 'Please choose your country.',
-    note: '2 free sessions · No card · No commitment',
+    note: '1 free session · No card · No commitment',
     privacy: 'Your details are only used to arrange your trial.',
     privacyLink: 'Privacy',
     nojs: 'JavaScript seems to be off. Book directly on WhatsApp or by email:',

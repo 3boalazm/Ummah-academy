@@ -62,7 +62,7 @@ export default {
     },
     ctaEyebrow: 'Pour les familles musulmanes du monde entier',
     ctaTitle: 'Créez dès aujourd’hui votre <span class="accent">compte famille</span> gratuit',
-    ctaLede: 'Commencez par 2 séances d’essai gratuites pour chaque enfant. Aucun paiement requis.',
+    ctaLede: 'Commencez par une séance d’essai gratuite pour chaque enfant. Aucun paiement requis.',
     ask: 'Poser une question sur WhatsApp',
   },
 };

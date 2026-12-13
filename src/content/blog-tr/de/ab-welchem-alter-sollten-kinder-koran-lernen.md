@@ -38,4 +38,4 @@ Kann ein Kind noch nicht einmal bei einer kurzen Aktivität bleiben oder zeigt e
 
 ## Der Einstieg
 
-Unsicher, wo Ihr Kind stehen würde? Der kostenlose [Einstufungstest für Kinder](/de/placement-test/?track=kids) gibt Ihnen in wenigen Minuten einen schnellen Überblick; den ganzen Lernweg beschreibt [Online-Koranunterricht für Kinder: der komplette Ratgeber für Eltern](/de/blog/online-koranunterricht-fuer-kinder-ratgeber-fuer-eltern/). [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) bietet 2 kostenlose Probestunden, damit Sie sehen, wie Ihr Kind reagiert, bevor Sie sich festlegen. Erklärt wird dabei auf Arabisch oder Englisch.
+Unsicher, wo Ihr Kind stehen würde? Der kostenlose [Einstufungstest für Kinder](/de/placement-test/?track=kids) gibt Ihnen in wenigen Minuten einen schnellen Überblick; den ganzen Lernweg beschreibt [Online-Koranunterricht für Kinder: der komplette Ratgeber für Eltern](/de/blog/online-koranunterricht-fuer-kinder-ratgeber-fuer-eltern/). [Ummah Cubs](/de/ummah-cubs-kids-islamic-studies/) bietet eine kostenlose Probestunde, damit Sie sehen, wie Ihr Kind reagiert, bevor Sie sich festlegen. Erklärt wird dabei auf Arabisch oder Englisch.

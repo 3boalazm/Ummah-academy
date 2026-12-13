@@ -50,4 +50,4 @@ Der größte praktische Vorteil des Online-Koranunterrichts ist die Terminplanun
 
 ## Der Einstieg
 
-Wenn Sie bereit sind zu beginnen, ist der sinnvollste erste Schritt eine echte Probestunde mit einer echten Lehrkraft – kein Verkaufsgespräch. [Die Ummah Academy bietet zwei kostenlose Probestunden](/de/contact/) mit Al-Azhar-zertifizierten Lehrkräften an, bevor Sie sich auf irgendetwas festlegen – in Koranrezitation, Tajweed, [Hifz](/de/quran-memorization-hifz/), [Arabisch](/de/online-arabic-classes/) und [Islamischen Studien](/de/online-islamic-studies-classes/).
+Wenn Sie bereit sind zu beginnen, ist der sinnvollste erste Schritt eine echte Probestunde mit einer echten Lehrkraft – kein Verkaufsgespräch. [Die Ummah Academy bietet eine kostenlose Probestunde](/de/contact/) mit Al-Azhar-zertifizierten Lehrkräften an, bevor Sie sich auf irgendetwas festlegen – in Koranrezitation, Tajweed, [Hifz](/de/quran-memorization-hifz/), [Arabisch](/de/online-arabic-classes/) und [Islamischen Studien](/de/online-islamic-studies-classes/).

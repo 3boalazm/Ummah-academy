@@ -62,7 +62,7 @@ const EN: Track[] = [
     ctaLabel: 'Book a free Quran trial',
     image: IMG.quran,
     courses: [
-      course(['recitation', 'Quran Recitation', 'Beginner to advanced', ['All ages', '1-on-1 live'], 'Correct recitation from the first letters to full fluency.', PRICES.starter, 'Quran Recitation', '/quran-recitation-course/']),
+      course(['recitation', 'Quran Recitation', 'Beginner to advanced', ['All ages', '1-to-1 live'], 'Correct recitation from the first letters to full fluency.', PRICES.starter, 'Quran Recitation', '/quran-recitation-course/']),
       course(['tajweed', 'Tajweed Rules', '3-level programme', ['Foundation', 'Rules', 'Mastery'], 'Makharij, Sifaat, Noon Sakinah and Madd rules through Al-Jazariyyah.', PRICES.starter, 'Tajweed Rules', '/quran-recitation-course/']),
       course(['hifz', 'Hifz & Ijazah', 'Ijazah available', ['Itqan method', 'Ijazah track'], 'Memorise through thematic grouping and earn a formal Ijazah with Sanad.', PRICES.gold, 'Quran Memorization (Hifz)', '/quran-memorization-hifz/']),
     ],

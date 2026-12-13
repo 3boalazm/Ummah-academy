@@ -45,7 +45,7 @@ export default {
     strengths: 'Points forts',
     focus: 'Axes de travail',
     recKicker: 'Point de départ conseillé',
-    book: 'Réserver 2 séances gratuites avec ce plan',
+    book: 'Réserver une séance gratuite avec ce plan',
     see: 'Voir le cours',
     share: 'Envoyer mon résultat sur WhatsApp pour recevoir un plan d’étude',
     voice: 'Facultatif\u00a0: envoyez dans la même conversation un court message vocal de votre récitation, pour qu’un professeur l’écoute.',

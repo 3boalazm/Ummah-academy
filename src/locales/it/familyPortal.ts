@@ -62,7 +62,7 @@ export default {
     },
     ctaEyebrow: 'Per le famiglie musulmane di tutto il mondo',
     ctaTitle: 'Crea oggi il tuo <span class="accent">account famiglia</span> gratuito',
-    ctaLede: 'Inizia con 2 lezioni di prova gratuite per ogni figlio. Nessun pagamento richiesto.',
+    ctaLede: 'Inizia con una lezione di prova gratuita per ogni figlio. Nessun pagamento richiesto.',
     ask: 'Chiedi su WhatsApp',
   },
 };

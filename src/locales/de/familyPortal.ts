@@ -62,7 +62,7 @@ export default {
     },
     ctaEyebrow: 'Für muslimische Familien weltweit',
     ctaTitle: 'Erstellen Sie heute Ihr kostenloses <span class="accent">Familienkonto</span>',
-    ctaLede: 'Starten Sie mit 2 kostenlosen Probestunden für jedes Kind. Keine Zahlung nötig.',
+    ctaLede: 'Starten Sie mit einer kostenlosen Probestunde für jedes Kind. Keine Zahlung nötig.',
     ask: 'Per WhatsApp fragen',
   },
 };

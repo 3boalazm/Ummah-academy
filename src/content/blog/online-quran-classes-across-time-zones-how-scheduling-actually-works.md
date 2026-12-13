@@ -1,16 +1,16 @@
 ---
 title: "Online Quran Classes Across Time Zones: How Scheduling Actually Works"
-description: "How live 1-on-1 online Quran classes fit any time zone — recurring slots, Ramadan and travel, siblings back-to-back, and how to test a schedule before you commit."
+description: "How live 1-to-1 online Quran classes fit any time zone — recurring slots, Ramadan and travel, siblings back-to-back, and how to test a schedule before you commit."
 date: 2026-08-23T10:55:05
 category: Getting Started
 track: general
 ---
 
-One of the most common questions before starting online Quran classes has nothing to do with Tajweed or memorization — it’s simply: “will the scheduling actually work for me?” Here’s how time-zone scheduling really works for live, 1-on-1 online Quran classes.
+One of the most common questions before starting online Quran classes has nothing to do with Tajweed or memorization — it’s simply: “will the scheduling actually work for me?” Here’s how time-zone scheduling really works for live, 1-to-1 online Quran classes.
 
 ## Live Classes Don’t Mean Fixed Hours
 
-Because sessions are 1-on-1 rather than a fixed classroom, there’s no single “class time” everyone has to fit around. Instead, you and your teacher agree on a recurring slot that works for both of you — which, across a global teaching team, usually means genuine options at almost any hour.
+Because sessions are 1-to-1 rather than a fixed classroom, there’s no single “class time” everyone has to fit around. Instead, you and your teacher agree on a recurring slot that works for both of you — which, across a global teaching team, usually means genuine options at almost any hour.
 
 ## How Academies Cover Multiple Time Zones
 
@@ -34,4 +34,4 @@ Families enrolling more than one child (or a parent alongside their kids) often 
 
 ## The Real Test: Try Before You Commit
 
-The only way to know scheduling will genuinely work long-term is to test it with a real trial session at your actual proposed time. [Book two free trial sessions with Ummah Academy](/contact/) at the time slot you’d realistically want every week, and see firsthand whether it fits.
+The only way to know scheduling will genuinely work long-term is to test it with a real trial session at your actual proposed time. [Book a free trial session with Ummah Academy](/contact/) at the time slot you’d realistically want every week, and see firsthand whether it fits.

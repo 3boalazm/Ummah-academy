@@ -11,7 +11,7 @@ export default {
     steps: [
       'Nous confirmons votre professeur et un horaire adapté à votre fuseau.',
       'Vous recevez un lien de cours (Zoom ou Google Meet) et un rappel 15\u00a0minutes avant.',
-      'Vous suivez deux séances gratuites — puis vous décidez, sans engagement.',
+      'Vous suivez une séance gratuite — puis vous décidez, sans engagement.',
     ],
     alt: 'Pas de WhatsApp\u00a0? Écrivez-nous à',
     wait: 'Faites le test de niveau en attendant',

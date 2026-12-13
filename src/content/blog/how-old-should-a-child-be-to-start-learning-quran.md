@@ -36,4 +36,4 @@ If a child can’t sit through even a short activity yet, or shows real resistan
 
 ## Getting Started
 
-Not sure where your own child would fit? The free [Kids Placement Test](/placement-test/?track=kids) gives a quick skill snapshot in a few minutes, or see the full [Online Quran Classes for Kids: A Complete Guide for Parents](/online-quran-classes-for-kids-a-complete-guide-for-parents/) for the full learning path. [Ummah Cubs](/ummah-cubs-kids-islamic-studies/) offers 2 free trial sessions to see how your child responds before committing to anything.
+Not sure where your own child would fit? The free [Kids Placement Test](/placement-test/?track=kids) gives a quick skill snapshot in a few minutes, or see the full [Online Quran Classes for Kids: A Complete Guide for Parents](/online-quran-classes-for-kids-a-complete-guide-for-parents/) for the full learning path. [Ummah Cubs](/ummah-cubs-kids-islamic-studies/) offers a free trial session to see how your child responds before committing to anything.

@@ -36,4 +36,4 @@ Le famiglie che iscrivono più di un figlio (o un genitore insieme ai figli) tem
 
 ## La vera prova: provare prima di impegnarsi
 
-L’unico modo per sapere se un orario funzionerà davvero nel tempo è provarlo con una vera lezione di prova all’orario che hai in mente. [Prenota due lezioni di prova gratuite con Ummah Academy](/it/contact/) nella fascia oraria che vorresti davvero ogni settimana, e verifica di persona se funziona. (Le lezioni si tengono in arabo o in inglese.)
+L’unico modo per sapere se un orario funzionerà davvero nel tempo è provarlo con una vera lezione di prova all’orario che hai in mente. [Prenota una lezione di prova gratuita con Ummah Academy](/it/contact/) nella fascia oraria che vorresti davvero ogni settimana, e verifica di persona se funziona. (Le lezioni si tengono in arabo o in inglese.)

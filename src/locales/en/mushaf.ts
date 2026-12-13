@@ -40,7 +40,7 @@ export default {
   teacher: {
     kicker: 'Tajweed lessons',
     title: 'Know what each colour asks of your voice.',
-    text: 'A live 1-on-1 teacher with a verified Ijazah listens, corrects and explains the rules as you read.',
+    text: 'A live 1-to-1 teacher with a verified Ijazah listens, corrects and explains the rules as you read.',
     cta: 'See the recitation course',
   },
   tilawa: {

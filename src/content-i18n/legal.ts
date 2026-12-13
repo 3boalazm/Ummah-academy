@@ -35,7 +35,7 @@ const PRIVACY: Partial<Record<Lang, LegalContent>> & { en: LegalContent } = {
     title: 'Privacy Policy',
     lede: 'How we collect, use, and protect your information.',
     updated: 'Last updated: July 2026',
-    intro: 'Ummah Academy (“we”, “us”, “our”) provides live, one-on-one online Quran, Arabic language, and Islamic studies education to students in 50+ countries. This Privacy Policy explains what information we collect, how we use it, and the choices and rights you have.',
+    intro: 'Ummah Academy (“we”, “us”, “our”) provides live, 1-to-1 online Quran, Arabic language, and Islamic studies education to students in 50+ countries. This Privacy Policy explains what information we collect, how we use it, and the choices and rights you have.',
     sections: [
       {
         h: '1. Information We Collect',
@@ -96,8 +96,8 @@ const TERMS: Partial<Record<Lang, LegalContent>> & { en: LegalContent } = {
     updated: 'Last updated: July 2026',
     intro: 'These Terms of Service (“Terms”) govern your use of Ummah Academy’s website and live online education services. By registering for a free trial or a paid plan, you agree to these Terms.',
     sections: [
-      { h: '1. Our Service', html: '<p>Ummah Academy provides live, one-on-one online instruction in Quran recitation and Tajweed, Arabic language, Islamic studies, and our Ummah Cubs program for children, delivered by Al-Azhar certified teachers.</p>' },
-      { h: '2. Free Trial', html: '<p>New students may register for two free live trial sessions, with no payment card required. Free trials are limited to one per student/family and are intended to let you assess our teaching before subscribing to a paid plan.</p>' },
+      { h: '1. Our Service', html: '<p>Ummah Academy provides live, 1-to-1 online instruction in Quran recitation and Tajweed, Arabic language, Islamic studies, and our Ummah Cubs program for children, delivered by Al-Azhar certified teachers.</p>' },
+      { h: '2. Free Trial', html: '<p>New students may register for one free live trial session, with no payment card required. Free trials are limited to one per student/family and are intended to let you assess our teaching before subscribing to a paid plan.</p>' },
       { h: '3. Accounts and Registration', html: '<p>You must provide accurate registration information (name and WhatsApp number at minimum). For children under the Ummah Cubs program, an account must be created and managed by a parent or legal guardian via the Family Portal, who remains responsible for the account and its use.</p>' },
       { h: '4. Subscriptions, Fees and Payment', html: '<p>Paid plans are billed monthly according to the plan you select. Accepted payment methods include Visa, Mastercard, PayPal, bank transfer, Western Union, and MoneyGram. You authorize us (or our payment processor) to charge the applicable fees for your selected plan. Prices are as displayed on our <a href="{pricing}">Pricing page</a> at the time of purchase and may change for future billing periods with notice.</p>' },
       { h: '5. Cancellation', html: '<p>You may cancel your subscription at any time; cancellation will take effect at the end of your current billing period. We do not offer prorated refunds for partial months unless required by applicable law.</p>' },
@@ -121,7 +121,7 @@ const TERMS: Partial<Record<Lang, LegalContent>> & { en: LegalContent } = {
     intro: 'تحكم شروط الخدمة هذه («الشروط») استخدامك لموقع أكاديمية الأمة وخدماتها التعليمية المباشرة عبر الإنترنت. وبتسجيلك في التجربة المجانية أو في خطة مدفوعة، فإنك توافق على هذه الشروط.',
     sections: [
       { h: '١. خدمتنا', html: '<p>تقدّم أكاديمية الأمة تعليمًا مباشرًا فرديًا عبر الإنترنت في تلاوة القرآن والتجويد، واللغة العربية، والدراسات الإسلامية، وبرنامج أشبال الأمة للأطفال، على يد معلمين معتمدين من الأزهر.</p>' },
-      { h: '٢. التجربة المجانية', html: '<p>يمكن للطلاب الجدد التسجيل في حصتين تجريبيتين مباشرتين مجانًا دون الحاجة إلى بطاقة دفع. والتجربة المجانية مرة واحدة لكل طالب أو أسرة، والغرض منها أن تقيّم تدريسنا قبل الاشتراك في خطة مدفوعة.</p>' },
+      { h: '٢. التجربة المجانية', html: '<p>يمكن للطلاب الجدد التسجيل في حصة تجريبية مباشرة مجانًا دون الحاجة إلى بطاقة دفع. والتجربة المجانية مرة واحدة لكل طالب أو أسرة، والغرض منها أن تقيّم تدريسنا قبل الاشتراك في خطة مدفوعة.</p>' },
       { h: '٣. الحسابات والتسجيل', html: '<p>يجب أن تقدّم بيانات تسجيل صحيحة (الاسم ورقم واتساب على الأقل). وبالنسبة للأطفال في برنامج أشبال الأمة، يجب أن يُنشئ الحساب ويديره الوالد أو الوصي القانوني عبر بوابة الأسرة، ويبقى مسؤولًا عن الحساب واستخدامه.</p>' },
       { h: '٤. الاشتراكات والرسوم والدفع', html: '<p>تُحتسب الخطط المدفوعة شهريًا بحسب الخطة التي تختارها. وتشمل وسائل الدفع المقبولة: فيزا، وماستركارد، وباي بال، والتحويل البنكي، وويسترن يونيون، وموني جرام. وأنت تفوّضنا (أو تفوّض جهة معالجة المدفوعات لدينا) بتحصيل الرسوم المستحقة للخطة التي اخترتها. والأسعار هي المعروضة في <a href="{pricing}">صفحة الأسعار</a> وقت الشراء، وقد تتغير في فترات الفوترة اللاحقة بعد إشعار مسبق.</p>' },
       { h: '٥. الإلغاء', html: '<p>يمكنك إلغاء اشتراكك في أي وقت، ويسري الإلغاء في نهاية فترة الفوترة الحالية. ولا نردّ مبالغ جزئية عن أجزاء الشهر إلا إذا اقتضى القانون المعمول به ذلك.</p>' },

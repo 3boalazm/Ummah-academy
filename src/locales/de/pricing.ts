@@ -9,12 +9,12 @@ export default {
     allPlans: 'Alle Tarife',
     meta: {
       title: `Preise für Koranunterricht – Tarife ab ${P.from} im Monat | Ummah Academy`,
-      desc: `Transparente Monatstarife von ${P.from} bis ${P.to} für Koran, Arabisch und Islamische Studien live im Einzelunterricht. Jeder Tarif beginnt mit 2 kostenlosen Stunden.`,
+      desc: `Transparente Monatstarife von ${P.from} bis ${P.to} für Koran, Arabisch und Islamische Studien live im Einzelunterricht. Jeder Tarif beginnt mit einer kostenlosen Stunde.`,
     },
     eyebrow: 'Preise',
     title: 'Einfache, <span class="accent">transparente</span> Preise',
-    lede: 'Jeder Tarif beginnt mit zwei kostenlosen Stunden. Preise in US-Dollar, keine Kreditkarte, kein Vertrag – jederzeit pausieren oder kündigen.',
-    chips: ['2 Stunden gratis', 'Keine Kreditkarte', 'Jederzeit kündbar'],
+    lede: 'Jeder Tarif beginnt mit einer kostenlosen Stunde. Preise in US-Dollar, keine Kreditkarte, kein Vertrag – jederzeit pausieren oder kündigen.',
+    chips: ['1 Stunde gratis', 'Keine Kreditkarte', 'Jederzeit kündbar'],
     finderTitle: 'Ihr Tarif in Sekunden',
     q1: 'Wie lang soll eine Einheit sein?',
     len: [
@@ -25,7 +25,7 @@ export default {
     perWeek: (n: number) => `${n} × pro Woche`,
     result: 'Ihr Tarif',
     perSession: 'pro Einheit',
-    start: 'Mit 2 kostenlosen Stunden starten',
+    start: 'Mit einer kostenlosen Stunde starten',
     compare: 'oder alle Tarife unten vergleichen',
     g30: '30-Minuten-Einheiten',
     g30s: 'Ideal für Kinder (Ummah Cubs) und gezielte Wiederholung.',
@@ -48,6 +48,6 @@ export default {
       { q: 'Welche Zahlungsmethoden akzeptieren Sie?', a: 'Visa, Mastercard, PayPal, Banküberweisung, Western Union und MoneyGram.' },
     ],
     ctaTitle: 'Erst testen, <span class="accent">dann wählen.</span>',
-    ctaLede: 'Buchen Sie zuerst zwei kostenlose Stunden – Ihre Lehrkraft empfiehlt Ihnen den Tarif, der zu Ihrem Ziel passt.',
+    ctaLede: 'Buchen Sie zuerst eine kostenlose Stunde – Ihre Lehrkraft empfiehlt Ihnen den Tarif, der zu Ihrem Ziel passt.',
   },
 };

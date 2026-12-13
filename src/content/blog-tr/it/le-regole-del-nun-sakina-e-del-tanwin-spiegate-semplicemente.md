@@ -44,4 +44,4 @@ Invece di memorizzare le quattro regole come un elenco astratto, la maggior part
 
 ## Una correzione in tempo reale
 
-Ikhfa e idgham in particolare sono davvero difficili da autovalutare: è difficile sentire con precisione il proprio suono nasale, così sottile. È proprio il tipo di dettaglio che un [insegnante di Tajweed](/it/quran-recitation-course/) dal vivo e individuale corregge in tempo reale, versetto per versetto — qualcosa che un’app o una registrazione non riesce a cogliere in modo affidabile. [Due lezioni di prova gratuite](/it/contact/) bastano per vedere di persona questo tipo di correzione.
+Ikhfa e idgham in particolare sono davvero difficili da autovalutare: è difficile sentire con precisione il proprio suono nasale, così sottile. È proprio il tipo di dettaglio che un [insegnante di Tajweed](/it/quran-recitation-course/) dal vivo e individuale corregge in tempo reale, versetto per versetto — qualcosa che un’app o una registrazione non riesce a cogliere in modo affidabile. [Una lezione di prova gratuita](/it/contact/) basta per vedere di persona questo tipo di correzione.

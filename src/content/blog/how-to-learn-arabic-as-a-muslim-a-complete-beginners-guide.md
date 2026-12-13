@@ -44,4 +44,4 @@ For a full month-by-month and year-by-year breakdown, see [How Long Does It Take
 
 ## Getting Started
 
-Ummah Academy’s [Arabic Language track](/online-arabic-classes/) follows exactly this path: starting with Noor Al-Bayan reading foundations, moving into classical Nahw and Sarf grammar, and building toward real conversation and independent reading, all taught 1-on-1 by Al-Azhar certified tutors who are fluent in both Arabic and English. Start with 2 free trial sessions to see where you’d begin, or reach out through our [contact page](/contact/) with any questions about pacing.
+Ummah Academy’s [Arabic Language track](/online-arabic-classes/) follows exactly this path: starting with Noor Al-Bayan reading foundations, moving into classical Nahw and Sarf grammar, and building toward real conversation and independent reading, all taught 1-to-1 by Al-Azhar certified tutors who are fluent in both Arabic and English. Start with a free trial session to see where you’d begin, or reach out through our [contact page](/contact/) with any questions about pacing.

@@ -27,7 +27,7 @@ export default {
         { course: 'Ummah Cubs — Junior Scholars (11–14)', why: 'A structured track with Tajweed basics and deeper Islamic studies.' },
       ],
       subjects: ['Aqeedah', 'Fiqh', 'Tafseer', 'Seerah'],
-      islamic: { course: 'Islamic Studies — {s}', why: 'Start with {s}, paced to your background, taught 1-on-1 with room for your questions.' },
+      islamic: { course: 'Islamic Studies — {s}', why: 'Start with {s}, paced to your background, taught 1-to-1 with room for your questions.' },
     },
   },
   C: {
@@ -45,7 +45,7 @@ export default {
     strengths: 'Strengths',
     focus: 'Focus areas',
     recKicker: 'Recommended starting point',
-    book: 'Book 2 free sessions with this plan',
+    book: 'Book a free session with this plan',
     see: 'See the course',
     share: 'Send my result on WhatsApp for a study plan',
     voice: 'Optional: send a short voice note of your recitation in the same chat for a teacher to review.',

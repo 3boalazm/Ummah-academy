@@ -8,7 +8,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
   recitation: {
     meta: {
       title: 'Cours de récitation du Coran et de tajwid en ligne | Ummah Academy',
-      desc: 'Apprenez à réciter correctement le Coran avec le tajwid — en direct et en tête-à-tête avec des enseignants d’al-Azhar, des premières lettres à la maîtrise. Enfants et adultes, 2 séances offertes.',
+      desc: 'Apprenez à réciter correctement le Coran avec le tajwid — en direct et en tête-à-tête avec des enseignants d’al-Azhar, des premières lettres à la maîtrise. Enfants et adultes, 1 séance offerte.',
     },
     crumb: 'Récitation & tajwid',
     eyebrow: 'Récitation du Coran & tajwid',
@@ -32,7 +32,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     method: [
       { title: 'Corrigé sur le moment', text: 'Votre professeur vous arrête à la lettre exacte\u00a0: une erreur ne devient jamais une habitude.' },
       { title: 'Des programmes éprouvés', text: 'Noor Al-Bayan pour la lecture et des textes classiques pour les règles — jamais de cours improvisés.' },
-      { title: 'Un plan conçu pour vous', text: 'Votre professeur vous évalue lors des séances gratuites et adapte le rythme de chaque niveau à votre objectif.' },
+      { title: 'Un plan conçu pour vous', text: 'Votre professeur vous évalue lors de la séance gratuite et adapte le rythme de chaque niveau à votre objectif.' },
     ],
     plansNote: 'La plupart des adultes choisissent deux séances de 60\u00a0minutes par semaine\u00a0; les enfants commencent souvent par des séances de 30\u00a0minutes.',
     faq: [
@@ -45,7 +45,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Les enseignants ont-ils une vraie ijaza\u00a0?', a: 'Oui. L’ijaza et le sanad de chaque enseignant sont vérifiés avant qu’il n’enseigne.' },
       { q: 'Et si je manque un cours\u00a0?', a: 'Reportez-le gratuitement en prévenant 24\u00a0heures à l’avance — un simple message WhatsApp à votre professeur suffit.' },
     ],
-    cta: { title: 'Entendez la différence <span class="accent">dès votre premier cours.</span>', lede: 'Deux séances gratuites de tajwid en direct avec un enseignant certifié. Sans carte, sans engagement.' },
+    cta: { title: 'Entendez la différence <span class="accent">dès votre premier cours.</span>', lede: 'Une séance gratuite de tajwid en direct avec un enseignant certifié. Sans carte, sans engagement.' },
     schemaName: 'Cours de récitation du Coran et de tajwid en ligne',
   },
   hifz: {
@@ -82,14 +82,14 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     faq: [
       { q: 'Qu’est-ce que la méthode Itqan\u00a0?', a: 'Itqan signifie «\u00a0perfection\u00a0». Au lieu de mémoriser des versets isolés, on regroupe les versets liés par thème, pour que le sens et l’ordre se renforcent mutuellement — une mémorisation plus durable et plus facile à retrouver.' },
       { q: 'Qu’est-ce qu’une ijaza, exactement\u00a0?', a: 'Une autorisation formelle attestant que vous avez mémorisé une partie — ou la totalité — du Coran et que vous la récitez correctement, avec un sanad documenté\u00a0: une chaîne ininterrompue de maîtres jusqu’au Prophète ﷺ.' },
-      { q: 'Faut-il connaître le tajwid avant de commencer\u00a0?', a: 'Une lecture assurée et des bases de tajwid aident. Votre professeur le vérifie lors des séances gratuites et peut construire le tajwid en parallèle de la mémorisation si besoin.' },
+      { q: 'Faut-il connaître le tajwid avant de commencer\u00a0?', a: 'Une lecture assurée et des bases de tajwid aident. Votre professeur le vérifie lors de la séance gratuite et peut construire le tajwid en parallèle de la mémorisation si besoin.' },
       { q: 'Combien de temps dure le hifz\u00a0?', a: 'Un juz’ ou une série de sourates peut prendre quelques mois\u00a0; le Coran entier demande généralement plusieurs années selon le temps disponible, l’âge et la régularité. Votre professeur fixe un calendrier personnel honnête.' },
       { q: 'Les enfants peuvent-ils s’inscrire\u00a0?', a: 'Oui, à partir de 7\u00a0ans environ, avec un rythme adapté à l’âge. Pour les plus jeunes, Ummah Cubs est un départ plus doux.' },
       { q: 'J’ai déjà mémorisé une partie du Coran.', a: 'Votre professeur évalue ce que vous savez déjà et reprend à partir de là — vous ne repartez jamais de zéro.' },
       { q: 'À quelle fréquence ont lieu les cours de hifz\u00a0?', a: 'La plupart des élèves suivent 2 à 4 séances par semaine, organisées avec souplesse avec leur professeur.' },
       { q: 'L’ijaza et le sanad des enseignants sont-ils authentiques\u00a0?', a: 'Oui — l’ijaza et le sanad de chaque enseignant de hifz sont vérifiés avant qu’il n’enseigne, dans le cadre de notre sélection en quatre étapes.' },
     ],
-    cta: { title: 'Commencez votre parcours de hifz <span class="accent">par deux séances gratuites.</span>', lede: 'Rencontrez un enseignant au sanad authentique, découvrez la méthode Itqan, puis décidez.' },
+    cta: { title: 'Commencez votre parcours de hifz <span class="accent">par une séance gratuite.</span>', lede: 'Rencontrez un enseignant au sanad authentique, découvrez la méthode Itqan, puis décidez.' },
     schemaName: 'Mémorisation du Coran en ligne (hifz) & programme d’ijaza',
   },
   arabic: {
@@ -125,9 +125,9 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Enseignez-vous la grammaire en plus de la lecture\u00a0?', a: 'Oui — une fois la lecture fluide, les élèves passent au nahw et au sarf avec l’Ajrumiyya, puis à la conversation.' },
       { q: 'Les cours sont-ils individuels\u00a0?', a: 'Oui, toujours — chaque élève apprend avec son propre professeur.' },
       { q: 'À quelle fréquence ont lieu les cours\u00a0?', a: 'En général 2 à 3 séances par semaine, calées sur votre fuseau horaire.' },
-      { q: 'Combien cela coûte-t-il\u00a0?', a: `Dès ${P.from} par mois pour des séances de 30\u00a0minutes\u00a0; grammaire et conversation dès ${P.from60}. Chaque formule commence par 2 séances gratuites.` },
+      { q: 'Combien cela coûte-t-il\u00a0?', a: `Dès ${P.from} par mois pour des séances de 30\u00a0minutes\u00a0; grammaire et conversation dès ${P.from60}. Chaque formule commence par une séance gratuite.` },
     ],
-    cta: { title: 'Vos deux premiers cours d’arabe <span class="accent">sont offerts.</span>', lede: 'Trouvez votre étape, rencontrez votre professeur, puis décidez. Sans carte bancaire.' },
+    cta: { title: 'Votre premier cours d’arabe <span class="accent">est offert.</span>', lede: 'Trouvez votre étape, rencontrez votre professeur, puis décidez. Sans carte bancaire.' },
     schemaName: 'Cours d’arabe coranique en ligne',
   },
   kids: {
@@ -163,15 +163,15 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'Les enseignants sont-ils formés pour les enfants\u00a0?', a: 'Oui. Notre responsable de programme est certifiée en éducation islamique de la petite enfance, et les enseignants Cubs sont spécialisés dans les 5–14\u00a0ans.' },
       { q: 'Puis-je demander une enseignante pour ma fille\u00a0?', a: 'Oui — des enseignantes sont disponibles, dans un cadre entièrement privé et respectueux de la foi.' },
       { q: 'Comment saurai-je que mon enfant progresse\u00a0?', a: 'Un court compte rendu après chaque cours, des badges de réussite mensuels, et tout réuni dans un seul compte Espace famille.' },
-      { q: 'Combien cela coûte-t-il\u00a0?', a: `Dès ${P.from} par mois, avec d’abord 2 séances gratuites. Vous hésitez sur le niveau\u00a0? Faites le test de niveau gratuit pour enfants.` },
+      { q: 'Combien cela coûte-t-il\u00a0?', a: `Dès ${P.from} par mois, avec d’abord une séance gratuite. Vous hésitez sur le niveau\u00a0? Faites le test de niveau gratuit pour enfants.` },
     ],
-    cta: { title: 'Laissez votre enfant rencontrer son professeur — <span class="accent">gratuitement.</span>', lede: 'Deux séances gratuites, sans carte. Voyez comment votre enfant réagit avant de décider quoi que ce soit.' },
+    cta: { title: 'Laissez votre enfant rencontrer son professeur — <span class="accent">gratuitement.</span>', lede: 'Une séance gratuite, sans carte. Voyez comment votre enfant réagit avant de décider quoi que ce soit.' },
     schemaName: 'Ummah Cubs — Coran & sciences islamiques en ligne pour enfants',
   },
   islamic: {
     meta: {
       title: 'Sciences islamiques en ligne pour adultes | ‘Aqida, fiqh, tafsir, sira | Ummah Academy',
-      desc: 'Un vrai programme de ‘aqida, de fiqh, de tafsir et de sira, en direct et en tête-à-tête avec des savants d’al-Azhar qui répondent à vos vraies questions. 2 séances offertes.',
+      desc: 'Un vrai programme de ‘aqida, de fiqh, de tafsir et de sira, en direct et en tête-à-tête avec des savants d’al-Azhar qui répondent à vos vraies questions. 1 séance offerte.',
     },
     crumb: 'Sciences islamiques',
     eyebrow: 'Sciences islamiques',
@@ -194,7 +194,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
     ],
     plansNote: 'La plupart des adultes choisissent une ou deux séances de 60\u00a0minutes par semaine.',
     faq: [
-      { q: 'Dois-je étudier les quatre matières\u00a0?', a: 'Non — concentrez-vous sur une seule, ou suivez un aperçu par rotation. Votre professeur vous aide à décider lors des séances gratuites.' },
+      { q: 'Dois-je étudier les quatre matières\u00a0?', a: 'Non — concentrez-vous sur une seule, ou suivez un aperçu par rotation. Votre professeur vous aide à décider lors de la séance gratuite.' },
       { q: 'Je n’ai jamais étudié de façon structurée — est-ce trop avancé\u00a0?', a: 'Pas du tout. Votre professeur adapte le contenu à votre point de départ.' },
       { q: 'Cours magistral, ou puis-je poser des questions\u00a0?', a: 'À vous de choisir\u00a0: un programme structuré, une discussion construite autour de vos questions, ou un mélange des deux.' },
       { q: 'Quelle école juridique suivent les enseignants\u00a0?', a: 'Les enseignants sont formés à al-Azhar et transmettent la science sunnite majoritaire\u00a0; vos préférences particulières peuvent être discutées avec votre professeur.' },
@@ -203,7 +203,7 @@ const pages: Record<TrackPageKey, TrackPageText> = {
       { q: 'À quelle fréquence ont lieu les cours\u00a0?', a: 'En général 2 à 3 séances par semaine.' },
       { q: 'Et si je manque un cours\u00a0?', a: 'Reportez-le gratuitement sur WhatsApp en prévenant 24\u00a0heures à l’avance.' },
     ],
-    cta: { title: 'Apportez vos questions <span class="accent">à votre premier cours gratuit.</span>', lede: 'Deux séances gratuites en direct avec un savant d’al-Azhar. Sans carte, sans engagement.' },
+    cta: { title: 'Apportez vos questions <span class="accent">à votre premier cours gratuit.</span>', lede: 'Une séance gratuite en direct avec un savant d’al-Azhar. Sans carte, sans engagement.' },
     schemaName: 'Sciences islamiques en ligne pour adultes',
   },
 };

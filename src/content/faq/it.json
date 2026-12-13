@@ -9,7 +9,7 @@
           "a": "Su WhatsApp, di solito in pochi minuti — sempre entro 2 ore, in ogni fuso orario."
         },
         {
-          "q": "Le 2 lezioni di prova sono davvero gratuite?",
+          "q": "La lezione di prova è davvero gratuita?",
           "a": "Sì — completamente gratuite, senza carta e senza impegno."
         },
         {
@@ -92,7 +92,7 @@
       "items": [
         {
           "q": "Quanto costa?",
-          "a": "Da {{from}} a {{to}} al mese, in base a durata e frequenza delle lezioni — ogni piano inizia con 2 lezioni gratuite. Vedi i [prezzi](/pricing/)."
+          "a": "Da {{from}} a {{to}} al mese, in base a durata e frequenza delle lezioni — ogni piano inizia con una lezione gratuita. Vedi i [prezzi](/pricing/)."
         },
         {
           "q": "Posso disdire o mettere in pausa?",

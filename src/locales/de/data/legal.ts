@@ -37,14 +37,14 @@ const privacy: LegalContent = {
 };
 
 const terms: LegalContent = {
-  meta: { title: 'Nutzungsbedingungen | Ummah Academy', desc: 'Die Bedingungen für die Website und den Live-Onlineunterricht der Ummah Academy: Probestunden, Abonnements, Kündigung, Verlegung, Aufzeichnungen und Verhaltensregeln.' },
+  meta: { title: 'Nutzungsbedingungen | Ummah Academy', desc: 'Die Bedingungen für die Website und den Live-Onlineunterricht der Ummah Academy: Probestunde, Abonnements, Kündigung, Verlegung, Aufzeichnungen und Verhaltensregeln.' },
   title: 'Nutzungs\u00adbedingungen',
   lede: 'Die Bedingungen, die für Ihre Nutzung der Ummah Academy gelten.',
   updated: 'Stand: Juli 2026',
   intro: 'Diese Nutzungsbedingungen („Bedingungen“) regeln Ihre Nutzung der Website und der Live-Bildungsangebote der Ummah Academy. Mit der Anmeldung zu einer kostenlosen Probestunde oder einem kostenpflichtigen Tarif stimmen Sie diesen Bedingungen zu.',
   sections: [
     { h: '1. Unser Angebot', html: '<p>Die Ummah Academy bietet Live-Einzelunterricht online in Koranrezitation und Tajweed, arabischer Sprache, Islamischen Studien sowie das Programm Ummah Cubs für Kinder – erteilt von Al-Azhar-zertifizierten Lehrkräften.</p>' },
-    { h: '2. Kostenlose Probestunden', html: '<p>Neue Lernende können sich für zwei kostenlose Live-Probestunden anmelden, ohne Zahlungskarte. Die Probestunden sind auf einmal pro Lernendem bzw. Familie begrenzt und sollen Ihnen ermöglichen, unseren Unterricht zu beurteilen, bevor Sie einen kostenpflichtigen Tarif abschließen.</p>' },
+    { h: '2. Kostenlose Probestunde', html: '<p>Neue Lernende können sich für eine kostenlose Live-Probestunde anmelden, ohne Zahlungskarte. Die Probestunde ist auf einmal pro Lernendem bzw. Familie begrenzt und soll Ihnen ermöglichen, unseren Unterricht zu beurteilen, bevor Sie einen kostenpflichtigen Tarif abschließen.</p>' },
     { h: '3. Konten und Anmeldung', html: '<p>Sie müssen zutreffende Anmeldedaten angeben (mindestens Name und WhatsApp-Nummer). Für Kinder im Programm Ummah Cubs muss das Konto von einem Elternteil oder einer erziehungsberechtigten Person über das Familienportal angelegt und verwaltet werden; diese Person bleibt für das Konto und seine Nutzung verantwortlich.</p>' },
     { h: '4. Abonnements, Gebühren und Zahlung', html: '<p>Kostenpflichtige Tarife werden monatlich gemäß dem gewählten Tarif abgerechnet. Akzeptierte Zahlungsmethoden sind Visa, Mastercard, PayPal, Banküberweisung, Western Union und MoneyGram. Sie ermächtigen uns (oder unseren Zahlungsdienstleister), die für Ihren Tarif anfallenden Gebühren zu belasten. Es gelten die zum Zeitpunkt des Kaufs auf unserer <a href="{pricing}">Preisseite</a> angezeigten Preise; für künftige Abrechnungszeiträume können sie sich nach vorheriger Mitteilung ändern.</p>' },
     { h: '5. Kündigung', html: '<p>Sie können Ihr Abonnement jederzeit kündigen; die Kündigung wird zum Ende des laufenden Abrechnungszeitraums wirksam. Eine anteilige Erstattung für angebrochene Monate erfolgt nicht, sofern das anwendbare Recht nichts anderes vorschreibt.</p>' },

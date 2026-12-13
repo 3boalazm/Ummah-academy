@@ -2,7 +2,7 @@
 export default {
   L: {
     msg: {
-      hello: 'Assalamu alaikum! Vorrei prenotare le mie 2 lezioni di prova gratuite con Ummah Academy.',
+      hello: 'Assalamu alaikum! Vorrei prenotare la mia lezione di prova gratuita con Ummah Academy.',
       name: 'Nome: {v}',
       learner: 'Studente: {v}',
       childAge: ' (bambino di {v} anni)',
@@ -64,14 +64,14 @@ export default {
     notesPh: 'es. un insegnante in particolare, fratelli o sorelle, studi precedenti…',
     next: 'Continua',
     back: 'Indietro',
-    submit: 'Prenota le mie 2 lezioni gratuite',
+    submit: 'Prenota la mia lezione gratuita',
     req: 'obbligatorio',
     eLearner: 'Scegli chi studierà.',
     eCourse: 'Scegli cosa vorresti imparare.',
     eFirst: 'Inserisci il tuo nome.',
     eWa: 'Inserisci un numero WhatsApp valido con il prefisso internazionale.',
     eCountry: 'Scegli il tuo paese.',
-    note: '2 lezioni gratuite · Nessuna carta · Nessun impegno',
+    note: '1 lezione gratuita · Nessuna carta · Nessun impegno',
     privacy: 'Usiamo i tuoi dati solo per organizzare la tua prova.',
     privacyLink: 'Privacy',
     nojs: 'Sembra che JavaScript sia disattivato. Prenota direttamente su WhatsApp o via e-mail:',

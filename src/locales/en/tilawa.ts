@@ -59,7 +59,7 @@ export default {
   teacher: {
     kicker: 'Better with a teacher',
     title: 'Tilawa checks your memory. Your teacher perfects your recitation.',
-    text: 'Use Tilawa to revise between lessons, then let an Al-Azhar teacher correct your Tajweed, Makharij and fluency live — two free sessions first.',
+    text: 'Use Tilawa to revise between lessons, then let an Al-Azhar teacher correct your Tajweed, Makharij and fluency live — a free session first.',
     cta: 'Explore Tajweed & Hifz',
   },
   preview: 'Preview: Tilawa can miss mistakes and sometimes flags a word you recited correctly. It is not suitable yet for very fast (hadr) recitation or young children’s voices.',

@@ -34,4 +34,4 @@ None of these signs need to be “perfect” before starting. Programs designed 
 
 ## A Program Built Around These Exact Signs
 
-[Ummah Academy’s Ummah Cubs program](/ummah-cubs-kids-islamic-studies/) is age-tiered specifically for children 5–14, using games, stories, and 30-minute sessions matched to a child’s realistic attention span, taught by Al-Azhar certified teachers experienced with young learners. [Two free trial sessions](/contact/) are a low-pressure way to see how your own child responds to a real class.
+[Ummah Academy’s Ummah Cubs program](/ummah-cubs-kids-islamic-studies/) is age-tiered specifically for children 5–14, using games, stories, and 30-minute sessions matched to a child’s realistic attention span, taught by Al-Azhar certified teachers experienced with young learners. [A free trial session](/contact/) is a low-pressure way to see how your own child responds to a real class.

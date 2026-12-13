@@ -50,4 +50,4 @@ Le principal avantage pratique de l’apprentissage du Coran en ligne, c’est l
 
 ## Bien commencer
 
-Si vous êtes prêt à commencer, la première étape la plus utile est une vraie séance d’essai avec un vrai professeur — pas un appel commercial. [Ummah Academy propose deux séances d’essai gratuites](/fr/contact/) avec des enseignants certifiés d’al-Azhar avant tout engagement, en récitation du Coran, tajwid, [hifz](/fr/quran-memorization-hifz/), [langue arabe](/fr/online-arabic-classes/) et [sciences islamiques](/fr/online-islamic-studies-classes/).
+Si vous êtes prêt à commencer, la première étape la plus utile est une vraie séance d’essai avec un vrai professeur — pas un appel commercial. [Ummah Academy propose une séance d’essai gratuite](/fr/contact/) avec des enseignants certifiés d’al-Azhar avant tout engagement, en récitation du Coran, tajwid, [hifz](/fr/quran-memorization-hifz/), [langue arabe](/fr/online-arabic-classes/) et [sciences islamiques](/fr/online-islamic-studies-classes/).

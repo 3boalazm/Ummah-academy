@@ -41,7 +41,7 @@ export default {
     diffCols: ['', 'Ummah Academy', 'Typical platforms'],
     diff: [
       ['Teachers', 'Al-Azhar graduates; Qur’an teachers with a verified Ijazah and Sanad', 'Volunteers or uncertified tutors'],
-      ['Format', '100% live 1-on-1 with instant correction', 'Pre-recorded videos or large groups'],
+      ['Format', '100% live 1-to-1 with instant correction', 'Pre-recorded videos or large groups'],
       ['Memorisation', 'Itqan: thematic grouping and Tadabbur', 'Quantity over quality'],
       ['Arabic', 'Qur’anic Arabic linked to classical texts', 'Generic Arabic, disconnected from scripture'],
       ['Progress', 'A report after every session', 'No systematic follow-up'],
@@ -50,7 +50,7 @@ export default {
     methodTitle: 'The Itqan method — mastery over display',
     method: [
       { icon: 'squares-four', title: 'Thematic verse grouping', text: 'Verses grouped by theme and meaning, so students understand context.' },
-      { icon: 'waveform', title: 'Real-time Makhraj correction', text: 'Live 1-on-1 lessons let teachers correct articulation instantly.' },
+      { icon: 'waveform', title: 'Real-time Makhraj correction', text: 'Live 1-to-1 lessons let teachers correct articulation instantly.' },
       { icon: 'steps', title: 'Progressive levels', text: 'Three defined levels with measurable milestones in every track.' },
       { icon: 'link-simple', title: 'The Sanad', text: 'Ijazah graduates receive a documented chain back to the Prophet ﷺ.' },
     ],
@@ -61,6 +61,6 @@ export default {
     certTitle: 'A certificate for every level',
     cert: 'Every student receives a completion certificate at the end of each level; Ijazah students receive a documented Sanad.',
     ctaTitle: 'Join our <span class="accent">family.</span>',
-    ctaLede: 'Your first two sessions are completely free — feel the difference for yourself.',
+    ctaLede: 'Your first session is completely free — feel the difference for yourself.',
   },
 };

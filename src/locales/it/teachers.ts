@@ -38,6 +38,6 @@ export default {
     quote: '«Cercare la conoscenza è un cammino verso Allah — e quando la conoscenza cresce, cresce anche la fede.»',
     quoteBy: 'Ustadha Omneya Ali, responsabile del Tajweed',
     ctaTitle: 'Impara da una <span class="accent">studiosa certificata.</span>',
-    ctaLede: 'Prenota due lezioni gratuite e ti abbineremo all’insegnante giusto per il tuo obiettivo.',
+    ctaLede: 'Prenota una lezione gratuita e ti abbineremo all’insegnante giusto per il tuo obiettivo.',
   },
 };

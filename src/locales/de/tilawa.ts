@@ -59,7 +59,7 @@ export default {
   teacher: {
     kicker: 'Besser mit Lehrkraft',
     title: 'Tilawa prüft Ihr Gedächtnis. Ihre Lehrkraft vervollkommnet Ihre Rezitation.',
-    text: 'Wiederholen Sie mit Tilawa zwischen den Stunden und lassen Sie eine Al-Azhar-Lehrkraft live Ihr Tadschwid, Ihre Artikulation und Ihren Fluss korrigieren — zuerst mit zwei kostenlosen Stunden.',
+    text: 'Wiederholen Sie mit Tilawa zwischen den Stunden und lassen Sie eine Al-Azhar-Lehrkraft live Ihr Tadschwid, Ihre Artikulation und Ihren Fluss korrigieren — zuerst mit einer kostenlosen Stunde.',
     cta: 'Tadschwid & Hifz entdecken',
   },
   preview: 'Vorschau: Tilawa kann Fehler übersehen und markiert manchmal ein Wort, das Sie richtig rezitiert haben. Für sehr schnelle Rezitation (Hadr) und Stimmen kleiner Kinder ist es noch nicht geeignet.',

@@ -38,4 +38,4 @@ Whether it’s about a Tajweed rule, an opinion within Fiqh, or how long realist
 
 ## How to Actually Test for These Signs
 
-The only reliable way to check all seven is to sit a real class, not read a bio page. [Ummah Academy’s two free trial sessions](/contact/) exist specifically so you can evaluate a real Al-Azhar certified teacher against this exact list before deciding anything.
+The only reliable way to check all seven is to sit a real class, not read a bio page. [Ummah Academy’s free trial session](/contact/) exists specifically so you can evaluate a real Al-Azhar certified teacher against this exact list before deciding anything.

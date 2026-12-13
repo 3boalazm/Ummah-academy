@@ -9,12 +9,12 @@ export default {
     allPlans: 'All plans',
     meta: {
       title: `Quran Classes Pricing — Plans from ${P.from}/month | Ummah Academy`,
-      desc: `Transparent monthly plans from ${P.from} to ${P.to} for live 1-on-1 Qur’an, Arabic and Islamic Studies lessons. Every plan starts with 2 free sessions.`,
+      desc: `Transparent monthly plans from ${P.from} to ${P.to} for live 1-to-1 Qur’an, Arabic and Islamic Studies lessons. Every plan starts with a free session.`,
     },
     eyebrow: 'Pricing',
     title: 'Simple, <span class="accent">transparent</span> pricing',
-    lede: 'Every plan starts with two free sessions. No card, no contract — cancel or pause anytime.',
-    chips: ['2 free sessions', 'No card', 'Cancel anytime'],
+    lede: 'Every plan starts with a free session. No card, no contract — cancel or pause anytime.',
+    chips: ['1 free session', 'No card', 'Cancel anytime'],
     finderTitle: 'Find your plan in seconds',
     q1: 'How long should each session be?',
     len: [
@@ -25,7 +25,7 @@ export default {
     perWeek: (n: number) => `${n} × week`,
     result: 'Your plan',
     perSession: 'per session',
-    start: 'Start with 2 free sessions',
+    start: 'Start with a free session',
     compare: 'or compare every plan below',
     g30: '30-minute sessions',
     g30s: 'Ideal for children (Ummah Cubs) and focused review.',
@@ -48,6 +48,6 @@ export default {
       { q: 'Which payment methods do you accept?', a: 'Visa, Mastercard, PayPal, bank transfer, Western Union and MoneyGram.' },
     ],
     ctaTitle: 'Try before you <span class="accent">choose.</span>',
-    ctaLede: 'Book two free sessions first — your teacher will recommend the plan that fits your goal.',
+    ctaLede: 'Book a free session first — your teacher will recommend the plan that fits your goal.',
   },
 };

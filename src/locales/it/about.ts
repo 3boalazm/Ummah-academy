@@ -61,6 +61,6 @@ export default {
     certTitle: 'Un certificato per ogni livello',
     cert: 'Ogni studente riceve un certificato alla fine di ogni livello; chi studia per l’ijaza riceve un sanad documentato.',
     ctaTitle: 'Entra nella nostra <span class="accent">famiglia.</span>',
-    ctaLede: 'Le prime due lezioni sono completamente gratuite: scopri tu stesso la differenza.',
+    ctaLede: 'La prima lezione è completamente gratuita: scopri tu stesso la differenza.',
   },
 };

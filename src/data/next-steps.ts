@@ -16,7 +16,7 @@ export const NEXT_STEPS: Record<Lang, NextStepsCopy> = {
     cards: [
       ['Find a programme', 'Quran, Arabic and Islamic studies for children and adults.', 'Explore courses'],
       ['Find your starting point', 'Try a short placement quiz before choosing your lessons.', 'Check your level'],
-      ['Try learning together', 'Book two free one-to-one lessons and discuss your goals.', 'Book free sessions'],
+      ['Try learning together', 'Book a free 1-to-1 lesson and discuss your goals.', 'Book a free session'],
     ],
   },
   ar: {
@@ -26,7 +26,7 @@ export const NEXT_STEPS: Record<Lang, NextStepsCopy> = {
     cards: [
       ['اختر برنامجك', 'القرآن والعربية والدراسات الإسلامية للأطفال والكبار.', 'استكشف الدورات'],
       ['اعرف نقطة البداية', 'اختبار قصير يساعدك على اختيار الدروس المناسبة لمستواك.', 'حدّد مستواك'],
-      ['جرّب الحصة بنفسك', 'حصتان فرديتان مجانيتان للتعرّف على المعلم ومناقشة هدفك.', 'احجز حصتين مجانيتين'],
+      ['جرّب الحصة بنفسك', 'حصة فردية مجانية للتعرّف على المعلم ومناقشة هدفك.', 'احجز حصة مجانية'],
     ],
   },
   de: {
@@ -36,7 +36,7 @@ export const NEXT_STEPS: Record<Lang, NextStepsCopy> = {
     cards: [
       ['Den passenden Kurs finden', 'Koran, Arabisch und Islamunterricht für Kinder und Erwachsene.', 'Kurse entdecken'],
       ['Den Einstieg finden', 'Ein kurzer Einstufungstest hilft dir bei der Kurswahl.', 'Niveau einschätzen'],
-      ['Gemeinsam lernen', 'Zwei kostenlose Einzelstunden, um deine Lernziele zu besprechen.', 'Probestunden buchen'],
+      ['Gemeinsam lernen', 'Eine kostenlose Einzelstunde, um deine Lernziele zu besprechen.', 'Probestunde buchen'],
     ],
   },
   fr: {
@@ -46,7 +46,7 @@ export const NEXT_STEPS: Record<Lang, NextStepsCopy> = {
     cards: [
       ['Trouver un programme', 'Coran, arabe et études islamiques pour enfants et adultes.', 'Découvrir les cours'],
       ['Trouver votre point de départ', 'Un court test de niveau pour vous orienter dans votre choix.', 'Évaluer mon niveau'],
-      ['Essayer ensemble', 'Deux séances individuelles gratuites pour discuter de vos objectifs.', 'Réserver mes séances'],
+      ['Essayer ensemble', 'Une séance individuelle gratuite pour discuter de vos objectifs.', 'Réserver ma séance'],
     ],
   },
   it: {
@@ -56,7 +56,7 @@ export const NEXT_STEPS: Record<Lang, NextStepsCopy> = {
     cards: [
       ['Trova il programma giusto', 'Corano, arabo e studi islamici per bambini e adulti.', 'Scopri i corsi'],
       ['Trova il punto di partenza', 'Un breve test di livello per orientarti nella scelta delle lezioni.', 'Valuta il tuo livello'],
-      ['Prova a imparare insieme', 'Due lezioni individuali gratuite per parlare dei tuoi obiettivi.', 'Prenota le lezioni gratuite'],
+      ['Prova a imparare insieme', 'Una lezione individuale gratuita per parlare dei tuoi obiettivi.', 'Prenota la lezione gratuita'],
     ],
   },
 };

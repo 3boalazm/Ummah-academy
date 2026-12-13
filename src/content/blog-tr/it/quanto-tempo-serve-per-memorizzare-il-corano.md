@@ -37,4 +37,4 @@ Due studenti che dedicano lo stesso tempo ogni giorno possono progredire in modo
 
 ## Fissare una tabella di marcia personale realistica
 
-Invece di inseguire un numero generico, un buon [insegnante di hifz](/it/quran-memorization-hifz/) costruirà un piano intorno al tempo che hai davvero e al tuo livello attuale, poi lo adatterà man mano che nelle prime settimane emerge il tuo ritmo reale. [Due lezioni di prova gratuite](/it/contact/) sono un modo concreto per avere una stima onesta e personalizzata, invece di una risposta generica.
+Invece di inseguire un numero generico, un buon [insegnante di hifz](/it/quran-memorization-hifz/) costruirà un piano intorno al tempo che hai davvero e al tuo livello attuale, poi lo adatterà man mano che nelle prime settimane emerge il tuo ritmo reale. [Una lezione di prova gratuita](/it/contact/) è un modo concreto per avere una stima onesta e personalizzata, invece di una risposta generica.

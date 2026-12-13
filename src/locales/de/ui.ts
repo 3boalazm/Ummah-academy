@@ -4,7 +4,7 @@ export default {
   signIn: 'Anmelden',
   bookTrial: 'Kostenlos testen',
   bookTrialShort: 'Probestunde',
-  book2: '2 kostenlose Probestunden buchen',
+  book2: 'Meine kostenlose Probestunde buchen',
   findLevel: 'Mein Niveau finden',
   whatsapp: 'Per WhatsApp schreiben',
   from: 'Ab',
@@ -51,7 +51,7 @@ export default {
   approx: 'ca. ',
   min: 'Min.',
   metaDescription:
-    'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, die ersten 2 Stunden sind kostenlos.',
+    'Koran, Tajweed, Arabisch und Islamische Studien live im Einzelunterricht – mit Al-Azhar-Lehrkräften – jede Koranlehrkraft hat eine verifizierte Ijaza. Für Kinder und Erwachsene, die erste Stunde ist kostenlos.',
   ogImage: '/og/default-de.png',
   language: 'Sprache',
   langPartial: 'Wo genau diese Seite noch nicht übersetzt ist, öffnet der Link den passendsten Bereich.',

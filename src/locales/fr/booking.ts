@@ -2,7 +2,7 @@
 export default {
   L: {
     msg: {
-      hello: 'Assalamou alaykoum\u00a0! Je souhaite réserver mes 2 séances d’essai gratuites chez Ummah Academy.',
+      hello: 'Assalamou alaykoum\u00a0! Je souhaite réserver ma séance d’essai gratuite chez Ummah Academy.',
       name: 'Prénom\u00a0: {v}',
       learner: 'Élève\u00a0: {v}',
       childAge: ' (enfant de {v}\u00a0ans)',
@@ -64,14 +64,14 @@ export default {
     notesPh: 'p.\u00a0ex. un professeur précis, des frères et sœurs, des études antérieures…',
     next: 'Continuer',
     back: 'Retour',
-    submit: 'Réserver mes 2 séances gratuites',
+    submit: 'Réserver ma séance gratuite',
     req: 'obligatoire',
     eLearner: 'Indiquez qui va apprendre.',
     eCourse: 'Choisissez ce que vous souhaitez apprendre.',
     eFirst: 'Veuillez saisir votre prénom.',
     eWa: 'Veuillez saisir un numéro WhatsApp valide avec l’indicatif du pays.',
     eCountry: 'Veuillez choisir votre pays.',
-    note: '2 séances gratuites · Sans carte · Sans engagement',
+    note: '1 séance gratuite · Sans carte · Sans engagement',
     privacy: 'Vos informations servent uniquement à organiser votre essai.',
     privacyLink: 'Confidentialité',
     nojs: 'JavaScript semble désactivé. Réservez directement sur WhatsApp ou par e-mail\u00a0:',

@@ -45,7 +45,7 @@ export default {
     strengths: 'Stärken',
     focus: 'Schwerpunkte',
     recKicker: 'Empfohlener Einstieg',
-    book: '2 kostenlose Stunden mit diesem Plan buchen',
+    book: 'Eine kostenlose Stunde mit diesem Plan buchen',
     see: 'Zum Kurs',
     share: 'Ergebnis per WhatsApp senden und Lernplan erhalten',
     voice: 'Optional: Senden Sie im selben Chat eine kurze Sprachnachricht Ihrer Rezitation, damit eine Lehrkraft sie anhört.',

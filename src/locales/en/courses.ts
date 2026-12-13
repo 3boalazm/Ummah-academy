@@ -9,11 +9,11 @@ export default {
     jump: 'Jump to a track',
     meta: {
       title: 'Online Quran Courses | Tajweed, Hifz, Arabic & Islamic Studies | Ummah Academy',
-      desc: `Four tracks — Qur’an & Tajweed, Arabic, Ummah Cubs for kids and Islamic Studies — taught live 1-on-1 by Al-Azhar teachers. From ${P.from}/month, 2 free sessions.`,
+      desc: `Four tracks — Qur’an & Tajweed, Arabic, Ummah Cubs for kids and Islamic Studies — taught live 1-to-1 by Al-Azhar teachers. From ${P.from}/month, 1 free session.`,
     },
     eyebrow: 'Courses',
     title: 'Start with your goal. <span class="accent">Find your path.</span>',
-    lede: 'Explore Quran, Arabic, children’s learning and Islamic studies. Compare the programmes, read the details, then try two lessons with a teacher before subscribing.',
+    lede: 'Explore Quran, Arabic, children’s learning and Islamic studies. Compare the programmes, read the details, then try a lesson with a teacher before subscribing.',
     chooserTitle: 'Which programme is right for me?',
     chooserLede: 'Find your goal in the table, then explore the programme below. If you are unsure, start with the short placement test.',
     cols: ['Programme', 'Best for', 'Beginner friendly', 'Main goal'],
@@ -28,7 +28,7 @@ export default {
     details: 'Track details',
     kidsTest: 'Not sure yet? Take the free kids placement test',
     ctaTitle: 'Not sure where to start? <span class="accent">We’ll help.</span>',
-    ctaLede: 'Take the 3-minute placement test, or book two free sessions and your teacher will find your starting point.',
+    ctaLede: 'Take the 3-minute placement test, or book a free session and your teacher will find your starting point.',
     ctaSecondary: 'Placement test',
   },
 };

@@ -37,4 +37,4 @@ Zwei Lernende, die täglich gleich viel Zeit investieren, können je nach Method
 
 ## Einen realistischen persönlichen Zeitplan festlegen
 
-Statt einer allgemeinen Zahl hinterherzulaufen, erstellt eine gute [Hifz-Lehrkraft](/de/quran-memorization-hifz/) einen Plan nach Ihrer tatsächlich verfügbaren Zeit und Ihrem aktuellen Niveau – und passt ihn an, sobald Ihr echtes Tempo in den ersten Wochen sichtbar wird. [Zwei kostenlose Probestunden](/de/contact/) sind ein praktischer Weg zu einer ehrlichen, persönlichen Einschätzung statt einer pauschalen Antwort.
+Statt einer allgemeinen Zahl hinterherzulaufen, erstellt eine gute [Hifz-Lehrkraft](/de/quran-memorization-hifz/) einen Plan nach Ihrer tatsächlich verfügbaren Zeit und Ihrem aktuellen Niveau – und passt ihn an, sobald Ihr echtes Tempo in den ersten Wochen sichtbar wird. [Eine kostenlose Probestunde](/de/contact/) ist ein praktischer Weg zu einer ehrlichen, persönlichen Einschätzung statt einer pauschalen Antwort.
