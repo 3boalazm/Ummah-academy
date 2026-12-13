@@ -65,6 +65,7 @@ export default {
         ['Impara e guarda i progressi', 'Un resoconto dopo ogni lezione e un certificato per ogni livello.'],
       ],
     },
+    meet: { eyebrow: 'I tuoi insegnanti', title: 'Conosci i tuoi insegnanti <span class="accent">prima di prenotare.</span>', lede: 'Insegnanti di Al-Azhar con qualifiche verificate. Scegli chi preferisci e prenota con loro la tua lezione gratuita.', all: 'Vedi tutti gli insegnanti' },
     tracks: { eyebrow: 'Corsi', title: 'Quattro porte d’ingresso. <span class="accent">Parti da dove sei.</span>', lede: 'Dalla tua prima lettera araba fino a un’ijaza completa.' },
     stories: { eyebrow: 'Storie', title: 'Famiglie in oltre 50 paesi, <span class="accent">una classe alla volta.</span>', note: 'Testimonianze tradotte dall’inglese.', all: 'Leggi tutte le storie' },
     pricing: {

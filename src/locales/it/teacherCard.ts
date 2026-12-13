@@ -8,5 +8,6 @@ export default {
     creds: 'Titoli',
     book: `Prenota con ${t.name.split(' ')[0]}`,
     profile: 'Profilo completo',
+    hear: `Ascolta la recitazione di ${t.name.split(' ')[0]}`,
   }),
 };

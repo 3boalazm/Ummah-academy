@@ -65,6 +65,7 @@ export default {
         ['Learn and see progress', 'A report after every session and a certificate for every level.'],
       ],
     },
+    meet: { eyebrow: 'Your teachers', title: 'Meet your teachers <span class="accent">before you book.</span>', lede: 'Al-Azhar teachers with verified credentials. Pick one and book your free session with them.', all: 'See all teachers' },
     tracks: { eyebrow: 'Courses', title: 'Four ways in. <span class="accent">Start where you are.</span>', lede: 'Build reading skills, improve recitation, memorise, or explore Arabic and Islamic studies. Start with your goal.' },
     stories: { eyebrow: 'Stories', title: 'Learning together, <span class="accent">in families’ own words.</span>', note: '', all: 'Read every story' },
     pricing: {

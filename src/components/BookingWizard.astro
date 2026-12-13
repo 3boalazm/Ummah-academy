@@ -1,6 +1,8 @@
 ---
 /**
- * 3-step trial booking: (1) who & what → (2) when & how → (3) contact.
+ * 2-step trial booking: (1) who & what → (2) name + WhatsApp. Preferred days, time, teacher, e-mail and a
+ * note are optional and folded into a <details> on step 2 (they used to be a step of their own); the
+ * country is guessed from the timezone / the dial code and can be changed.
  * Works without JS as a single long form (all steps visible, native submit to WhatsApp is not possible,
  * so a no-JS notice offers WhatsApp/email directly).
  */
@@ -8,7 +10,7 @@ import Icon from './Icon.astro';
 import { TRIAL_COURSES, courseLabel } from '@/data/tracks';
 import { COUNTRIES, countryName } from '@/data/countries';
 import { SITE, waLink } from '@/data/site';
-import { lp, num, type Lang } from '@/i18n';
+import { lp, num, LANGS, LOCALE, type Lang } from '@/i18n';
 import { copy } from '@/locales';
 
 interface Props {
@@ -39,7 +41,7 @@ const i18n = {
   <div class="booking__head">
     <!-- step pills: decorative; the live label beside the bar announces the step -->
     <ol class="booking__pills" aria-hidden="true">
-      {[1, 2, 3].map((n) => <li class="booking__pill"><span>{num(lang, n)}</span></li>)}
+      {[1, 2].map((n) => <li class="booking__pill"><span>{num(lang, n)}</span></li>)}
     </ol>
     <div class="booking__progress" aria-live="polite">
       <span class="booking__steplabel" data-step-label>{L.step(1)}</span>
@@ -54,6 +56,12 @@ const i18n = {
   <!-- Step 1 -->
   <fieldset class="booking__step" data-bstep="1">
     <legend class="booking__legend" tabindex="-1">{L.s1}</legend>
+    <!-- shown by booking.ts only when the visitor arrived with ?plan= (a price card or the pricing page) -->
+    <p class="booking__plan" data-plan-chip hidden>
+      <Icon name="tag" weight="bold" />
+      <span>{L.planLabel} <strong data-plan-name></strong></span>
+      <a href={lp(lang, '/pricing/')}>{L.planChange}</a>
+    </p>
     <div class="choices booking__learners" role="radiogroup" aria-label={L.s1}>
       {
         L.learners.map((o) => (
@@ -109,37 +117,8 @@ const i18n = {
     </div>
   </fieldset>
 
-  <!-- Step 2 -->
+  <!-- Step 2: who to message — everything else is optional and folded into <details> -->
   <fieldset class="booking__step" data-bstep="2">
-    <legend class="booking__legend" tabindex="-1">{L.s2}</legend>
-    {
-      [
-        { key: 'days', label: L.days, opts: L.daysO },
-        { key: 'time', label: L.time, opts: L.timeO },
-        { key: 'teacherGender', label: L.teacher, opts: L.teacherO },
-      ].map((g) => (
-        <div class="field booking__group">
-          <p class="booking__sublabel" id={`bk-${g.key}`}>{g.label}</p>
-          <div class="seg" role="radiogroup" aria-labelledby={`bk-${g.key}`}>
-            {g.opts.map(([v, l], i) => (
-              <label class="seg__opt">
-                <input type="radio" name={g.key} value={v} checked={i === 0} />
-                <span>{l}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-      ))
-    }
-    <p class="hint booking__tz"><Icon name="globe-simple" weight="bold" /> {L.tz} <strong data-tz>—</strong></p>
-    <div class="booking__nav">
-      <button class="btn btn--glass" type="button" data-back><Icon name="arrow-left" weight="bold" class="icon-arrow-back" /> {L.back}</button>
-      <button class="btn btn--primary" type="button" data-next>{L.next} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></button>
-    </div>
-  </fieldset>
-
-  <!-- Step 3 -->
-  <fieldset class="booking__step" data-bstep="3">
     <legend class="booking__legend" tabindex="-1">{L.s3}</legend>
     <div class="booking__grid">
       <div class="field">
@@ -148,28 +127,67 @@ const i18n = {
         <p class="error">{L.eFirst}</p>
       </div>
       <div class="field">
-        <label for="bk-country">{L.country} <span class="req" aria-hidden="true">*</span></label>
-        <select class="select" id="bk-country" name="country" required>
-          <option value="">—</option>
-          {COUNTRIES.map((c) => <option value={c.en}>{countryName(c, lang, L.otherCountry)}</option>)}
-        </select>
-        <p class="error">{L.eCountry}</p>
-      </div>
-      <div class="field booking__wide">
         <label for="bk-wa">{L.wa} <span class="req" aria-hidden="true">*</span></label>
         <input class="input" id="bk-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+44 7700 900123" required aria-describedby="bk-wa-hint" />
         <p class="hint" id="bk-wa-hint">{L.waHint}</p>
         <p class="error">{L.eWa}</p>
       </div>
+      <!-- the country is guessed (timezone, then the dial code typed); booking.ts swaps the select for this line -->
+      <p class="hint booking__where booking__wide" data-where hidden>
+        <Icon name="map-pin" weight="bold" />
+        <span>{L.where} <strong data-where-name></strong></span>
+        <button type="button" class="booking__link" data-where-change>{L.change}</button>
+      </p>
       <div class="field booking__wide">
-        <label for="bk-email">{L.email}</label>
-        <input class="input" id="bk-email" name="email" type="email" autocomplete="email" dir="ltr" />
+        <label for="bk-lang">{L.prefLang}</label>
+        <select class="select" id="bk-lang" name="prefLang" aria-describedby="bk-lang-hint">
+          {LANGS.map((code) => <option value={code} selected={code === lang}>{LOCALE[code].name}</option>)}
+        </select>
+        <p class="hint" id="bk-lang-hint">{L.prefLangHint}</p>
       </div>
-      <div class="field booking__wide">
-        <label for="bk-notes">{L.notes}</label>
-        <textarea class="textarea" id="bk-notes" name="notes" placeholder={L.notesPh}></textarea>
+      <div class="field booking__wide" data-country-field>
+        <label for="bk-country">{L.country}</label>
+        <select class="select" id="bk-country" name="country">
+          <option value="">—</option>
+          {COUNTRIES.map((c) => <option value={c.en}>{countryName(c, lang, L.otherCountry)}</option>)}
+        </select>
       </div>
     </div>
+
+    <details class="booking__more" data-more>
+      <summary>{L.moreSummary}</summary>
+      <div class="booking__more-body">
+        {
+          [
+            { key: 'days', label: L.days, opts: L.daysO },
+            { key: 'time', label: L.time, opts: L.timeO },
+            { key: 'teacherGender', label: L.teacher, opts: L.teacherO },
+          ].map((g) => (
+            <div class="field booking__group">
+              <p class="booking__sublabel" id={`bk-${g.key}`}>{g.label}</p>
+              <div class="seg" role="radiogroup" aria-labelledby={`bk-${g.key}`}>
+                {g.opts.map(([v, l], i) => (
+                  <label class="seg__opt">
+                    <input type="radio" name={g.key} value={v} checked={i === 0} />
+                    <span>{l}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <p class="hint booking__tz"><Icon name="globe-simple" weight="bold" /> {L.tz} <strong data-tz>—</strong></p>
+        <div class="field">
+          <label for="bk-email">{L.email}</label>
+          <input class="input" id="bk-email" name="email" type="email" autocomplete="email" dir="ltr" />
+        </div>
+        <div class="field">
+          <label for="bk-notes">{L.notes}</label>
+          <textarea class="textarea" id="bk-notes" name="notes" placeholder={L.notesPh}></textarea>
+        </div>
+      </div>
+    </details>
+
     <div class="booking__nav">
       <button class="btn btn--glass" type="button" data-back><Icon name="arrow-left" weight="bold" class="icon-arrow-back" /> {L.back}</button>
       <button class="btn btn--lg btn--primary" type="submit">{L.submit} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></button>
@@ -260,29 +278,25 @@ const i18n = {
     transition: background-color 0.3s;
   }
 
-  /* reached pills: the first by default, then whichever steps the active one has passed */
+  /* reached pills: the first by default, the second once step 2 is active */
   .booking__pill:first-child span,
-  .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(-n + 2) span,
-  .booking:has([data-bstep='3'].is-active) .booking__pill span {
+  .booking:has([data-bstep='2'].is-active) .booking__pill span {
     color: #fff;
     background: var(--grad-plum);
     border-color: transparent;
   }
 
-  .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(1)::after,
-  .booking:has([data-bstep='3'].is-active) .booking__pill:nth-child(-n + 2)::after {
+  .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(1)::after {
     background: var(--brand-plum);
   }
 
   /* the current pill gets a soft ring */
   .booking:has([data-bstep='1'].is-active) .booking__pill:nth-child(1) span,
-  .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(2) span,
-  .booking:has([data-bstep='3'].is-active) .booking__pill:nth-child(3) span {
+  .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(2) span {
     box-shadow: 0 0 0 5px var(--tint-lavender);
   }
 
-  :global([data-theme='dark']) .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(1)::after,
-  :global([data-theme='dark']) .booking:has([data-bstep='3'].is-active) .booking__pill:nth-child(-n + 2)::after {
+  :global([data-theme='dark']) .booking:has([data-bstep='2'].is-active) .booking__pill:nth-child(1)::after {
     background: var(--accent);
   }
 
@@ -551,6 +565,117 @@ const i18n = {
 
   :global([data-theme='dark']) .booking :is(.input, .select, .textarea):focus-visible {
     background: var(--card);
+  }
+
+  /* the plan the visitor picked on a price card */
+  .booking__plan {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: -2px 0 2px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    font-weight: 560;
+    color: var(--ink-2);
+    background: var(--tint-lavender);
+  }
+
+  .booking__plan[hidden] {
+    display: none;
+  }
+
+  .booking__plan :global(svg) {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--accent-ink);
+  }
+
+  .booking__plan strong {
+    color: var(--ink);
+  }
+
+  .booking__plan a {
+    margin-inline-start: auto;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* detected country: a quiet line with a "change" link instead of a required field */
+  .booking__where {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .booking__where[hidden],
+  .booking [data-country-field][hidden] {
+    display: none;
+  }
+
+  .booking__where :global(svg) {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--brand-navy);
+  }
+
+  .booking__link {
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* the optional details: closed by default, so the step is two fields and a button */
+  .booking__more {
+    border-radius: 20px;
+    background: var(--tint-mist);
+    box-shadow: inset 0 0 0 1px var(--card-line);
+  }
+
+  .booking__more summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .booking__more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .booking__more summary::after {
+    content: '+';
+    margin-inline-start: auto;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--accent-ink);
+  }
+
+  .booking__more[open] summary::after {
+    content: '−';
+  }
+
+  .booking__more-body {
+    display: grid;
+    gap: 16px;
+    padding: 4px 16px 18px;
   }
 
   .booking__nav {

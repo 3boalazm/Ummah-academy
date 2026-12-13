@@ -27,11 +27,13 @@
 | `router_select` | `audience` = child \| self, `goal` |
 | `trial_cta_click` | `location` (data-track or path) |
 | `whatsapp_click` | `location` |
-| `booking_step` | `step` = 1–3, `direction` = next \| back |
+| `booking_step` | `step` = 1–2, `direction` = next \| back (the form has two steps since 2026-12) |
 | `booking_error` | `step`, `fields` |
 | `booking_submit` | `course`, `learner`, `received` |
 | `trial_whatsapp_handoff` | `received` |
 | `placement_start` / `placement_result` | `track`, `level` |
+| `placement_contact` | `track`, `level`, `received` — the visitor left a name and WhatsApp on the result screen |
+| `meet_teacher` | click on "Book with …" in the home "Meet your teachers" row (`data-track`) |
 | `plan_finder_change` | `minutes`, `per_week` |
 | `language_switch` | `to` |
 | `blog_filter` | `topic` |
@@ -44,6 +46,18 @@
 *Phase 4:* **every** event also carries `page_lang` (`en`, `ar`, `de`, `fr` or `it`, from `<html lang>`), so each funnel step can be split by language. `language_switch` fires from the header menu, the phone sheet, the footer row and the article "Also available in" chips. The hint fires `language_hint` instead.
 
 **Attribution:** on the first page view, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`/`fbclid` presence, the referrer and the landing path are stored in `localStorage` (`ua:attr`, first-touch) and attached to the lead webhook payload. They are never added to the WhatsApp text.
+
+### Switching Plausible on
+
+The code is ready: `src/components/Analytics.astro` loads Plausible when the build has `PUBLIC_PLAUSIBLE_DOMAIN` (the CSP already allows `plausible.io`; there is no cookie and no banner). Steps, in this order:
+
+1. Create the site in Plausible with the domain `ummahacademy.net` (the account owner does this).
+2. In Plausible → Site settings → **Goals** → add these *custom events*: `trial_cta_click`, `whatsapp_click`, `booking_submit`, `placement_result`, `placement_contact`, `trial_whatsapp_handoff`.
+3. Put `PUBLIC_PLAUSIBLE_DOMAIN=ummahacademy.net` in the git-ignored `.env.production`, rebuild, deploy.
+4. Update the cookies paragraph of the privacy policy so it says the site counts visits with a cookieless tool (no personal data, no cross-site tracking).
+5. Check: visit the live site, open Plausible → Realtime.
+
+Funnel to watch in Plausible: visits → `trial_cta_click` → `booking_submit` → `trial_whatsapp_handoff`; and `placement_result` → `placement_contact`.
 
 ## 4. Targets (first 90 days after launch; to calibrate)
 

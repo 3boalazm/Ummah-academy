@@ -1,6 +1,6 @@
 /**
  * flows — the conversion journeys, end to end, in every language.
- *  1. Booking wizard: 3 steps with validation → thank-you page → WhatsApp hand-off whose
+ *  1. Booking wizard: 2 steps with validation → thank-you page → WhatsApp hand-off whose
  *     message is in the visitor's language and ends with the bilingual language line.
  *  2. Placement test: every track, answered to the end → result with a level, a
  *     recommendation, a prefilled booking link and a WhatsApp share.
@@ -88,16 +88,18 @@ async function booking(browser, base, lang, mailStatus = 200) {
     });
     await page.click('[data-bstep].is-active [data-next]');
     await settleScroll(page);
-    // step 2 — defaults are preselected
-    await page.click('[data-bstep].is-active [data-next]');
-    await settleScroll(page);
-    // step 3 — contact details
+    // step 2 — name + WhatsApp (days, time, teacher, e-mail and note are optional, folded away)
     const step = await page.evaluate(() => [...document.querySelectorAll('[data-bstep]')].findIndex((s) => s.classList.contains('is-active')));
-    if (step !== 2) problems.push(`expected step 3, on step ${step + 1}`);
+    if (step !== 1) problems.push(`expected step 2, on step ${step + 1}`);
+    const folded = await page.evaluate(() => document.querySelector('[data-more]')?.hasAttribute('open'));
+    if (folded) problems.push('the optional details are open by default');
+    const prefLang = await page.evaluate(() => document.querySelector('#bk-lang')?.value);
+    if (prefLang !== lang) problems.push(`preferred language starts as "${prefLang}", expected the page language "${lang}"`);
     await page.type('#bk-first', 'Test');
+    // the country is not asked: a number typed with its own + code must pass without picking one
     await page.evaluate(() => {
       const c = document.querySelector('#bk-country');
-      c.value = [...c.options].find((o) => o.value)?.value ?? '';
+      c.value = '';
       c.dispatchEvent(new Event('change', { bubbles: true }));
     });
     // a number that is far too short must be refused before anything is sent

@@ -1,12 +1,17 @@
 /**
  * Placement test engine (v2) — no contact gate.
- * Instant result → recommendation → prefilled booking or optional WhatsApp share.
+ * Instant result → recommendation → prefilled booking, an optional "message me" card (name + WhatsApp,
+ * sent as a normal trial request so the team can offer a plan) or an optional WhatsApp share.
  * The percentage and level come from the knowledge questions only; the learner's own
  * ratings ("self" questions) steer the recommendation but are never scored (placement-score.ts).
  * It is a preliminary reading: the result screen says the teacher confirms the level in the free session.
  */
 import { track } from './analytics';
+import { getAttribution } from './attribution';
+import { makeReference } from './booking';
 import { receivers, sendRequest } from './requests';
+import { COUNTRIES } from '@/data/countries';
+import { checkPhone } from '@/data/phone';
 import type { TrackTest, TrackKey, Question } from '@/data/placement';
 import { scoreTest } from '@/data/placement-score';
 
@@ -103,6 +108,48 @@ function reportLevelTest(
   });
 }
 
+/** The dial code of the visitor's own timezone ("+44"), or "" when it is not one we know: then they must type a + number. */
+function guessDial(): string {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  return COUNTRIES.find((c) => c.tz.includes(tz))?.dial ?? '';
+}
+
+/**
+ * The visitor asked to be messaged about their result: a real lead, sent like a trial request so it lands
+ * in the same inbox, with the test result in the note. Resolves true only if a receiver accepted it.
+ */
+async function sendContact(
+  root: HTMLElement,
+  t: { key: string },
+  level: string,
+  percent: number,
+  rec: Rec,
+  who: { firstName: string; e164: string; whatsapp: string; prefLang: string },
+): Promise<boolean> {
+  const urls = receivers(root);
+  if (!urls.length) return false;
+  const reference = makeReference();
+  const pageLang = root.dataset.lang || 'en';
+  const ok = await sendRequest(urls, {
+    kind: 'trial',
+    submissionId: `ptc-${Date.now()}-${t.key}`,
+    name: who.firstName,
+    firstName: who.firstName,
+    phone: who.e164,
+    whatsapp: who.whatsapp,
+    course: rec.trial,
+    level,
+    // the language to answer in (the inbox and the e-mail show `lang`); the page's own language stays in payload.pageLang
+    lang: who.prefLang || pageLang,
+    source: location.pathname,
+    message: `Placement test (${t.key}): ${level}, ${percent}%. Recommended: ${rec.trial}. Asked to be messaged about the result.`,
+    payload: { reference, whatsappE164: who.e164, prefLang: who.prefLang, pageLang, track: t.key, percent, recommended: rec.course },
+    attribution: getAttribution(),
+    submitted_at: new Date().toISOString(),
+  });
+  return ok;
+}
+
 export function initPlacement(): void {
   const root = document.querySelector<HTMLElement>('[data-pt]');
   const dataEl = document.getElementById('pt-data');
@@ -112,7 +159,7 @@ export function initPlacement(): void {
   const wa = root.dataset.wa || '';
   const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
   const $ = <E extends Element>(sel: string) => root.querySelector<E>(sel)!;
-  const state = { test: null as TrackTest | null, i: 0, answers: {} as Record<string, number> };
+  const state = { test: null as TrackTest | null, i: 0, answers: {} as Record<string, number>, result: null as null | { level: string; percent: number; rec: Rec } };
 
   const show = (name: string) => {
     steps.forEach((s) => (s.hidden = s.dataset.step !== name));
@@ -200,8 +247,71 @@ export function initPlacement(): void {
     $<HTMLElement>('[data-q-bar]').style.width = '100%';
     track('placement_result', { track: t.key, level });
     reportLevelTest(root, t, level, percent, rec);
+    state.result = { level, percent, rec };
+    resetContact();
     show('result');
   };
+
+  /* "Message me about my result": name + WhatsApp (+ the language to answer in), optional, after the result. */
+  const contact = root.querySelector<HTMLFormElement>('form[data-contact]');
+  const contactMsg = root.querySelector<HTMLElement>('[data-contact-msg]');
+  const contactSend = root.querySelector<HTMLButtonElement>('[data-contact-send]');
+  const contactFields = Array.from(root.querySelectorAll<HTMLElement>('[data-contact-fields]'));
+  const mark = (el: HTMLElement | null, bad: boolean) => {
+    const field = el?.closest('.field');
+    if (!field) return;
+    if (bad) field.setAttribute('data-invalid', '');
+    else field.removeAttribute('data-invalid');
+    el?.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  };
+  const say = (text: string, state: 'ok' | 'fail' | '') => {
+    if (!contactMsg) return;
+    contactMsg.textContent = text;
+    contactMsg.hidden = !text;
+    if (state) contactMsg.dataset.state = state;
+    else delete contactMsg.dataset.state;
+  };
+  function resetContact() {
+    contactFields.forEach((f) => (f.hidden = false));
+    say('', '');
+    if (contactSend) contactSend.disabled = false;
+  }
+  contact?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!state.test || !state.result || !contactSend) return;
+    const nameEl = contact.querySelector<HTMLInputElement>('[name="firstName"]')!;
+    const waEl = contact.querySelector<HTMLInputElement>('[name="whatsapp"]')!;
+    const langEl = contact.querySelector<HTMLSelectElement>('[name="prefLang"]');
+    const badName = nameEl.value.trim().length < 2;
+    const phone = checkPhone(waEl.value, guessDial());
+    mark(nameEl, badName);
+    mark(waEl, !phone.ok);
+    if (badName || !phone.ok) {
+      (badName ? nameEl : waEl).focus();
+      return;
+    }
+    contactSend.disabled = true;
+    const { level, percent, rec } = state.result;
+    const received = await sendContact(root, state.test, level, percent, rec, {
+      firstName: nameEl.value.trim(),
+      e164: phone.e164 ?? '',
+      whatsapp: waEl.value.trim(),
+      prefLang: langEl?.value || '',
+    });
+    track('placement_contact', { track: state.test.key, level, received });
+    if (received) {
+      contactFields.forEach((f) => (f.hidden = true));
+      say(root.dataset.done || '', 'ok');
+    } else {
+      contactSend.disabled = false;
+      say(root.dataset.fail || '', 'fail');
+    }
+  });
+  contact?.querySelectorAll<HTMLInputElement>('input').forEach((el) =>
+    el.addEventListener('input', () => {
+      if (el.closest('.field')?.hasAttribute('data-invalid')) mark(el, false);
+    })
+  );
 
   next.addEventListener('click', advance);
 

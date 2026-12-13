@@ -4,6 +4,7 @@ import type { Teacher } from '@/data/people';
 import { trialLink } from '@/data/site';
 import { lp, type Lang } from '@/i18n';
 import { copy } from '@/locales';
+import { teacherMedia } from '@/data/teacher-media';
 interface Props {
   teacher: Teacher;
   variant?: 'full' | 'compact';
@@ -14,16 +15,25 @@ const { teacher: t, variant = 'full', lang = 'en', delay = 0 } = Astro.props;
 const COPY = copy(lang).teacherCard;
 const L = COPY.L(t);
 const profile = lp(lang, `/teachers/${t.id}/`);
+const media = teacherMedia(t.id);
 // Each teacher's hue picks a pastel tone for the card and a brand gradient for the monogram stage.
 const TONE: Record<Teacher['hue'], string> = { violet: 'lavender', sky: 'sky', rose: 'rose' };
 ---
 
 <article class:list={['teacher', 'tone', `tone--${TONE[t.hue] ?? 'lavender'}`, `teacher--${variant}`, `teacher--${t.hue}`]} data-reveal style={`--reveal-delay:${delay}s`}>
   <div class="teacher__inner">
-    <div class="teacher__portrait" aria-hidden="true">
-      <span class="teacher__shape teacher__shape--a"></span>
-      <span class="teacher__shape teacher__shape--b"></span>
-      <span class="teacher__monogram">{t.initials}</span>
+    <div class="teacher__portrait" aria-hidden={media.photo ? undefined : 'true'}>
+      {
+        media.photo ? (
+          <img class="teacher__photo" src={media.photo} alt={t.name} width="640" height="640" loading="lazy" decoding="async" />
+        ) : (
+          <>
+            <span class="teacher__shape teacher__shape--a"></span>
+            <span class="teacher__shape teacher__shape--b"></span>
+            <span class="teacher__monogram">{t.initials}</span>
+          </>
+        )
+      }
       <span class="status teacher__verified"><Icon name="seal-check" weight="fill" /> {L.verified}</span>
     </div>
     <div class="teacher__body">
@@ -31,6 +41,16 @@ const TONE: Record<Teacher['hue'], string> = { violet: 'lavender', sky: 'sky', r
       <h3><a class="teacher__name" href={profile}>{t.name}</a></h3>
       <p class="teacher__spec">{t.specialty}</p>
       {variant === 'full' && <p class="teacher__bio">{t.bio}</p>}
+      {
+        media.audio && (
+          <div class="teacher__audio">
+            <p class="teacher__label"><Icon name="speaker-high" weight="fill" /> {L.hear}</p>
+            <audio controls preload="none" aria-label={L.hear}>
+              <source src={media.audio.src} type={media.audio.type} />
+            </audio>
+          </div>
+        )
+      }
       <div class="teacher__lists">
         <div>
           <p class="teacher__label">{L.bestFor}</p>
@@ -142,6 +162,39 @@ const TONE: Record<Teacher['hue'], string> = { violet: 'lavender', sky: 'sky', r
 
   :global([data-theme='dark']) .teacher__shape {
     background: rgb(255 255 255 / 0.06);
+  }
+
+  .teacher__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .teacher__audio {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .teacher__audio .teacher__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .teacher__audio .teacher__label :global(svg) {
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+
+  .teacher__audio audio {
+    width: 100%;
+    max-width: 340px;
+    height: 40px;
   }
 
   .teacher__monogram {

@@ -9,12 +9,20 @@
  *
  * Nothing the visitor types reaches a mail header except a validated Reply-To address and an encoded,
  * single-line subject.
+ *
+ * Speed of reply is what converts a request into a lesson, so every real request (not the anonymous
+ * placement test) carries a one-tap WhatsApp link with a greeting already written in the visitor's own
+ * language, and the subject names that language. Optionally a push to Telegram too: put a file called
+ * ummah-alerts.php ABOVE public_html (next to the domain's public_html folder, never inside it) that
+ * returns ['telegram_token' => '…', 'telegram_chat' => '…']. Without that file nothing is sent anywhere.
  */
 declare(strict_types=1);
 
 const MAIL_TO = 'info@ummahacademy.net';
 const MAIL_FROM = 'info@ummahacademy.net';
 const SITE_ORIGINS = ['https://ummahacademy.net', 'https://www.ummahacademy.net'];
+// optional Telegram push (see the header); kept outside the web root because it holds a bot token
+const ALERTS_FILE = __DIR__ . '/../../ummah-alerts.php';
 const MAX_BODY_BYTES = 20000;
 // One visitor per hour, and everyone together per day: a flood must not bury the mailbox, and anonymous
 // level tests must not use up the allowance of real requests.
@@ -42,6 +50,7 @@ const FIELDS = [
     'المستوى' => ['level'],
     'الأيام' => ['days'],
     'الوقت' => ['time'],
+    'لغة التواصل المفضلة' => ['prefLang'],
     'تفضيل المعلم' => ['teacherGender'],
     'المعلم المطلوب' => ['teacher'],
     'الباقة' => ['plan'],
@@ -56,6 +65,49 @@ const FIELDS = [
     'النتيجة %' => ['percent'],
     'الترشيح' => ['recommended'],
 ];
+
+/** The first message the person on duty sends, already in the visitor's language. */
+function greeting(string $lang, string $name, string $reference): string
+{
+    $who = $name !== '' ? ' ' . $name : '';
+    $ref = $reference !== '' ? ' (' . $reference . ')' : '';
+    switch ($lang) {
+        case 'ar':
+            return 'السلام عليكم ورحمة الله وبركاته' . $who . '، معك أكاديمية الأمة. وصلنا طلب حصتك المجانية' . $ref . '. ما الأيام والأوقات المناسبة لك؟';
+        case 'fr':
+            return 'Assalamu alaykum' . $who . ', ici Ummah Academy. Nous avons bien reçu votre demande de séance gratuite' . $ref . '. Quels jours et quelles heures vous conviennent ?';
+        case 'de':
+            return 'Assalamu alaikum' . $who . ', hier ist die Ummah Academy. Ihre Anfrage für eine kostenlose Stunde' . $ref . ' ist bei uns eingegangen. Welche Tage und Uhrzeiten passen Ihnen?';
+        case 'it':
+            return 'Assalamu alaikum' . $who . ', siamo Ummah Academy. Abbiamo ricevuto la tua richiesta di lezione gratuita' . $ref . '. Quali giorni e orari ti vanno bene?';
+        default:
+            return 'Assalamu alaikum' . $who . ', this is Ummah Academy. We received your request for a free session' . $ref . '. Which days and times suit you?';
+    }
+}
+
+/** Telegram push, best effort: a short timeout and no error ever reaches the visitor. */
+function telegram_alert(string $text): void
+{
+    if (!is_readable(ALERTS_FILE)) {
+        return;
+    }
+    $cfg = @include ALERTS_FILE;
+    $token = is_array($cfg) ? (string) ($cfg['telegram_token'] ?? '') : '';
+    $chat = is_array($cfg) ? (string) ($cfg['telegram_chat'] ?? '') : '';
+    if (!preg_match('/^\d+:[A-Za-z0-9_-]{20,}$/', $token) || !preg_match('/^-?\d+$/', $chat)) {
+        return;
+    }
+    $body = http_build_query(['chat_id' => $chat, 'text' => mb_substr($text, 0, 3500, 'UTF-8'), 'disable_web_page_preview' => 'true']);
+    $url = 'https://api.telegram.org/bot' . $token . '/sendMessage';
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 5]);
+        @curl_exec($ch);
+        curl_close($ch);
+        return;
+    }
+    @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => $body, 'timeout' => 5]]));
+}
 
 function reply(int $status, array $body): void
 {
@@ -203,9 +255,15 @@ foreach (FIELDS as $label => $keys) {
         $lines[] = $label . ': ' . $value;
     }
 }
+$replyLang = one_line($input['lang'] ?? '', 5);
+if (!in_array($replyLang, ['en', 'ar', 'de', 'fr', 'it'], true)) {
+    $replyLang = 'en';
+}
 $digits = preg_replace('/\D+/', '', $find(['whatsappE164']));
+$waLink = '';
 if (strlen($digits) >= 8) {
-    $lines[] = 'رد على واتساب: https://wa.me/' . $digits;
+    $waLink = 'https://wa.me/' . $digits . '?text=' . rawurlencode(greeting($replyLang, $name, $find(['reference'])));
+    $lines[] = 'رد على واتساب (الرسالة مكتوبة جاهزة): ' . $waLink;
 }
 // a level test's "message" only repeats the recommendation listed above
 $message = $kind === 'level-test' ? '' : paragraph($input['message'] ?? '', 2000);
@@ -227,7 +285,7 @@ if (is_array($input['attribution'] ?? null)) {
 
 $about = $kind === 'level-test'
     ? trim($find(['trackLabel', 'track']) . ' ' . $find(['percent']) . '% (بدون بيانات تواصل)')
-    : implode(' · ', array_filter([$name, $find(['reference'])]));
+    : implode(' · ', array_filter([$name, $find(['reference']), strtoupper($replyLang)]));
 $subject = '[الموقع] ' . KINDS[$kind] . ($about !== '' ? ' · ' . mb_substr($about, 0, 120, 'UTF-8') : '');
 
 mb_internal_encoding('UTF-8');
@@ -258,5 +316,34 @@ if ($outcome === 'limited') {
 }
 if ($outcome === 'failed') {
     reply(502, ['ok' => false, 'error' => 'mail']);
+}
+
+// answer the visitor first, then push to Telegram (if configured) without keeping them waiting
+if ($outcome === 'sent' && $kind !== 'level-test' && is_readable(ALERTS_FILE)) {
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex');
+    header('Connection: close');
+    $ok = json_encode(['ok' => true]);
+    header('Content-Length: ' . strlen((string) $ok));
+    echo $ok;
+    ignore_user_abort(true);
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    } elseif (function_exists('litespeed_finish_request')) {
+        litespeed_finish_request();
+    } else {
+        @ob_end_flush();
+        flush();
+    }
+    telegram_alert(implode("\n", array_filter([
+        '🔔 ' . KINDS[$kind],
+        $about,
+        $find(['course']) . ($find(['level']) !== '' ? ' · ' . $find(['level']) : ''),
+        $find(['learner']),
+        $waLink !== '' ? 'رد بضغطة واحدة: ' . $waLink : ($phone !== '' ? $phone : ''),
+    ])));
+    exit;
 }
 reply(200, ['ok' => true]);

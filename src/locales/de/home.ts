@@ -65,6 +65,7 @@ export default {
         ['Lernen und Fortschritt sehen', 'Ein Bericht nach jeder Einheit und ein Zertifikat für jede Stufe.'],
       ],
     },
+    meet: { eyebrow: 'Ihre Lehrkräfte', title: 'Lernen Sie Ihre Lehrkräfte kennen, <span class="accent">bevor Sie buchen.</span>', lede: 'Lehrkräfte aus Al-Azhar mit geprüften Qualifikationen. Wählen Sie eine Person und buchen Sie Ihre kostenlose Stunde bei ihr.', all: 'Alle Lehrkräfte ansehen' },
     tracks: { eyebrow: 'Kurse', title: 'Vier Wege hinein. <span class="accent">Beginnen Sie dort, wo Sie stehen.</span>', lede: 'Vom ersten arabischen Buchstaben bis zur vollständigen Ijaza.' },
     stories: { eyebrow: 'Erfahrungen', title: 'Familien in über 50 Ländern, <span class="accent">ein Klassenzimmer nach dem anderen.</span>', note: 'Erfahrungsberichte, aus dem Englischen übersetzt.', all: 'Alle Erfahrungen lesen' },
     pricing: {

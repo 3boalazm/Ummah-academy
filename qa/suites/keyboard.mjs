@@ -264,7 +264,7 @@ export default async function keyboard({ browser, base, pages, opts }) {
         if (!bad.linked) failures.push({ page: '/contact/', detail: 'the invalid radio group is not linked to its error text (aria-describedby)' });
       }
 
-      // Now complete all three steps without ever touching the mouse.
+      // Now complete both steps without ever touching the mouse.
       const choose = async (name) => {
         if (await page.evaluate((n) => document.activeElement?.matches?.(`input[name="${n}"]`) ?? false, name)) {
           await page.keyboard.press('Space');
@@ -278,7 +278,7 @@ export default async function keyboard({ browser, base, pages, opts }) {
       if (!(await choose('learner'))) failures.push({ page: '/contact/', detail: 'a learner option cannot be chosen with the keyboard' });
       if (!(await choose('course'))) failures.push({ page: '/contact/', detail: 'a course option cannot be chosen with the keyboard' });
 
-      for (const want of [2, 3]) {
+      for (const want of [2]) {
         if (!(await tabTo(page, nextBtn, 60))) failures.push({ page: '/contact/', detail: `step ${want - 1}’s next button cannot be reached` });
         await page.keyboard.press('Enter');
         await new Promise((r) => setTimeout(r, 250));
@@ -291,11 +291,6 @@ export default async function keyboard({ browser, base, pages, opts }) {
 
       if (!(await tabTo(page, '#bk-first', 40))) failures.push({ page: '/contact/', detail: 'the first-name field cannot be reached with Tab' });
       else await page.keyboard.type('Keyboard');
-      if (!(await tabTo(page, '#bk-country', 12))) failures.push({ page: '/contact/', detail: 'the country list cannot be reached with Tab' });
-      else {
-        await page.keyboard.press('ArrowDown');
-        await page.keyboard.press('Enter');
-      }
       if (!(await tabTo(page, '#bk-wa', 12))) failures.push({ page: '/contact/', detail: 'the WhatsApp field cannot be reached with Tab' });
       else await page.keyboard.type('+447700900123');
 

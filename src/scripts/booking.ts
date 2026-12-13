@@ -1,8 +1,11 @@
 /**
  * Booking wizard controller.
- * - 3 steps with per-step validation, focus management and progress
- * - Prefill from ?course= ?teacher= ?plan= ?level= ?learner=
- * - Timezone detection → country guess → WhatsApp placeholder dial code
+ * - 2 steps (who & what → name + WhatsApp) with per-step validation, focus management and progress;
+ *   days / time / teacher / e-mail / note are optional and live in a <details> on step 2
+ * - Prefill from ?course= ?teacher= ?plan= ?level= ?learner=; a picked ?plan= is shown as a chip
+ * - Timezone detection → country guess → WhatsApp placeholder dial code. The country is NOT a required
+ *   field: it is guessed from the timezone, corrected from the dial code the visitor types, and shown as
+ *   a line with a "change" link (the select only opens if the guess failed or the visitor wants it)
  * - Sends the request to the academy (e-mail script and/or portal intake, see requests.ts) with first-touch attribution
  * - Honest hand-off on /thank-you/ (received vs. "send on WhatsApp")
  */
@@ -54,7 +57,8 @@ function message(l: Lead, i: I18n): string {
     fill(m.course, course) + (l.level ? fill(m.level, l.level) : ''),
     l.plan ? fill(m.plan, l.plan) : '',
     l.teacher ? fill(m.teacher, l.teacher) : '',
-    fill(m.country, l.country) + (l.timezone ? fill(m.tz, l.timezone) : ''),
+    // the country is guessed and may be unknown; the timezone line then stands alone (without its "·" lead)
+    [l.country ? fill(m.country, l.country) : '', l.timezone ? fill(m.tz, l.timezone).replace(/^\s*·\s*/, '') : ''].filter(Boolean).join(' · '),
     fill(m.schedule, `${l.daysLabel || l.days} · ${l.timeLabel || l.time}`),
     l.teacherGender && l.teacherGender !== 'No preference' ? fill(m.pref, l.teacherGender === 'Female teacher' ? m.female : m.male) : '',
     l.notes ? fill(m.notes, l.notes) : '',
@@ -121,14 +125,62 @@ export function initBooking(): void {
   if (tzOut) tzOut.textContent = tz || '—';
   const country = form.querySelector<HTMLSelectElement>('select[name="country"]');
   const wa = form.querySelector<HTMLInputElement>('input[name="whatsapp"]');
+  const where = form.querySelector<HTMLElement>('[data-where]');
+  const whereName = form.querySelector<HTMLElement>('[data-where-name]');
+  const countryField = form.querySelector<HTMLElement>('[data-country-field]');
   const guess = i18n.countries.find((c) => c.tz.includes(tz));
   if (country && guess && !country.value) country.value = guess.v;
   const syncDial = () => {
     const c = i18n.countries.find((x) => x.v === country?.value);
     if (wa && c && c.d !== '+') wa.placeholder = `${c.d} …`;
   };
+  /** Known country → a quiet "Country: X · Change" line; unknown → the select, so the visitor can say. */
+  const syncWhere = (forceSelect = false) => {
+    const known = Boolean(country?.value);
+    const open = forceSelect || !known;
+    if (whereName && country) whereName.textContent = country.selectedOptions[0]?.textContent?.trim() || '';
+    if (where) where.hidden = open;
+    if (countryField) countryField.hidden = !open;
+  };
   syncDial();
-  country?.addEventListener('change', syncDial);
+  syncWhere();
+  country?.addEventListener('change', () => {
+    syncDial();
+    syncWhere(true);
+  });
+  form.querySelector('[data-where-change]')?.addEventListener('click', () => {
+    syncWhere(true);
+    country?.focus();
+  });
+  /* A number typed with its country code tells us the country better than the timezone does. */
+  const countryFromDial = (typed: string) => {
+    const m = typed.trim().replace(/^\s*00/, '+').match(/^\+\s*([\d\s-]{1,12})/);
+    if (!m || !country) return;
+    const digits = m[1].replace(/\D/g, '');
+    for (let len = Math.min(4, digits.length); len >= 1; len--) {
+      const dial = `+${digits.slice(0, len)}`;
+      const hits = i18n.countries.filter((c) => c.d === dial);
+      if (!hits.length) continue;
+      // +1 is shared (US, Canada…): keep the guess if it fits, otherwise leave the country alone
+      if (hits.some((c) => c.v === country.value)) return;
+      if (hits.length === 1) {
+        country.value = hits[0].v;
+        syncDial();
+        syncWhere();
+      }
+      return;
+    }
+  };
+  wa?.addEventListener('input', () => countryFromDial(wa.value));
+
+  /* The plan the visitor picked on a price card: say so, they should not wonder where it went. */
+  const planChip = form.querySelector<HTMLElement>('[data-plan-chip]');
+  const planName = form.querySelector<HTMLElement>('[data-plan-name]');
+  const planParam = params.get('plan');
+  if (planChip && planName && planParam) {
+    planName.textContent = planParam.slice(0, 80);
+    planChip.hidden = false;
+  }
 
   /* Child age visibility */
   const ageBox = form.querySelector<HTMLElement>('[data-child-age]');
@@ -192,20 +244,19 @@ export function initBooking(): void {
       if (noCourse) return step.querySelector<HTMLElement>('input[name="course"]');
       return null;
     }
-    if (idx === 2) {
+    if (idx === 1) {
       let first: HTMLElement | null = null;
       const fn = form.querySelector<HTMLInputElement>('#bk-first')!;
       const badName = !fn.value.trim();
       setInvalid(fn, badName);
       if (badName) first = first ?? fn;
       const c = form.querySelector<HTMLSelectElement>('#bk-country')!;
-      const badC = !c.value;
-      setInvalid(c, badC);
-      if (badC) first = first ?? c;
       const w = form.querySelector<HTMLInputElement>('#bk-wa')!;
-      // plausible number for the chosen country, in international form (see src/data/phone.ts)
+      // plausible number for the (guessed or chosen) country, in international form (see src/data/phone.ts)
       const badW = !checkPhone(w.value, i18n.countries.find((x) => x.v === c.value)?.d ?? '').ok;
       setInvalid(w, badW);
+      // a local-style number with no country to complete it: open the country select so the visitor can say
+      if (badW && !c.value) syncWhere(true);
       if (badW) first = first ?? w;
       return first;
     }
@@ -239,7 +290,7 @@ export function initBooking(): void {
   );
   form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('#bk-first, #bk-country, #bk-wa').forEach((el) =>
     el.addEventListener('input', () => {
-      if (el.closest('.field')?.hasAttribute('data-invalid')) validate(2);
+      if (el.closest('.field')?.hasAttribute('data-invalid')) validate(1);
     })
   );
 
@@ -271,7 +322,8 @@ export function initBooking(): void {
       data.timeLabel = labelOf('time', 'span');
     }
     data.source = location.pathname;
-    data.lang = i18n.lang;
+    // the language we should answer in (portal and e-mail already show `lang`); the page's own language stays in `source` and payload.pageLang
+    data.lang = (data.prefLang || i18n.lang);
     // the number in clean +E.164 form for the team; the family's own typing stays in `whatsapp`
     data.whatsappE164 = checkPhone(data.whatsapp, i18n.countries.find((x) => x.v === data.country)?.d ?? '').e164 ?? '';
     data.reference = makeReference();
@@ -307,6 +359,8 @@ export function initBooking(): void {
           timezone: data.timezone,
           reference: data.reference,
           whatsappE164: data.whatsappE164,
+          prefLang: data.prefLang,
+          pageLang: i18n.lang,
         },
         attribution: getAttribution(),
         submitted_at: new Date().toISOString(),

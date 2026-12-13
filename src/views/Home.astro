@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TestimonialCard from '@/components/TestimonialCard.astro';
 import TilawaTeaser from '@/components/TilawaTeaser.astro';
+import TeacherStrip from '@/components/TeacherStrip.astro';
 import SanadChain from '@/components/SanadChain.astro';
 import Faq from '@/components/Faq.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
@@ -124,6 +125,9 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
       </div>
     </div>
   </section>
+
+  <!-- 1b · Meet your teachers: real people before the first ask -->
+  <TeacherStrip lang={lang} />
 
   <!-- 2 · Who's learning: two pastel cards, status pills, "I want to…" rows -->
   <section class="section rt" aria-labelledby="router-title">

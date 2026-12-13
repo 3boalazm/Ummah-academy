@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
 import { getTests } from '@/data/placement';
 import { SITE } from '@/data/site';
-import { LOCALE, type Lang } from '@/i18n';
+import { LANGS, LOCALE, lp, type Lang } from '@/i18n';
 import { copy } from '@/locales';
 
 interface Props {
@@ -25,7 +25,8 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
   <!-- The quiz as a dashboard: a tinted panel holding white cards, tinted choice cards and a bento result -->
   <section class="section section--tight">
     <div class="container pt-wrap">
-      <div class="pt" data-pt data-wa={SITE.whatsapp.number} data-lang={lang} data-endpoint={SITE.leadEndpoint} data-mail={SITE.mailEndpoint}>
+      <div class="pt" data-pt data-wa={SITE.whatsapp.number} data-lang={lang} data-endpoint={SITE.leadEndpoint} data-mail={SITE.mailEndpoint}
+        data-done={C.contactDone} data-fail={C.contactFail}>
         <div class="pt__step" data-step="track">
           <div class="pt__card">
             <h2 class="pt__title pt__focus">{C.pick}</h2>
@@ -92,6 +93,34 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
                 <a class="link-arrow" href="#" data-r-link>{C.see} <Icon name="arrow-right" weight="bold" /></a>
               </div>
             </div>
+            <form class="pt__contact tone tone--sky" data-contact novalidate>
+              <h3><Icon name="chat-circle-text" weight="fill" /> {C.contactTitle}</h3>
+              <p class="pt__contact-lede">{C.contactLede}</p>
+              <div class="pt__contact-grid" data-contact-fields>
+                <div class="field">
+                  <label for="pt-name">{C.contactName} <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="pt-name" name="firstName" autocomplete="given-name" required />
+                  <p class="error">{C.contactErrName}</p>
+                </div>
+                <div class="field">
+                  <label for="pt-wa">{C.contactWa} <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="pt-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+44 7700 900123" required aria-describedby="pt-wa-hint" />
+                  <p class="hint" id="pt-wa-hint">{C.contactWaHint}</p>
+                  <p class="error">{C.contactErrWa}</p>
+                </div>
+                <div class="field">
+                  <label for="pt-lang">{C.prefLang}</label>
+                  <select class="select" id="pt-lang" name="prefLang">
+                    {LANGS.map((code) => <option value={code} selected={code === lang}>{LOCALE[code].name}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div class="pt__contact-actions" data-contact-fields>
+                <button class="btn btn--primary" type="submit" data-contact-send>{C.contactSubmit} <Icon name="arrow-right" weight="bold" class="icon-arrow" /></button>
+                <p class="pt__contact-privacy">{C.contactPrivacy} <a href={lp(lang, '/privacy-policy/')}>{C.privacyLink}</a></p>
+              </div>
+              <p class="pt__contact-msg" data-contact-msg role="status" hidden></p>
+            </form>
             <div class="pt__share tone tone--dawn">
               <a class="btn btn--glass" href="#" target="_blank" rel="noopener" data-r-wa><Icon name="whatsapp-logo" weight="fill" class="icon-wa" /> {C.share}</a>
               <p class="pt__voice">{C.voice}</p>
@@ -397,6 +426,7 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
 
     .pt__verdict,
     .pt__rec,
+    .pt__contact,
     .pt__share {
       grid-column: 1 / -1;
     }
@@ -408,6 +438,7 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
       grid-template-areas:
         'verdict verdict rec'
         'strengths focus rec'
+        'contact contact contact'
         'share share share';
     }
 
@@ -427,12 +458,17 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
       grid-area: rec;
     }
 
+    .pt__contact {
+      grid-area: contact;
+    }
+
     .pt__share {
       grid-area: share;
     }
 
     .pt__verdict,
     .pt__rec,
+    .pt__contact,
     .pt__share {
       grid-column: auto;
     }
@@ -574,6 +610,91 @@ const TRACK_TONES = ['lavender', 'sky', 'rose', 'mauve'];
     max-width: 100%;
     white-space: normal;
     text-align: start;
+  }
+
+  .pt__contact {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(18px, 2.4vw, 26px);
+    border-radius: 26px;
+  }
+
+  .pt__contact h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .pt__contact h3 :global(svg) {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+
+  .pt__contact .req {
+    color: var(--brand-magenta);
+  }
+
+  .pt__contact-lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-2);
+  }
+
+  .pt__contact-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .pt__contact-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pt__contact-grid > .field {
+    min-width: 0;
+  }
+
+  .pt__contact :is(.input, .select) {
+    min-height: 50px;
+    border-radius: 16px;
+  }
+
+  .pt__contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+  }
+
+  .pt__contact-actions .btn {
+    max-width: 100%;
+  }
+
+  .pt__contact-privacy {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+
+  .pt__contact-msg {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-weight: 600;
+    background: var(--card);
+  }
+
+  .pt__contact-msg[hidden],
+  .pt__contact [hidden] {
+    display: none;
+  }
+
+  .pt__contact-msg[data-state='fail'] {
+    color: var(--danger);
   }
 
   .pt__share {

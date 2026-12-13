@@ -8,5 +8,6 @@ export default {
     creds: 'Credentials',
     book: `Book with ${t.name.split(' ')[0]}`,
     profile: 'Full profile',
+    hear: `Hear ${t.name.split(' ')[0]} recite`,
   }),
 };

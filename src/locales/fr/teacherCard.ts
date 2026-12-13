@@ -8,5 +8,6 @@ export default {
     creds: 'Diplômes',
     book: `Réserver avec ${t.name.split(' ')[0]}`,
     profile: 'Profil complet',
+    hear: `Écouter ${t.name.split(' ')[0]} réciter`,
   }),
 };
