@@ -8,6 +8,7 @@ import LearningPath from '@/components/LearningPath.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import Icon from '@/components/Icon.astro';
 import { getTracks } from '@/data/tracks';
+import { artAlt, TRACK_ART_KEY } from '@/data/art-alt';
 import { trialLink } from '@/data/site';
 import Money from '@/components/Money.astro';
 import { lp, type Lang } from '@/i18n';
@@ -110,7 +111,7 @@ const ld = {
               )}
             </div>
             <div class="track__art" data-reveal style="--reveal-delay:.1s">
-              <Image src={tr.image} alt="" widths={[480, 720, 960]} sizes="(min-width: 960px) 520px, 92vw" />
+              <Image src={tr.image} alt={artAlt(lang, TRACK_ART_KEY[tr.id] ?? 'azhari-lesson')} widths={[480, 720, 960]} sizes="(min-width: 960px) 520px, 92vw" />
               <ul role="list" class="track__chips">
                 <li class="status track__chip--sub">
                   <Icon name={tr.icon} /> {tr.subtitle}

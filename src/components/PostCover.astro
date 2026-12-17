@@ -16,12 +16,16 @@ import desk from '@/assets/art/teacher-desk.webp';
 import arch from '@/assets/art/arch-window.webp';
 import together from '@/assets/art/reading-together.webp';
 import { loadBlog } from '@/data/blog';
+import { artAlt, type ArtKey } from '@/data/art-alt';
+import type { Lang } from '@/i18n';
 interface Props {
   title: string;
   track: string;
   small?: boolean;
+  /** Language of the article itself — the artwork's alt is written in it. */
+  lang?: Lang;
 }
-const { title, track, small = false } = Astro.props;
+const { title, track, small = false, lang = 'en' } = Astro.props;
 // Several covers per track, handed out in turn to that track's articles in one language, so a page
 // of articles does not repeat one picture.
 const artwork: Record<string, ImageMetadata[]> = {
@@ -36,10 +40,26 @@ const { posts } = await loadBlog();
 const self = posts.find((p) => p.entry.data.title === title);
 const peers = posts.filter((p) => p.lang === self?.lang && p.entry.data.track === track);
 const cover = pool[Math.max(0, peers.findIndex((p) => p === self)) % pool.length];
+const KEY_OF = new Map<ImageMetadata, ArtKey>([
+  [azhari, 'azhari-lesson'],
+  [hifz, 'hifz-with-father'],
+  [stand, 'quran-stand'],
+  [quran, 'recitation-lesson'],
+  [evening, 'evening-study'],
+  [arabic, 'arabic-practice'],
+  [mother, 'mother-daughter'],
+  [cubs, 'cubs-blocks'],
+  [kids, 'kids-learning'],
+  [together, 'reading-together'],
+  [islamic, 'family-stories'],
+  [desk, 'teacher-desk'],
+  [arch, 'arch-window'],
+  [general, 'teacher-welcome'],
+]);
 ---
 
-<span class:list={['cover', { 'cover--small': small }]} aria-hidden="true">
-  <Image src={cover} alt="" widths={[320, 480, 720, 960]} sizes={small ? '(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw' : '(min-width: 960px) 800px, 92vw'} />
+<span class:list={['cover', { 'cover--small': small }]} lang={lang}>
+  <Image src={cover} alt={artAlt(lang, KEY_OF.get(cover) ?? 'teacher-welcome')} widths={[320, 480, 720, 960]} sizes={small ? '(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw' : '(min-width: 960px) 800px, 92vw'} />
 </span>
 
 <style>

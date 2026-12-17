@@ -27,7 +27,7 @@ const tone = lead ? ['tone--deep', 'tone--grad-plum'] : [`tone--${TONE[track] ??
 <li data-track={track} class:list={['blog-card', { 'blog-card--lead': lead }]}>
   <a class:list={['blog-card__link', 'tone', ...tone]} href={href} hreflang={foreign ? lang : undefined}>
     <span class="blog-card__media">
-      <PostCover title={title} track={track} small={!lead} />
+      <PostCover title={title} track={track} small={!lead} lang={lang} />
       <span class="status blog-card__cat" lang={foreign ? lang : undefined} dir={foreign ? LOCALE[lang].dir : undefined}>{category}</span>
     </span>
     <span class="blog-card__body" lang={foreign ? lang : undefined} dir={foreign ? LOCALE[lang].dir : undefined}>

@@ -31,6 +31,6 @@ Edits made to the generations before use: `reading-together` is a crop that leav
 
 ## Rules
 
-These are illustrative scenes, not photographs of actual students, teachers or the academy's classroom software. No testimonial or endorsement is implied. Artwork is decorative in the templates (`alt=""`); surrounding translated text provides the actual programme information.
+These are illustrative scenes, not photographs of actual students, teachers or the academy's classroom software. No testimonial or endorsement is implied. At its main placements the artwork carries a descriptive, localised alt text (`src/data/art-alt.ts` — one entry per language for every scene in the tables above). It stays `alt=""` only where it is purely decorative repetition: the `aria-hidden` footer photo strip, the logo images (the wrapper carries the accessible name) and the CTA poster backdrop behind the calligraphy.
 
 Sources are optimised WebP (about 60–225 KB each). Astro generates responsive derivatives with intrinsic dimensions; the homepage hero retains eager/high-priority loading and other images retain lazy loading. Older artwork remains available in this folder.

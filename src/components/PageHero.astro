@@ -16,11 +16,13 @@ const { eyebrow, eyebrowAr, title, sub, lede, crumbs, align = 'start', compact =
 const hasVisual = Astro.slots.has('visual');
 ---
 
+<!-- Hero copy/visual are above the fold: intentionally no data-reveal, so the first paint
+     (and any screenshot of it) never catches the title or artwork mid-fade. -->
 <section class:list={['page-hero', { 'page-hero--center': align === 'center', 'page-hero--compact': compact }]}>
   <div class="container">
   <div class:list={['page-hero__panel', { 'page-hero__panel--soft': !hasVisual }]}>
   <div class:list={['page-hero__grid', { 'page-hero__grid--split': hasVisual }]}>
-    <div class="page-hero__copy" data-reveal>
+    <div class="page-hero__copy">
       {crumbs && <Breadcrumbs items={crumbs} lang={lang} />}
       {
         eyebrow && (
@@ -48,7 +50,7 @@ const hasVisual = Astro.slots.has('visual');
     </div>
     {
       hasVisual && (
-        <div class="page-hero__visual" data-reveal style="--reveal-delay:.12s">
+        <div class="page-hero__visual">
           <div class="page-hero__stage">
             <slot name="visual" />
           </div>
