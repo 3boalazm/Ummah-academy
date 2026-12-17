@@ -2,9 +2,16 @@
 /**
  * The floating stack on the bottom inline-start edge (bottom-left in LTR, bottom-right in RTL):
  *
- *   [ language ]   ← always there
- *   [ currency ]   ← always there
- *   [ install  ]   ← always there too, until the app is installed (then it disappears)
+ *   [ language ]
+ *   [ currency ]
+ *   [ install  ]   ← until the app is installed (then it disappears)
+ *
+ * A fixed stack this tall (~160px) parked over the first screen covers text and taps
+ * (UI/UX audit, docs/48 — on phones it sat on the hero's second button and the trust line,
+ * on desktop across the "Find my level" button, still true at 1280px where the content column
+ * nearly touches the viewport edges). So the stack stays tucked away at the top of the page
+ * and only slides in once the visitor has scrolled a little — every control is still reachable
+ * from the header/menu sheet and the footer.
  *
  * The stack is a plain column anchored to the bottom, so the moment the install button goes away
  * the other two simply drop to the corner. They never overlap: they are stacked, and the open
@@ -31,6 +38,10 @@ const { lang, targets } = Astro.props;
 </div>
 
 <style>
+  /* Parked off-screen beyond the inline-start edge until the first scroll (see the script):
+     no overlay over the first screen. It stays in the tab order on purpose — the dock is the
+     language switch's home on desktop — and the script's focusin handler slides it back in
+     the moment it receives focus, so keyboard users never land on an invisible control. */
   .dock {
     position: fixed;
     inset-block-end: calc(14px + env(safe-area-inset-bottom));
@@ -40,14 +51,28 @@ const { lang, targets } = Astro.props;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+    translate: calc(-100% - 24px) 0;
+    opacity: 0;
+    pointer-events: none;
     transition:
       inset-block-end 0.4s var(--ease-out),
       translate 0.35s var(--ease-out),
       opacity 0.25s;
   }
 
+  :global([dir='rtl']) .dock {
+    translate: calc(100% + 24px) 0;
+  }
+
+  .dock.is-shown {
+    translate: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   /* Reading downwards: the stack sits where lines begin and covered the start of text on laptop
-     widths, so it tucks off the edge and comes back on scroll up / at the top (see the script). */
+     widths, so it tucks off the edge and comes back on scroll up / at the top (see the script).
+     Declared after .is-shown so it wins while both classes are present. */
   .dock.is-tucked {
     translate: calc(-100% - 24px) 0;
     opacity: 0;
@@ -80,7 +105,7 @@ const { lang, targets } = Astro.props;
 <script>
   const dock = document.querySelector<HTMLElement>('[data-dock]');
   if (dock) {
-    const TOP = 160; // always shown near the top of the page
+    const TOP = 40; // tucked away in the first screen; slides in after a small scroll (see the style above)
     const STEP = 6; // ignore scroll jitter smaller than this
     let lastY = window.scrollY;
     // Never tuck while one of its menus is open or it holds keyboard focus.
@@ -88,12 +113,24 @@ const { lang, targets } = Astro.props;
     // Scroll fires at most once per frame and this only toggles a class, so no rAF throttle is needed.
     const update = () => {
       const y = window.scrollY;
+      // In the first screen the stack stays parked; past it, it is shown — except while
+      // scrolling down to read, when it tucks away (and returns on scroll up).
+      dock.classList.toggle('is-shown', y >= TOP || busy());
       if (y < TOP || busy()) dock.classList.remove('is-tucked');
       else if (y > lastY + STEP) dock.classList.add('is-tucked');
       else if (y < lastY - STEP) dock.classList.remove('is-tucked');
       if (Math.abs(y - lastY) > STEP || y < TOP) lastY = y;
     };
     window.addEventListener('scroll', update, { passive: true });
-    dock.addEventListener('focusin', () => dock.classList.remove('is-tucked'));
+    dock.addEventListener('focusin', () => {
+      dock.classList.add('is-shown');
+      dock.classList.remove('is-tucked');
+    });
+    // Focus leaving the stack near the top parks it again (focusin alone would leave it
+    // floating over the hero until the next scroll).
+    dock.addEventListener('focusout', (e) => {
+      if (!dock.contains(e.relatedTarget as Node) && window.scrollY < TOP && !busy()) dock.classList.remove('is-shown');
+    });
+    update(); // a restored scroll position (back/forward, reload mid-page) starts shown
   }
 </script>

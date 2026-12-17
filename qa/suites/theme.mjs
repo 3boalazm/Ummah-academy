@@ -143,7 +143,18 @@ export default async function theme({ browser, base, opts }) {
   {
     const cases = [
       { name: 'mega menu', width: 1280, sel: '.mega__panel', open: async (page) => page.click('[data-mega-toggle]') },
-      { name: 'language menu', width: 1280, sel: '.langmenu__panel', open: async (page) => page.click('[data-langmenu] summary') },
+      {
+        name: 'language menu', width: 1280, sel: '.langmenu__panel',
+        open: async (page) => {
+          // the dock is parked over the first screen and slides in after a small scroll (docs/48)
+          await page.evaluate(() => {
+            const d = document.querySelector('[data-dock]');
+            d?.classList.add('is-shown');
+            d?.classList.remove('is-tucked');
+          });
+          await page.click('[data-langmenu] summary');
+        },
+      },
       { name: 'language sheet', width: 390, mobile: true, tall: true, sel: '.langchips', open: async (page) => page.click('[data-menu-open]') },
       { name: 'mobile menu', width: 390, mobile: true, tall: true, sel: '.mobile-menu__sheet', open: async (page) => page.click('[data-menu-open]') },
     ];

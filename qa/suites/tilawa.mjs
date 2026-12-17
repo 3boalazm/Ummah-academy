@@ -100,7 +100,20 @@ export default async function tilawa({ browser, base }) {
     await page.waitForFunction(() => ['listening', 'mic-error'].includes(document.querySelector('[data-tilawa]').dataset.view), { timeout: 8000 });
     const state = await page.evaluate(() => ({ view: document.querySelector('[data-tilawa]').dataset.view, why: document.querySelector('[data-tw="mic-error-code"]').textContent }));
     expect(state.view === 'listening', `the microphone does not start under the production Content-Security-Policy: ${state.why} ${refused[0] ?? ''}`);
-    const bars = await page.evaluate(() => ['.dock', '.sticky-cta'].filter((s) => [...document.querySelectorAll(s)].some((e) => getComputedStyle(e).display !== 'none')));
+    const bars = await page.evaluate(() => {
+      // the dock is tucked away in the first screen (docs/48): display:none or a parked,
+      // non-interactive stack does not count as a bar over the page.
+      const overlaps = (e) => {
+        if (getComputedStyle(e).display === 'none') return false;
+        if (e.classList.contains('dock')) {
+          const cs = getComputedStyle(e);
+          const r = e.getBoundingClientRect();
+          if (cs.pointerEvents === 'none' || cs.opacity === '0' || r.right <= 0 || r.left >= document.documentElement.clientWidth) return false;
+        }
+        return true;
+      };
+      return ['.dock', '.sticky-cta'].filter((sel) => [...document.querySelectorAll(sel)].some(overlaps));
+    });
     expect(bars.length === 0, `floating bars cover the take: ${bars}`);
   });
 

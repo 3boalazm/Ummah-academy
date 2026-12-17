@@ -2,7 +2,8 @@
  * popovers — everything that opens must fit and be accessible OPEN.
  * Phase 4 lesson: the mega-menu bug existed since v2 and every closed-state sweep missed it.
  *  - mega menu (≥ 860 px): panel inside the viewport, every child inside the panel, titles not clipped
- *  - language menu: the bottom-left dock pill, its popover opening upwards (every width)
+ *  - language menu: the bottom-left dock pill, its popover opening upwards (every width); the
+ *    dock itself is revealed by a small scroll so it never covers the first screen (docs/48)
  *  - mobile menu <dialog>
  *  - language hint: shown in the visitor's language, inside the viewport
  * Each open state is also scanned with axe (scoped to the popover).
@@ -95,6 +96,9 @@ export default async function popovers({ browser, base, opts }) {
       for (const w of LANGMENU_WIDTHS) {
         await page.setViewport({ width: w, height: 800 });
         await page.evaluate(() => {
+          // the dock is tucked away in the first screen and slides in after a small scroll
+          const dock = document.querySelector('[data-dock]');
+          if (dock) dock.classList.add('is-shown');
           const d = document.querySelector('[data-dock] [data-langmenu]');
           if (d) d.open = true;
         });
