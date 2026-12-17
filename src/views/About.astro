@@ -6,6 +6,7 @@ import CtaPanel from '@/components/CtaPanel.astro';
 import Icon from '@/components/Icon.astro';
 import art from '@/assets/art/teacher-welcome.webp';
 import certificateArt from '@/assets/art/certificate.webp';
+import { artAlt } from '@/data/art-alt';
 import { lp, num, type Lang } from '@/i18n';
 import { copy, ui } from '@/locales';
 
@@ -34,7 +35,7 @@ const VALUE_LINKS = ['#method-title', lp(lang, '/courses/'), '#ummah-title'];
     <Fragment slot="visual">
       <div class="a-visual">
         <div class="frame frame--arch a-visual__frame">
-          <Image src={art} alt="" widths={[420, 640]} sizes="(min-width: 960px) 420px, 80vw" loading="eager" />
+          <Image src={art} alt={artAlt(lang, 'teacher-welcome')} widths={[420, 640]} sizes="(min-width: 960px) 420px, 80vw" loading="eager" />
         </div>
         <div class="glass a-card a-card--a"><small>{C.cardA[0]}</small><strong>{C.cardA[1]}</strong></div>
         <div class="glass a-card a-card--b"><strong class="a-card__big">{C.cardB[0]}</strong><small>{C.cardB[1]}</small></div>
@@ -87,8 +88,8 @@ const VALUE_LINKS = ['#method-title', lp(lang, '/courses/'), '#ummah-title'];
         </a>
 
         <article class="ab__cert" data-reveal style="--reveal-delay:.14s">
-          <div class="ab__cert-art" aria-hidden="true">
-            <Image src={certificateArt} alt="" widths={[320, 480, 720]} sizes="(min-width: 1000px) 280px, 90vw" />
+          <div class="ab__cert-art">
+            <Image src={certificateArt} alt={artAlt(lang, 'certificate')} widths={[320, 480, 720]} sizes="(min-width: 1000px) 280px, 90vw" />
           </div>
           <span class="icon-badge"><Icon name="certificate" /></span>
           <h3>{C.certTitle}</h3>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Track } from '@/data/tracks';
+import { artAlt, TRACK_ART_KEY } from '@/data/art-alt';
 import Money from './Money.astro';
 import { lp, type Lang } from '@/i18n';
 import { ui } from '@/locales';
@@ -23,7 +24,7 @@ const deep = DEEP.includes(tone);
 
 <article class:list={['track-card', 'tone', `tone--${tone}`, { 'tone--deep': deep, 'track-card--compact': compact }]} data-reveal style={`--reveal-delay:${delay}s`}>
   <div class="track-card__media">
-    <Image src={track.image} alt="" widths={[360, 560, 720]} sizes="(min-width: 1100px) 290px, (min-width: 700px) 45vw, 92vw" />
+    <Image src={track.image} alt={artAlt(lang, TRACK_ART_KEY[track.id] ?? 'azhari-lesson')} widths={[360, 560, 720]} sizes="(min-width: 1100px) 290px, (min-width: 700px) 45vw, 92vw" />
     <p class="status track-card__badge track-card__sub"><Icon name={track.icon} /> {track.subtitle}</p>
   </div>
   <div class="track-card__body">
@@ -73,6 +74,8 @@ const deep = DEEP.includes(tone);
     margin: 10px 10px 0;
     border-radius: 24px;
     overflow: hidden;
+    /* Placeholder in the card's own tone while the artwork loads. */
+    background: var(--tone-bg);
   }
 
   .track-card--compact .track-card__media {

@@ -6,10 +6,12 @@ import { lp, num, typo, type Lang } from '@/i18n';
 import familyArt from '@/assets/art/mother-tablet.webp';
 import arabicArt from '@/assets/art/arabic-practice.webp';
 import teacherArt from '@/assets/art/teacher-welcome.webp';
+import { artAlt, type ArtKey } from '@/data/art-alt';
 interface Props { lang?: Lang; }
 const { lang = 'en' } = Astro.props;
 const C = NEXT_STEPS[lang];
 const art = [familyArt, arabicArt, teacherArt];
+const artKeys: ArtKey[] = ['mother-tablet', 'arabic-practice', 'teacher-welcome'];
 const routes = ['/courses/', '/placement-test/', '/contact/#book'];
 const TONES = ['lavender', 'sky', 'rose'];
 ---
@@ -24,9 +26,9 @@ const TONES = ['lavender', 'sky', 'rose'];
     <div class="grid grid-3 next-steps__grid">
       {C.cards.map(([title, text, label], i) => (
         <article class:list={['next-step', 'tone', `tone--${TONES[i % TONES.length]}`]} data-reveal style={`--reveal-delay:${i * 0.05}s`}>
-          <div class="next-step__art" aria-hidden="true">
-            <Image src={art[i]} alt="" widths={[320, 480, 640]} sizes="(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw" />
-            <span class="status next-step__index">{num(lang, i + 1).padStart(2, lang === 'ar' ? '٠' : '0')}</span>
+          <div class="next-step__art">
+            <Image src={art[i]} alt={artAlt(lang, artKeys[i] ?? 'teacher-welcome')} widths={[320, 480, 640]} sizes="(min-width: 960px) 360px, (min-width: 700px) 45vw, 90vw" />
+            <span class="status next-step__index" aria-hidden="true">{num(lang, i + 1).padStart(2, lang === 'ar' ? '٠' : '0')}</span>
           </div>
           <div class="next-step__copy">
             <h3>{typo(lang, title)}</h3>

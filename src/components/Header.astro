@@ -8,6 +8,7 @@ import InstallPrompt from './InstallPrompt.astro';
 import CurrencyMenu from './CurrencyMenu.astro';
 import { portalLinks, waLink } from '@/data/site';
 import { getTracks } from '@/data/tracks';
+import { artAlt, TRACK_ART_KEY } from '@/data/art-alt';
 import Money from './Money.astro';
 import { lp, basePath, type Lang, type LangTarget } from '@/i18n';
 import { ui } from '@/locales';
@@ -51,7 +52,7 @@ const isActive = (href: string) => path.startsWith(href);
                   tracks.map((tr) => (
                     <a class="mega__track" href={lp(lang, tr.href)}>
                       <span class="mega__thumb">
-                        <Image src={tr.image} alt="" width={112} height={112} loading="lazy" />
+                        <Image src={tr.image} alt={artAlt(lang, TRACK_ART_KEY[tr.id] ?? 'azhari-lesson')} width={112} height={112} loading="lazy" />
                       </span>
                       <span class="mega__text">
                         <span class="mega__title">{tr.title}</span>
@@ -117,7 +118,7 @@ const isActive = (href: string) => path.startsWith(href);
           tracks.map((tr) => (
             <li>
               <a href={lp(lang, tr.href)}>
-                <Image src={tr.image} alt="" width={88} height={88} loading="lazy" />
+                <Image src={tr.image} alt={artAlt(lang, TRACK_ART_KEY[tr.id] ?? 'azhari-lesson')} width={88} height={88} loading="lazy" />
                 <span>
                   <strong>{tr.title}</strong>
                   <small>

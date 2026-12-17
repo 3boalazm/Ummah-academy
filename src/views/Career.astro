@@ -6,6 +6,7 @@ import FeatureGrid from '@/components/FeatureGrid.astro';
 import Steps from '@/components/Steps.astro';
 import Icon from '@/components/Icon.astro';
 import art from '@/assets/art/teacher-desk-portrait.webp';
+import { artAlt } from '@/data/art-alt';
 import { SITE, waLink } from '@/data/site';
 import { num, type Lang } from '@/i18n';
 import { copy } from '@/locales';
@@ -39,7 +40,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
       <a class="btn btn--glass" href={waLink(C.askMsg)} target="_blank" rel="noopener"><Icon name="whatsapp-logo" weight="fill" class="icon-wa" /> {C.ask}</a>
     </Fragment>
     <Fragment slot="visual">
-      <div class="frame frame--arch career-art"><Image src={art} alt="" widths={[420, 640]} sizes="(min-width: 960px) 420px, 80vw" loading="eager" /></div>
+      <div class="frame frame--arch career-art"><Image src={art} alt={artAlt(lang, 'teacher-desk-portrait')} widths={[420, 640]} sizes="(min-width: 960px) 420px, 80vw" loading="eager" /></div>
     </Fragment>
   </PageHero>
 

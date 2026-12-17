@@ -56,7 +56,7 @@ const label = (p: Post) => (p.lang === lang && p.lang !== 'ar' ? (categories[p.e
             <li data-reveal style={`--reveal-delay:${i * 0.06}s`}>
               <a class:list={['related__card', 'tone', `tone--${TONE[p.entry.data.track] ?? 'lavender'}`]} href={p.url} hreflang={p.lang !== lang ? p.lang : undefined}>
                 <span class="related__media">
-                  <PostCover title={p.entry.data.title} track={p.entry.data.track} small />
+                  <PostCover title={p.entry.data.title} track={p.entry.data.track} small lang={p.lang} />
                   <span class="related__chips">
                     <span class="status related__cat" lang={p.lang !== lang ? p.lang : undefined} dir={p.lang !== lang ? LOCALE[p.lang].dir : undefined}>{label(p)}</span>
                     {lang !== 'en' && p.lang === 'en' && L.inEn && <span class="status related__cat" lang={lang} dir={LOCALE[lang].dir}>{L.inEn}</span>}

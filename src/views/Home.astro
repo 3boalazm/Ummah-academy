@@ -9,6 +9,7 @@ import Faq from '@/components/Faq.astro';
 import CtaPanel from '@/components/CtaPanel.astro';
 import Icon from '@/components/Icon.astro';
 import heroArt from '@/assets/art/hero-learning.webp';
+import { artAlt, TRACK_ART_KEY } from '@/data/art-alt';
 import { getTracks } from '@/data/tracks';
 import { getTeachers, getTestimonials } from '@/data/people';
 import { getPlans, perSession } from '@/data/pricing';
@@ -51,10 +52,12 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
 ---
 
 <BaseLayout title={C.meta.title} description={C.meta.desc} lang={lang}>
-  <!-- 1 · Hero: headline with an inline pill, and a bento of photo + figures -->
+  <!-- 1 · Hero: headline with an inline pill, and a bento of photo + figures.
+       Above the fold, so deliberately NO data-reveal: gating the LCP hero on a scroll-reveal
+       fade left it washed-out/empty in screenshots taken during the 0.9s transition. -->
   <section class="hero2">
     <div class="container hero2__grid">
-      <div class="hero2__copy" data-reveal>
+      <div class="hero2__copy">
         <span class="eyebrow">{C.eyebrow}</span>
         <h1 class="hero2__title">
           <Fragment set:html={titleLead} />
@@ -79,9 +82,9 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
         </ul>
       </div>
 
-      <div class="hero2__bento" data-reveal style="--reveal-delay:.12s">
+      <div class="hero2__bento">
         <div class="hb-photo">
-          <Image src={heroArt} alt="" widths={[420, 640, 900]} sizes="(min-width: 1024px) 380px, 60vw" loading="eager" fetchpriority="high" />
+          <Image src={heroArt} alt={artAlt(lang, 'hero-learning')} widths={[420, 640, 900]} sizes="(min-width: 1024px) 380px, 60vw" loading="eager" fetchpriority="high" />
           <ul role="list" class="hb-photo__chips" aria-hidden="true">
             {tracks.slice(0, 3).map((tr) => <li class="status">{tr.title}</li>)}
           </ul>
@@ -147,8 +150,8 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
             <ul role="list" class="rt-card__chips">{C.router.childChips.map((c) => <li class="status status--ghost">{c}</li>)}</ul>
             <span class="link-arrow">{C.router.childCta} <Icon name="arrow-right" weight="bold" /></span>
           </div>
-          <div class="rt-card__art" aria-hidden="true">
-            <Image src={kids.image} alt="" widths={[320, 520]} sizes="(min-width: 960px) 240px, 60vw" />
+          <div class="rt-card__art">
+            <Image src={kids.image} alt={artAlt(lang, 'cubs-blocks')} widths={[320, 520]} sizes="(min-width: 960px) 240px, 60vw" />
             <span class="arrow-btn arrow-btn--dark"><Icon name="arrow-up-right" weight="bold" /></span>
           </div>
         </a>
@@ -208,7 +211,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
                   </span>
                 </span>
                 <span class="pg__img">
-                  <Image src={tr.image} alt="" widths={[360, 560, 760]} sizes="(min-width: 960px) 420px, 90vw" />
+                  <Image src={tr.image} alt={artAlt(lang, TRACK_ART_KEY[tr.id] ?? 'azhari-lesson')} widths={[360, 560, 760]} sizes="(min-width: 960px) 420px, 90vw" />
                 </span>
               </span>
             </a>
@@ -532,7 +535,7 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
   .hero2__btn-note {
     font-size: 0.78rem;
     font-weight: 500;
-    color: var(--ink-3);
+    color: var(--ink-2);
     padding-inline-start: 6px;
     border-inline-start: 1px solid var(--line-strong);
     margin-inline-start: 2px;
@@ -574,6 +577,9 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     overflow: hidden;
     border-radius: 32px;
     box-shadow: var(--shadow-soft);
+    /* Placeholder in the artwork's own cream tones, so the frame is never a dark void
+       while the photo loads (or if it ever fails). */
+    background: linear-gradient(160deg, #f6efe0 0%, #eadfc6 55%, #e2d3b4 100%);
   }
 
   .hb-photo :global(img) {
@@ -582,6 +588,11 @@ const pad = (n: number) => num(lang, String(n).padStart(2, '0'));
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Reframe: the source's top ~third is empty wall. A gentle zoom centred on the reader
+       crops much of it at every breakpoint instead of leaving the hero photo looking empty. */
+    object-position: 50% 62%;
+    transform: scale(1.18);
+    transform-origin: 40% 66%;
   }
 
   .hb-photo__chips {

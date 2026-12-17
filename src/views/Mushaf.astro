@@ -368,6 +368,11 @@ const icons = ['book-open-text', 'play-circle', 'repeat'];
   }
 
   .mushaf :global(.tmr__note) {
+    /* The reader's app is 720px wide once ready, but the box (and this note) spans the full
+       1100px column before that — so a one-line message read as a 41%-full stub and left
+       short orphans on phones. Cap the note at the ready width and balance its lines. */
+    max-width: 720px;
+    text-wrap: balance;
     background: #f1eaf8;
     color: #2c1c44;
   }

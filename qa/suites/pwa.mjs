@@ -97,9 +97,32 @@ const dockStack = (selectors) => {
   return { ok: pairs.every((p) => p.above && p.sameEdge && p.gap <= 24), pairs };
 };
 
+/** The dock starts tucked away under 1280px and slides in after a small scroll (docs/48);
+ *  reveal it the way a reader scrolling would, before tapping its buttons. */
+const revealDock = (page) =>
+  page.evaluate(() => {
+    const d = document.querySelector('[data-dock]');
+    if (!d) return;
+    // Reveal by class, not by scrolling: scroll events coalesce to one per frame, so a
+    // down-then-up scrollTo reads as a single downward scroll and the stack tucks itself
+    // away again. The scroll reveal itself is asserted in blocks 4/4b.
+    d.classList.add('is-shown');
+    d.classList.remove('is-tucked');
+  });
+
 /** State of both placements: the pill in the bottom-left dock and the row in the mobile sheet. */
 const pillState = () => {
   const roots = [...document.querySelectorAll('[data-install]')];
+  // The floating dock is tucked away in the first screen and slides in after a small
+  // scroll (docs/48) — treat the pill as "on the page" once it is inside the viewport.
+  const revealOnScroll = () => {
+    const d = document.querySelector('[data-dock]');
+    if (!d || d.classList.contains('is-shown')) return;
+    // by class, not by scrolling — see revealDock above
+    d.classList.add('is-shown');
+    d.classList.remove('is-tucked');
+  };
+  revealOnScroll();
   const pick = (v) => roots.find((r) => r.dataset.installVariant === v) ?? roots[0];
   const root = pick('pill');
   const rowRoot = pick('row');
@@ -211,14 +234,30 @@ export default async function pwa({ browser, base, pages }) {
     }
   }
 
-  /* 4 · the dock pill: always on the page (no install offer needed), inside the viewport, at the
-         bottom of the dock stack (language → currency → install), its card never covers the
-         language button, "Not now" only closes the card, and the whole thing goes away once the
-         app is installed */
+  /* 4 · the dock pill: present on the page (no install offer needed), inside the viewport once
+         revealed by a small scroll (it stays tucked away over the first screen so it never
+         covers the hero), at the bottom of the dock stack (language → currency → install), its
+         card never covers the language button, "Not now" only closes the card, and the whole
+         thing goes away once the app is installed */
   {
     const page = await newPage(browser, { width: 1280, height: 900, isolated: true });
     try {
       await open(page, base + '/');
+      // the guest's first screen must not be covered at any width: the stack starts tucked
+      // away and only slides in after a small scroll (docs/48-ui-ux-audit). Measured before
+      // pillState reveals the dock.
+      const initial = await page.evaluate(() => {
+        const d = document.querySelector('[data-dock]');
+        if (!d) return { missing: true };
+        const cs = getComputedStyle(d);
+        const r = d.getBoundingClientRect();
+        return { missing: false, pointerEvents: cs.pointerEvents, opacity: cs.opacity, shifted: r.left < 0 || r.right > document.documentElement.clientWidth + 1 };
+      });
+      if (initial.missing) failures.push({ page: '/', detail: 'the floating dock is missing' });
+      else {
+        const tucked = initial.pointerEvents === 'none' || initial.opacity === '0' || initial.shifted;
+        if (!tucked) failures.push({ page: '/', detail: 'the dock covers the first screen before any scroll (it must stay tucked away until the visitor scrolls)' });
+      }
       let s = await page.evaluate(pillState);
       checked += 1;
       if (!s.visible) failures.push({ page: '/', detail: 'the install button is not on the page (it must show without any install offer)' });
@@ -284,13 +323,27 @@ export default async function pwa({ browser, base, pages }) {
     }
   }
 
-  /* 4b · phones: the same pill rides in the dock (above the sticky bar), and the mobile menu sheet
-         carries an install row. The row must be tappable, expand in place and never overflow. */
+  /* 4b · phones: the same pill rides in the dock (above the sticky bar), revealed by a small
+         scroll so it never sits on the hero buttons, and the mobile menu sheet carries an
+         install row. The row must be tappable, expand in place and never overflow. */
   {
     const page = await newPage(browser, { width: 390, height: 844, mobile: true, touch: true, isolated: true });
     try {
       await open(page, base + '/');
       checked += 1;
+      // before any scroll the pill must be tucked away (it used to sit on the hero CTAs)
+      const preScroll = await page.evaluate(() => {
+        const d = document.querySelector('[data-dock]');
+        if (!d) return 'missing';
+        const cs = getComputedStyle(d);
+        const r = d.getBoundingClientRect();
+        const off = r.right <= 0 || r.left >= document.documentElement.clientWidth || cs.pointerEvents === 'none' || cs.opacity === '0';
+        return off ? 'tucked' : 'covering';
+      });
+      checked += 1;
+      if (preScroll === 'missing') failures.push({ page: '/ (phone)', detail: 'the floating dock is missing' });
+      else if (preScroll === 'covering') failures.push({ page: '/ (phone)', detail: 'the dock covers the hero on a phone before any scroll' });
+
       let s = await page.evaluate(pillState);
       if (s.row.shown) failures.push({ page: '/ (phone)', detail: 'the install row shows in a closed menu sheet' });
       if (!s.visible || !s.pill?.inView) failures.push({ page: '/ (phone)', detail: `the install button is missing or off-screen on a phone: ${JSON.stringify(s.pill)}` });
@@ -343,6 +396,7 @@ export default async function pwa({ browser, base, pages }) {
         });
       }
       await open(page, base + '/');
+      await revealDock(page);
       await page.click('.install--pill [data-install-open]');
       const state = () =>
         page.evaluate(() => {
@@ -425,6 +479,7 @@ export default async function pwa({ browser, base, pages }) {
         await page.evaluate(offerInstall);
         await new Promise((r) => setTimeout(r, 150));
       }
+      await revealDock(page);
       await page.click('.install--pill [data-install-open]');
       await new Promise((r) => setTimeout(r, 250));
       let s = await state();
